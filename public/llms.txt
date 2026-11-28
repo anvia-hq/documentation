@@ -141,8 +141,9 @@ See [Compatibility and versioning](https://docs.anvia.dev/packages/compatibility
 - [`@anvia/mcp`](https://docs.anvia.dev/packages/mcp): MCP SDK v2 clients, transports, discovery, and lifecycle ownership.
 - [`@anvia/sandbox`](https://docs.anvia.dev/packages/sandbox): Docker-backed workspaces, remote runtime, in-sandbox daemon, virtual desktop, sandbox tools, and `sandboxToolkit()`/`desktopToolkit()`.
 - [`@anvia/studio`](https://docs.anvia.dev/packages/studio): Studio development UI and HTTP runtime around registered agents, pipelines, and graph explorers.
-- [`@anvia/cli`](https://docs.anvia.dev/packages/cli): Coding-agent skills and editable shadcn/Tailwind application components.
-- [CLI Agent Skills](https://docs.anvia.dev/packages/cli/agent-skills): Ten bundled manual-invocation skills (including experimental anvia-durable), Claude Code, Cursor, AGENTS.md/Codex, custom directories, and target-specific updates.
+- [`@anvia/cli`](https://docs.anvia.dev/packages/cli): Coding-agent skills, editable shadcn/Tailwind application components, and session-memory setup.
+- [CLI Agent Skills](https://docs.anvia.dev/packages/cli/agent-skills): Nine bundled manual-invocation skills (including experimental anvia-durable), Claude Code, Cursor, AGENTS.md/Codex, custom directories, and target-specific updates.
+- [CLI memory setup](https://docs.anvia.dev/packages/cli/memory): `anvia memory init` and `memory check` for SQLite, PostgreSQL, Drizzle, and Prisma session memory; what it writes, installs, and leaves to you.
 - [CLI editable components](https://docs.anvia.dev/packages/cli/components): Registry items, optional explicit `@anvia/react` version pinning, controller wiring, and shared-file updates.
 - [OpenAI decisions](https://docs.anvia.dev/packages/openai/decisions): Choice, score, check, multi-label mappings, request limits, and typed refusals.
 - [Memory adapters](https://docs.anvia.dev/sdk/memory/store-adapters): SQLite, PostgreSQL, Drizzle, and Prisma-backed memory.
@@ -150,7 +151,7 @@ See [Compatibility and versioning](https://docs.anvia.dev/packages/compatibility
 - [Knowledge graphs](https://docs.anvia.dev/packages/graph): Portable graph contracts plus Neo4j and Memgraph adapters.
 - [Observability integrations](https://docs.anvia.dev/packages/): Logger, OpenTelemetry, Lens, and Langfuse packages.
 
-CLI guides document CLI 1.5.8: the `ui` and `skills` command groups, read-only update previews with `--apply` (introduced in 1.4.0), and manual-invocation bundled skills (1.5.8). Root `init`, `add`, and `update` remain aliases.
+CLI guides document CLI 1.6.0 (npm's published tag was still 1.5.8 at review time): the `ui`, `skills`, and `memory` command groups, read-only update previews with `--apply` (introduced in 1.4.0), manual-invocation bundled skills (1.5.8), and global `--cwd`, `--yes`, and `--json`. CLI 1.6.0 removed the root `init`, `add`, and `update` aliases, `--overwrite`, and `skills update --force`; use `anvia ui ...`, `ui add --force`, and `--apply`.
 
 ## Examples
 

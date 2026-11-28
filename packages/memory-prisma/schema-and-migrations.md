@@ -11,6 +11,8 @@ Use `--append-to-schema` when your Prisma setup does not load split schema files
 
 After review, run `prisma validate`, create a migration, and regenerate the client. The runtime does not apply DDL.
 
+`anvia memory init prisma` from [`@anvia/cli`](/packages/cli/memory) 1.6.0+ runs this generator with `--prisma-version` and `--write`, passing `--schema`/`--append-to-schema` for Prisma 7 or `--contract`/`--append-to-contract` for Prisma 8, and `--force`.
+
 The generated models are `AgentMemorySession`, `AgentMemoryMessage`, `AgentMemoryError`, and — for versioned
 writes and durable recorded memory — `AgentMemoryWrite` (`agent_memory_writes`). A store without that model
 rejects `idempotencyKey` with an explanatory error, so regenerate and migrate before enabling versioned writes.

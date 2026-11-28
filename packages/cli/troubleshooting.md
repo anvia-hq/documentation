@@ -1,5 +1,24 @@
 # Troubleshooting
 
+## `init`, `add`, or a flag is unknown after upgrading
+
+CLI `1.6.0` removed the root `init`, `add`, and `update` aliases, `ui add --overwrite`,
+`ui update --overwrite`, and `skills update --force`. Use `anvia ui init`, `anvia ui add`,
+`anvia ui update`, `ui add --force`, and `--apply`. Options are parsed strictly, so an unknown flag
+fails instead of being ignored. See [Releases](/packages/cli/releases#changes-in-1-6-0).
+
+## `memory` is unknown
+
+The `memory` commands were added in CLI `1.6.0`. Check `anvia --version`; at review time npm's
+published tag was `1.5.8`.
+
+## A command waits for input in CI
+
+In an interactive terminal the CLI prompts for missing choices. Pass `--yes` (or `--json`) to
+disable prompts; the CLI also never prompts when stdin or stdout is not a terminal. Without
+prompts, `ui add` and `skills init` need explicit items and targets where a choice is required.
+Cancelling a prompt exits with code `130`.
+
 ## Grouped commands or `--apply` are unknown
 
 You are running a CLI release older than `1.4.0`, which introduced the grouped UI commands and
@@ -31,8 +50,8 @@ Check that the file is readable JSON and that `aliases.components` describes you
 
 ## Components alias cannot be resolved
 
-The component updater reads `compilerOptions.paths` and `baseUrl` directly from the project's
-root `tsconfig.json` or `jsconfig.json`. It supports exact mappings and wildcard mappings such
+The component updater reads `compilerOptions.paths` and `baseUrl` from the project's root
+`tsconfig.json`, falling back to `jsconfig.json`. It supports exact mappings and wildcard mappings such
 as this one:
 
 ```json
@@ -47,10 +66,11 @@ as this one:
 ```
 
 With `aliases.components` set to `@/components`, that resolves to `src/components/`.
-The updater does not follow `extends`, workspace configuration, or Vite-specific aliases for
-updates. Its configuration reader strips line comments but is not a full JSONC parser; block
-comments and trailing commas can prevent resolution. Keep the required mapping in readable
-root configuration, consistent with the alias shadcn uses for installation.
+Since 1.6.0 the reader accepts JSONC (line and block comments and trailing commas) and follows
+relative or absolute `extends`, including arrays. It does not follow package-name `extends` such as
+`@tsconfig/vite-react`, project `references`, or Vite-specific aliases. If the mapping lives in a
+referenced file such as `tsconfig.app.json`, repeat it in the root `tsconfig.json` or reach it through
+a relative `extends`, consistent with the alias shadcn uses for installation.
 
 ## An update reports changes in other components
 
@@ -70,11 +90,13 @@ Keep your own instructions outside the Anvia markers.
 
 Differing skill files, Claude copies, and Cursor rules are preserved during preview. Use `skills update --apply` to write them.
 The CLI cannot distinguish a local edit from an older bundled file. Review the differences before
-applying updates, and repeat the same `--dir`, `--cwd`, and target flags you used for installation.
+applying updates, and repeat `--dir` and `--cwd` if you used them for installation. Installed Claude
+Code, Cursor, and AGENTS.md integrations are detected automatically; if you pass target flags,
+detection is skipped and only those targets are updated.
 
-Removing an entire skill directory keeps it out of future skill-tree updates. Run `skills init`
-to restore it. Cursor rules and the AGENTS.md list can still reference removed skills because
-those pointers are generated from every bundled name.
+Removing an entire skill directory keeps it out of future updates. Run `skills init` to restore it.
+The AGENTS.md list is rebuilt from installed skills, but a Cursor rule for a removed skill stays
+until you delete it.
 
 ## The generated chat is blank or unstyled
 
@@ -86,9 +108,10 @@ the transport. See the [working component example](/packages/cli/components#conn
 ## A command fails
 
 Check Node.js is at least `20.18.1`, `--cwd` points to the intended project, and `--dir` has a
-value. `ui init` accepts only `next` or `vite`; `ui add` accepts one registry item; `ui update` accepts
-zero or more item names; `skills` requires `init`, `update`, or `list`.
+value. `ui init` accepts only `next` or `vite`; `ui add` and `ui update` accept registry item names;
+`skills` requires `list`, `init`, or `update`; `memory` requires `list`, `init`, or `check`.
 
 The CLI prints caught errors and sets exit code `1`. Unknown commands and options also fail.
-It has no `--dry-run` option: run either update command without `--apply` for a preview.
+Run either update command without `--apply` for a preview; `memory init --dry-run` previews memory
+setup. `memory check` exits `1` only when a check fails, not on warnings.
 See the [command reference](/packages/cli/api-reference#commands).

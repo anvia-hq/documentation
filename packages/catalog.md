@@ -13,7 +13,7 @@ All packages below are maintained in the Anvia monorepo, except the [Channels](#
 | `@anvia/mcp` | MCP SDK v2 clients, transports, discovery, result mapping, and connection ownership | [Open](/packages/mcp) |
 | `@anvia/server` | Server-side event stream and UI transport helpers | [Open](/packages/server) |
 | `@anvia/react` | React state hooks and strictly headless chat and completion primitives over `@anvia/client` transports | [Open](/packages/react) |
-| `@anvia/cli` | Agent Skills for coding agents and editable shadcn/Tailwind application components | [Open](/packages/cli) |
+| `@anvia/cli` | Agent Skills for coding agents, editable shadcn/Tailwind application components, and session-memory setup | [Open](/packages/cli) |
 
 ## Model providers
 

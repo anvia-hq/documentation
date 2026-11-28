@@ -19,6 +19,9 @@ pnpm dlx @anvia/cli skills init --claude --cursor --codex
 | `--cursor` | One rule per skill in `.cursor/rules/`, pointing to the canonical `SKILL.md` |
 | `--codex` or `--agents` | An Anvia section in `AGENTS.md` that lists the skills and how to read them |
 
+Name skills to install only some, for example `skills init anvia-agent anvia-chat --claude`. In an
+interactive terminal, omitting target flags opens a prompt; pass `--yes` in scripts.
+
 Each skill has a `SKILL.md` entrypoint, supporting `references/`, and example or verification
 `scripts/`. Installing copies files only; it does not run the scripts or start an agent.
 
@@ -39,11 +42,12 @@ Each skill has a `SKILL.md` entrypoint, supporting `references/`, and example or
 ## Keep skills current
 
 Skills are compared with the bundle in the CLI release you run. Preview changes first, then apply
-the same target selection:
+them. Since CLI 1.6.0, `update` detects the Claude Code, Cursor, and AGENTS.md integrations you
+installed, so no target flags are needed:
 
 ```sh
-pnpm dlx @anvia/cli skills update --claude --cursor --codex
-pnpm dlx @anvia/cli skills update --claude --cursor --codex --apply
+pnpm dlx @anvia/cli skills update
+pnpm dlx @anvia/cli skills update --apply
 ```
 
 Review or commit local edits to skill files before applying an update. The comparison cannot

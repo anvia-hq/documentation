@@ -1,12 +1,12 @@
 {
-  "reviewedSdkRevision": "386b66ba97225f6378d57c586e0f75173d3efc8d",
+  "reviewedSdkRevision": "bb93ed32b623b7fb1c06f706427d7d481b82a60e",
   "entries": [
     {
       "module": "@anvia/cli",
       "guide": "packages/cli/get-started.md",
       "reference": "packages/cli/api-reference.md",
-      "exportCount": 30,
-      "exportNamesHash": "892ddf47fb197641a46cf1ee309ee13c75d200514badabc572b068278ebef33d"
+      "exportCount": 139,
+      "exportNamesHash": "486769dd4dd07d9b9d4194c6b41bf94af770b0219f11f0f687c300d12ac2a1cf"
     },
     {
       "module": "@anvia/client",

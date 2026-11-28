@@ -42,8 +42,12 @@ anvia ui add chat
 
 Choose any item from the registry table above. The command writes application-owned files through
 shadcn and installs the `@anvia/react` version recorded alongside the bundled registry. CLI and
-`@anvia/react` versions are independent. Use `--cwd <path>` for another app and `--overwrite` to replace existing
-component files during installation.
+`@anvia/react` versions are independent. Use `--cwd <path>` for another app and `--force` to replace existing
+component files during installation (`--overwrite` before 1.6.0).
+
+Since 1.6.0, `ui add` accepts several items, such as `anvia ui add composer markdown`, and installs them
+one at a time; if one fails, items added before it stay written. In an interactive terminal,
+`anvia ui add` with no items opens a picker. `anvia ui list` shows the registry and marks installed items.
 
 ## Connect the generated chat
 
@@ -103,7 +107,8 @@ Name the item you intend to update and inspect its preview before applying it.
 :::
 
 An item with none of its files present is skipped even with `--apply`. Missing files in an
-item that counts as installed are restored. Shared paths are counted and written once. `ui update --overwrite` remains an alias for `--apply`.
+item that counts as installed are restored. Shared paths are counted and written once. `ui update --overwrite` was removed in 1.6.0; use `--apply`.
+In an interactive terminal, `--apply` asks for confirmation; pass `--yes` in scripts.
 
 `ui update` rewrites component files directly. It does not run shadcn, upgrade npm dependencies,
 refresh reveal CSS, or remove obsolete files. Review package versions and application styling
