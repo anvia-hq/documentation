@@ -1,295 +1,469 @@
 # `@anvia/cli` API reference
 
-Use the root `@anvia/cli` export for programmatic integration. Functions are synchronous.
-File APIs inspect or modify local files; `initializeProject()` and `addRegistryItem()` also invoke
-the bundled shadcn CLI. Exceptions propagate to programmatic callers.
+Command-line and programmatic reference for `@anvia/cli`. This page describes the reviewed source
+release **1.6.0**. On 2026-11-28, when it was reviewed, npm still served `1.5.8`; check
+`npm view @anvia/cli version` before relying on 1.6.0 behavior.
+
+::: warning Stability
+The `anvia` command line is the primary interface. The root `@anvia/cli` export is supported for
+programmatic integration but is less stable: 1.6.0 removed and renamed exports and made several
+functions async in a minor release. Pin an exact version if you import it, and read
+[Changes from 1.5.x](#changes-from-1-5-x) before upgrading.
+:::
 
 ## Commands
 
-Use `anvia` as shorthand for `pnpm dlx @anvia/cli` or an installed `@anvia/cli` binary. This reference describes CLI `1.5.4`.
+Use `anvia` as shorthand for `pnpm dlx @anvia/cli` or an installed `@anvia/cli` binary. The command
+groups are `memory`, `ui`, and `skills`; task guides are [Memory setup](/packages/cli/memory),
+[Components](/packages/cli/components), and [Agent Skills](/packages/cli/agent-skills).
 
 ```text
-anvia ui init [next|vite] [--cwd <path>] [--force]
-anvia ui add <chat|thread|message|composer|attachment|markdown|tool-fallback>
-  [--cwd <path>] [--overwrite]
-anvia ui update [items...] [--cwd <path>] [--apply] [--overwrite]
-anvia skills init [--claude] [--codex] [--cursor] [--agents]
-  [--dir <path>] [--force] [--cwd <path>]
-anvia skills update [--claude] [--codex] [--cursor] [--agents]
-  [--dir <path>] [--apply] [--cwd <path>]
 anvia skills list
+anvia skills init [skills...] [--claude] [--codex] [--cursor] [--agents] [--dir <path>] [--force]
+anvia skills update [skills...] [--claude] [--codex] [--cursor] [--agents] [--dir <path>] [--apply]
+
+anvia ui init [next|vite] [--force]
+anvia ui list
+anvia ui add [items...] [--force]
+anvia ui update [items...] [--apply]
+
+anvia memory list
+anvia memory init [sqlite|postgres|drizzle|prisma] [--output <path>] [--db-path <path>]
+  [--env-var <name>] [--schema <path>] [--contract <path>] [--prisma-version <7|8>]
+  [--append] [--no-install] [--skip-schema] [--force] [--dry-run]
+anvia memory check [sqlite|postgres|drizzle|prisma] [--env-var <name>] [--schema <path>]
+  [--contract <path>] [--prisma-version <7|8>]
 ```
+
+### Global options
+
+| Option | Effect |
+| --- | --- |
+| `--cwd <path>` | Project directory. Defaults to the current working directory. |
+| `-y`, `--yes` | Disable prompts and use defaults. Updates still require `--apply` to write. |
+| `--json` | Print machine-readable JSON and disable prompts. |
+| `-h`, `--help` | Show help for the root, a group, or a command without running it. |
+| `-v`, `--version` | Print the CLI version. |
+
+Prompts appear only when stdin and stdout are both terminals and neither `--yes` nor `--json` is
+set. In a terminal, `anvia` or a group without a command opens an interactive menu; otherwise it
+prints help and exits `0`. Options are parsed strictly: an unknown command or option exits `1`.
+Cancelling a prompt exits `130`.
+
+### `skills`
 
 | Command | Behavior |
 | --- | --- |
-| `ui init` | Configure shadcn in an existing app. Optional template is `next` or `vite`; omitting it leaves detection to shadcn. Uses the Radix base and `--no-monorepo`. |
-| `ui add` | Install one registry item through shadcn, using the `@anvia/react` version recorded with its bundled registry. Temporary registry JSON is removed afterward. |
-| `ui update` | Preview zero or more named items; no names means all registry items. Apply differing and missing files in items that count as installed with `--apply`. |
-| `skills init` | Install all bundled skills in the canonical directory and add selected integrations. |
-| `skills update` | Preview installed skill trees and selected integrations, including AGENTS.md. Apply changes with `--apply`. |
-| `skills list` | Print bundled names. No project inspection or writes. |
+| `skills list` | Print bundled skill names and descriptions. No writes. |
+| `skills init [skills...]` | Write the named skills, or every bundled skill, to the canonical directory and the selected integrations immediately. Existing files that differ are skipped unless `--force`. In a terminal it asks for integrations and the directory. |
+| `skills update [skills...]` | Preview changes to installed skills. `--apply` writes them; in a terminal it asks for confirmation. Without integration flags, it detects the integrations already present. Only installed skills are updated, and nothing is deleted. |
 
-| Option | Applies to | Default and effect |
+| Option | Default and effect |
+| --- | --- |
+| `--dir <path>` | `skills`; canonical directory inside the project |
+| `--claude` | Self-contained copies in `.claude/skills/<name>/` |
+| `--cursor` | Pointer rules in `.cursor/rules/<name>.mdc` |
+| `--agents`, `--codex` | The Anvia section in `AGENTS.md`, between `<!-- anvia-skills:start -->` and `<!-- anvia-skills:end -->` |
+| `--force` | `init` only; overwrite locally modified files |
+| `--apply` | `update` only; write previewed changes |
+
+### `ui`
+
+| Command | Behavior |
+| --- | --- |
+| `ui init [next\|vite]` | Run the bundled shadcn CLI with `init --yes --no-monorepo --base radix` and the optional template. `--force` replaces existing shadcn configuration. |
+| `ui list` | List registry items and mark those installed. No writes. |
+| `ui add [items...]` | Install one or more registry items through shadcn, one call per item. In a terminal with no items, a picker opens; without a terminal, items are required. `--force` overwrites existing component files. Unknown names get a suggestion. |
+| `ui update [items...]` | Preview differing and missing files in installed items (all items by default). `--apply` writes them directly without calling shadcn or installing packages. |
+
+Registry items are `chat`, `thread`, `message`, `composer`, `attachment`, `markdown`, and
+`tool-fallback`. `ui list` and `ui update` resolve the components directory from `components.json`
+and the `tsconfig.json` or `jsconfig.json` path aliases; see [Troubleshooting](/packages/cli/troubleshooting).
+
+### `memory`
+
+| Command | Behavior |
+| --- | --- |
+| `memory list` | List backends with package names, installation status, and the recommended backend. No writes. |
+| `memory init [backend]` | Scaffold session memory for `sqlite`, `postgres`, `drizzle`, or `prisma`. Writes a helper file, patches `.gitignore` or `.env.example`, installs missing `@anvia/core` and `@anvia/memory-*` packages, and runs the Drizzle or Prisma package's schema generator. In a terminal it previews and asks for confirmation. |
+| `memory check [backend]` | Read-only diagnostics of packages, runtime prerequisites, environment variables, and schema. Exits `1` only when a check fails. |
+
+| Option | Applies to | Effect |
 | --- | --- | --- |
-| `--cwd <path>` | UI commands, `skills init/update` | Current working directory; selects the project |
-| `--dir <path>` | `skills init/update` | `skills`; canonical directory within the project |
-| `--apply` | `ui update`, `skills update` | False; explicitly write previewed changes |
-| `--force` | `ui init`, `skills init` | False; replace shadcn configuration or differing skill files/rules |
-| `--overwrite` | `ui add`, `ui update` | False; allow component file replacement during installation. On `ui update` it is an alias for `--apply`. |
-| `--claude` | `skills init/update` | Add the `.claude/skills/` copy |
-| `--cursor` | `skills init/update` | Add `.cursor/rules/` pointers |
-| `--agents`, `--codex` | `skills init/update` | Maintain the Anvia section in `AGENTS.md`; both select the same integration |
-| `--help`, `-h` | Root, groups, actions | Show usage without invoking installation or update functions |
+| `--output <path>` | `init` | Helper file path; defaults to `src/anvia/memory.ts` (or `anvia/` without `src/`, `.mjs` without TypeScript) |
+| `--db-path <path>` | `init` | SQLite database path or `:memory:` |
+| `--env-var <name>` | `init`, `check` | Connection-string environment variable |
+| `--schema <path>` | `init`, `check` | Drizzle or Prisma 7 schema file |
+| `--contract <path>` | `init`, `check` | Prisma 8 contract file (`.prisma`) |
+| `--prisma-version <7\|8>` | `init`, `check` | Prisma major version; detected when omitted |
+| `--append` | `init` | Append tables or models to the existing schema or contract instead of a separate file |
+| `--no-install` | `init` | Do not install packages |
+| `--skip-schema` | `init` | Do not run the schema generator |
+| `--force` | `init` | Overwrite an existing helper or generated schema file |
+| `--dry-run` | `init` | Preview without writing files or installing packages |
 
-Root `init`, `add`, and `update` remain UI aliases. `ui update --overwrite` and
-`skills update --force` remain aliases for `--apply`. Unknown commands and options fail with exit
-code `1`. There is no `--dry-run` flag: updates already preview by default. Unknown item names get
-suggestions when a registry name is within an edit distance of two.
-
-Component updates can expand shared-file compositions. Read [Agent Skills](/packages/cli/agent-skills)
-and [Components](/packages/cli/components) before applying changes.
+See [Memory setup](/packages/cli/memory) for backend defaults, the files each backend changes, and
+the commands `init` runs.
 
 ## Public exports
 
-All 30 public exports are available from the root:
+Everything is exported from the package root; there are no subpaths. Every export documented on this
+page:
 
 ```ts anvia-check
 import {
-  addRegistryItem,
-  bundledSkillsDirectory,
-  closestRegistryItemName,
-  collectSkillFiles,
-  createRegistryItem,
-  initializeProject,
+  // Program and router
+  runCli,
+  createAnviaCli,
+  anviaCliDomains,
+  cliPackageVersion,
+  createCli,
+  CliUsageError,
+  formatRootHelp,
+  formatDomainHelp,
+  formatCommandHelp,
+  // Project context and package manager
+  detectProjectContext,
+  detectPackageManager,
+  packageInstallCommand,
+  packageExecCommand,
+  installPackages,
+  // JSONC and tsconfig
+  parseJsonc,
+  stripJsonc,
+  loadTsConfig,
+  // Prompts
+  createClackPrompts,
+  createPlainPrompts,
+  CliCancelError,
+  // Plans and output
+  evaluatePlan,
+  executePlan,
+  emptyPlanExecutionResult,
+  renderJson,
+  renderPlanPreview,
+  renderPlanResult,
+  formatPlanLines,
+  formatDisplayPath,
+  // Skills
+  skillsDomain,
   initSkills,
-  inspectInstalledItems,
+  updateSkills,
+  planSkillsSync,
   inspectInstalledSkills,
-  isRegistryItemName,
-  isSkillsTarget,
-  registryItemNames,
+  detectInstalledSkillTargets,
+  bundledSkillsDirectory,
   skillNames,
+  skillDescription,
+  collectSkillFiles,
+  normalizeSkillsDir,
   skillsTargetDirectory,
   skillsTargetNames,
-  updateInstalledItems,
-  updateSkills,
-  type AnviaRegistryItem,
-  type InstalledFileStatus,
-  type InstalledItemFile,
-  type InstalledItemReport,
-  type InstalledSkillFile,
-  type InstalledSkillReport,
-  type RegistryItemName,
-  type SkillFileStatus,
-  type SkillsOptions,
-  type SkillsTarget,
-  type SkillsTargetResult,
-  type SkillsWriteMode,
-  type SkillsWriteResult,
+  isSkillsTarget,
+  // UI
+  uiDomain,
+  initUiProject,
+  addUiRegistryItem,
+  inspectInstalledUiItems,
+  planUiUpdate,
+  updateUiItems,
+  registryItemNames,
+  registryCatalog,
+  isRegistryItemName,
+  closestRegistryItemName,
+  createRegistryItem,
+  bundledRegistryDirectory,
+  resolveComponentsDirectory,
+  // Memory
+  memoryDomain,
+  initMemory,
+  planMemoryInit,
+  checkMemorySetup,
+  missingMemoryPackages,
+  supportsUnflaggedNodeSqlite,
+  memoryBackendNames,
+  memoryBackendCatalog,
+  isMemoryBackendName,
+  detectInstalledMemoryBackends,
+  detectRecommendedMemoryBackend,
+  detectPrismaMajorVersion,
+  detectDrizzleSchemaPath,
+  detectPrismaSchemaPath,
+  detectPrismaContractPath,
+  defaultMemoryHelperPath,
+  hasDrizzleMemorySchema,
+  hasPrisma7MemoryModels,
+  hasPrisma8MemoryModels,
+  normalizeProjectRelativePath,
+  validateEnvVarName,
+  validatePrisma8ContractPath,
+  renderMemoryHelperFile,
+  renderPostgresEnvSection,
+  renderSqliteGitignoreSection,
+  buildDrizzleSchemaCliArgs,
+  buildPrismaSchemaCliArgs,
+  resolvePackageCliEntry,
+  runDrizzleSchemaCli,
+  runPrismaSchemaCli,
+} from '@anvia/cli'
+import type {
+  CliConfig,
+  CliRunOptions,
+  CliRuntime,
+  CommandContext,
+  CommandDefinition,
+  CommandOptionSpec,
+  DomainDefinition,
+  ParsedOptionValues,
+  PackageManager,
+  ProjectContext,
+  UiFramework,
+  CommandInvocation,
+  ResolvedTsConfig,
+  PromptAdapter,
+  PromptOption,
+  ActionPlan,
+  EvaluatedPlanItem,
+  PlanAction,
+  PlannedActionStatus,
+  PlanExecutionResult,
+  WriteFileAction,
+  PatchMarkedSectionAction,
+  InstallPackagesAction,
+  RunTaskAction,
+  SkillsOptions,
+  SkillsPlanResult,
+  SkillsTarget,
+  InstalledSkillReport,
+  InstalledSkillFile,
+  SkillFileStatus,
+  UiInspectOptions,
+  UiInitOptions,
+  UiAddOptions,
+  InstalledItemReport,
+  InstalledItemFile,
+  InstalledFileStatus,
+  RegistryItemName,
+  RegistryCatalogEntry,
+  RegistryCss,
+  AnviaRegistryItem,
+  RegistryFile,
+  MemoryInitOptions,
+  MemoryPlanResult,
+  MemoryCheckOptions,
+  MemoryCheckReport,
+  MemoryCheckItem,
+  MemoryCheckStatus,
+  MemoryBackendName,
+  MemoryBackendCatalogEntry,
+  PrismaMajorVersion,
+  SchemaPlacementMode,
+  MemoryTemplateOptions,
+  DrizzleSchemaCliOptions,
+  PrismaSchemaCliOptions,
 } from '@anvia/cli'
 ```
 
-## Component registry functions
+Functions that write files, install packages, or spawn processes are marked below. Exceptions
+propagate to programmatic callers.
 
-### `createRegistryItem(name, options?)`
+## Program and router
 
-Returns `AnviaRegistryItem` for a `RegistryItemName`. Options are `packageVersion?: string` and
-`registryDirectory?: string`; defaults are the `@anvia/react` version stored in the registry metadata and bundled registry directory.
-Changing `registryDirectory` selects different source files; use `packageVersion` to override the
-`@anvia/react` dependency version independently.
-`packageVersion` sets the exact `@anvia/react` dependency string, rather than selecting component source
-from another CLI release.
-
-```ts anvia-check
-import { createRegistryItem } from '@anvia/cli'
-
-const item = createRegistryItem('chat', { packageVersion: '1.3.0' })
-console.log(item.dependencies, item.files.map((file) => file.target))
-```
-
-### `initializeProject(options?)`
-
-Returns `void`. Options are `cwd?: string`, `force?: boolean`, and `template?: 'next' | 'vite'`.
-Invokes shadcn `init` with `--yes`, `--no-monorepo`, and `--base radix`, forwarding the template
-and force flag when supplied. The default project directory is `process.cwd()`.
-
-### `addRegistryItem(name, options?)`
-
-Returns `void`. Takes a `RegistryItemName` and `{ cwd?: string; overwrite?: boolean }`.
-Invokes shadcn `add` non-interactively and cleans up its temporary registry file even on failure.
-This function has no `packageVersion` option; generate a registry with `createRegistryItem()`
-when you need to override the dependency version.
-
-### `inspectInstalledItems(options?)`
-
-Returns `InstalledItemReport[]`. Options are `cwd?: string`,
-`items?: readonly RegistryItemName[]`, and `registryDirectory?: string`.
-Defaults to all registry items and the bundled source. Reads project configuration and files;
-it does not write. Reports each item's `installed`, `complete`, and file statuses.
-
-### `updateInstalledItems(options?)`
-
-Takes the inspection options plus `apply?: boolean` and the compatibility alias `overwrite?: boolean`, both defaulting to false.
-Returns `{ report: InstalledItemReport[]; updated: string[] }`. The report describes the state
-**before** applying changes; `updated` lists paths written. Shared paths are written once.
-
-```ts anvia-check
-import { inspectInstalledItems, updateInstalledItems } from '@anvia/cli'
-
-const report = inspectInstalledItems({ cwd: './my-app', items: ['composer'] })
-console.log(report)
-
-// Comparison only: apply defaults to false.
-const preview = updateInstalledItems({ cwd: './my-app', items: ['composer'] })
-console.log(preview.updated)
-
-const applied = updateInstalledItems({ cwd: './my-app', items: ['composer'], apply: true })
-console.log(applied.updated)
-```
-
-`registryDirectory` overrides the registry source directory, useful when composing or testing
-another local registry. Neither inspection nor update invokes shadcn. See the
-[configuration constraints](/packages/cli/troubleshooting#components-alias-cannot-be-resolved).
-
-### Registry names and validation
-
-| Export | Signature or value |
+| Export | Signature and behavior |
 | --- | --- |
-| `registryItemNames` | Readonly tuple: `chat`, `thread`, `message`, `composer`, `attachment`, `markdown`, `tool-fallback` |
-| `RegistryItemName` | Union derived from the tuple |
-| `isRegistryItemName` | `(value: string) => value is RegistryItemName` |
-| `closestRegistryItemName` | `(value: string) => RegistryItemName \| undefined`; returns the closest name only when distance is at most two |
+| `runCli` | `(args: string[], options?: CliRunOptions) => Promise<void>`. Runs the `anvia` program with the given arguments. Usage errors throw `CliUsageError`, and a cancelled prompt throws `CliCancelError`; the `anvia` binary maps them to exit codes `1` and `130`. |
+| `createAnviaCli` | `(domains?: DomainDefinition[]) => { config: CliConfig; run(args, options?): Promise<void> }`. Builds the program with the default or custom command groups. |
+| `anviaCliDomains` | `DomainDefinition[]`: `memoryDomain`, `uiDomain`, `skillsDomain`. |
+| `cliPackageVersion` | `() => string`. Version from the package manifest. |
+| `createCli` | `(config: CliConfig) => { config; run(args, options?) }`. Generic router for your own domains: global options, help, strict option parsing, and prompts. |
+| `formatRootHelp`, `formatDomainHelp`, `formatCommandHelp` | Return help text for the root, a group, or a command. |
+| `CliUsageError` | Error class for invalid commands and options. |
 
-## Skill discovery functions
-
-| Function | Parameters and return value |
-| --- | --- |
-| `bundledSkillsDirectory()` | No parameters; returns the bundled `dist/skills/` path as a `string` |
-| `skillNames(options?)` | `{ skillsDirectory?: string }`; returns sorted bundled directory names as `string[]` |
-| `skillsTargetDirectory(options?)` | `{ cwd?: string; dir?: string }`; joins the project directory and canonical directory; defaults to `process.cwd()` and `skills` |
-| `collectSkillFiles(root)` | `root: string`; recursively collects regular files as relative paths with `/` separators; returns `string[]` |
-
-Discovery helpers read local files. `skillsDirectory` overrides the bundled source, while `dir`
-selects the canonical destination. They serve different purposes.
-
-## Skill installation functions
-
-| Function | Parameters | Return value |
-| --- | --- | --- |
-| `inspectInstalledSkills(options?)` | `SkillsOptions` | `InstalledSkillReport[]`; read-only canonical comparison |
-| `initSkills(options?)` | `SkillsOptions & { force?: boolean }` | `SkillsWriteResult`; fills missing files, preserving differing files unless forced |
-| `updateSkills(options?)` | `SkillsOptions & { apply?: boolean; force?: boolean }` | `SkillsWriteResult`; visits installed skill trees and selected integrations |
+`CliRunOptions` accepts `cwd`, `interactive` (defaults to whether stdin and stdout are terminals),
+`prompts`, `writeStdout`, `writeStderr`, and `setExitCode`. Inject them to run the program in tests
+without a terminal:
 
 ```ts anvia-check
-import { initSkills, inspectInstalledSkills } from '@anvia/cli'
+import { runCli } from '@anvia/cli'
 
-const options = {
-  cwd: './my-project',
-  dir: 'agent-skills',
-  targets: ['cursor', 'codex'] as const,
-}
+const lines: string[] = []
 
-const result = initSkills(options)
-console.log(result.created, result.targets)
-console.log(inspectInstalledSkills(options))
+await runCli(['skills', 'list', '--json'], {
+  interactive: false,
+  writeStdout: (line) => lines.push(line),
+})
 ```
 
-Both write functions always include the canonical `anvia` target. Result `created` and `updated`
-arrays cover that canonical copy; integration changes are in `targets`. During preview, `targets[].pending` lists paths that would change;
-`created` and `updated` only contain actual writes. `updateSkills()` writes nothing unless `apply` or
-its compatibility alias `force` is true, including selected AGENTS.md targets. The skill report describes
-the canonical files **after** synchronization. `inspectInstalledSkills()` does not inspect Claude
-copies, Cursor rules, or `AGENTS.md`.
+A domain is `{ name, label, description, commands }`; each `CommandDefinition` has `name`,
+`description`, optional `usage` and `options` (`CommandOptionSpec`: `type`, `short`, `description`,
+`valueName`), and `run(context: CommandContext): Promise<void>`. `CommandContext` provides
+`runtime` (`CliRuntime`), `project` (`ProjectContext`), `positionals`, and parsed `values`.
 
-### Preview and apply programmatically
+## Project context and package manager
+
+| Export | Signature and behavior |
+| --- | --- |
+| `detectProjectContext` | `(cwd?: string) => ProjectContext`. Reads `package.json` and project files: `cwd`, `packageManager`, `hasPackageJson`, `packageName`, `framework` (`next`, `vite`, or `unknown`), `hasTypeScript`, `installedAnviaPackages`, and `dependencies`. |
+| `detectPackageManager` | `(cwd: string, manifest?) => PackageManager`. Uses the `packageManager` field, then lockfiles found walking upward, then `npm_config_user_agent`, then defaults to `pnpm`. |
+| `packageInstallCommand` | `(pm, packages, { dev? }) => CommandInvocation`. Builds `npm install`, `pnpm add`, `yarn add`, or `bun add`, with the dev flag when requested. |
+| `packageExecCommand` | `(pm, bin, args) => CommandInvocation`. Builds `npx`, `pnpm dlx`, `yarn dlx`, or `bunx`. |
+| `installPackages` | `(cwd, pm, packages, { dev?, quiet? }) => void`. **Runs** the install command synchronously; does nothing for an empty list. |
+
+## JSONC and tsconfig
+
+| Export | Signature and behavior |
+| --- | --- |
+| `stripJsonc` | `(source: string) => string`. Removes line comments, block comments, and trailing commas. |
+| `parseJsonc` | `<Value>(source: string) => Value`. Parses after `stripJsonc`. |
+| `loadTsConfig` | `(cwd: string) => ResolvedTsConfig \| undefined`. Reads `tsconfig.json`, or `jsconfig.json`, follows relative and absolute `extends`, and returns `{ baseDir, baseUrl?, paths }`. Package-name `extends` is not followed. |
+
+## Prompts
+
+| Export | Signature and behavior |
+| --- | --- |
+| `createClackPrompts` | `() => PromptAdapter`. Interactive prompts powered by `@clack/prompts`. |
+| `createPlainPrompts` | `(writeStdout, writeStderr) => PromptAdapter`. Writes messages to the given sinks; any `select`, `multiselect`, `confirm`, or `text` call throws. |
+| `CliCancelError` | Thrown when the user cancels a prompt. |
+
+`PromptAdapter` provides `intro`, `outro`, `cancel`, `note`, `info`, `success`, `warn`, `error`,
+and async `select`, `multiselect`, `confirm`, and `text`. Options are `PromptOption`
+(`{ value, label, hint? }`).
+
+## Plans and output
+
+Commands build a list of `PlanAction`s, evaluate them against disk, then preview or execute them.
+
+| Export | Signature and behavior |
+| --- | --- |
+| `evaluatePlan` | `(actions: readonly PlanAction[]) => ActionPlan`. Compares actions with disk without writing. Duplicate paths keep the first action. |
+| `executePlan` | `(plan, { cwd, packageManager, quiet? }) => Promise<PlanExecutionResult>`. **Writes** files, patches marked sections, **installs** packages, and runs tasks for every item that is not `unchanged`. |
+| `emptyPlanExecutionResult` | `(items?) => PlanExecutionResult` with empty lists. |
+| `formatPlanLines`, `formatDisplayPath` | Format plan items and paths relative to `cwd`. |
+| `renderPlanPreview`, `renderPlanResult`, `renderJson` | Write a preview, a result, or a JSON payload through a `CliRuntime`. |
+
+| Type | Shape |
+| --- | --- |
+| `PlanAction` | `WriteFileAction` (`kind: 'write-file'`, `path`, `content`, `mode?`, `overwrite?`), `PatchMarkedSectionAction` (`kind: 'patch-marked-section'`, `path`, `startMarker`, `endMarker`, `section`, `createHeader?`), `InstallPackagesAction` (`kind: 'install-packages'`, `packages`, `dev?`), or `RunTaskAction` (`kind: 'run-task'`, `description`, `run`). Each accepts an optional `group`; file actions also accept `label`. |
+| `PlannedActionStatus` | `create`, `update`, `unchanged`, `skip`, `install`, or `run` |
+| `EvaluatedPlanItem` | `{ action, status, path?, group?, detail, nextContent? }` |
+| `ActionPlan` | `{ items, hasChanges, changeCount, skippedCount }` |
+| `PlanExecutionResult` | `{ created, updated, skipped, installed, ran, items }` |
+
+## Skills
+
+| Export | Signature and behavior |
+| --- | --- |
+| `initSkills` | `(options?: SkillsOptions & { force? }) => Promise<SkillsPlanResult & { result: PlanExecutionResult }>`. **Writes** immediately. Differing files are skipped unless `force`. |
+| `updateSkills` | `(options?: SkillsOptions & { apply? }) => Promise<SkillsPlanResult & { result?: PlanExecutionResult }>`. Returns the preview; **writes** only with `apply: true`. Without `targets`, uses the detected integrations. |
+| `planSkillsSync` | `(options: SkillsOptions & { mode: 'init' \| 'update'; force? }) => SkillsPlanResult`. Plans without writing. |
+| `inspectInstalledSkills` | `(options?: SkillsOptions) => InstalledSkillReport[]`. Compares canonical copies with the bundle. |
+| `detectInstalledSkillTargets` | `(cwd?, { skillsDirectory? }) => SkillsTarget[]`. Detects existing `.claude/skills`, `.cursor/rules`, and `AGENTS.md` integrations for bundled skills. |
+| `skillNames` | `({ skillsDirectory? }) => string[]`. Bundled skill names, sorted. |
+| `skillDescription`, `collectSkillFiles` | Read a skill's description, or list its files relative to a root. |
+| `bundledSkillsDirectory`, `skillsTargetDirectory`, `normalizeSkillsDir` | Resolve the bundled source, the absolute canonical directory, or a validated project-relative directory. Paths outside the project are rejected. |
+| `skillsTargetNames`, `isSkillsTarget` | `['anvia', 'claude', 'codex', 'cursor', 'agents']` and its guard. |
+| `skillsDomain` | The `skills` command group. |
+
+`SkillsOptions` is `{ cwd?, dir?, skills?, skillsDirectory?, targets? }`. `skills` limits the
+operation to named skills; unknown names throw. `SkillsPlanResult` is `{ report, targets, plan }`,
+where `report` is `InstalledSkillReport[]` (`{ name, installed, complete, files }`, with per-file
+`status` of `up-to-date`, `modified`, or `missing`) and `plan` is the `ActionPlan` to inspect:
 
 ```ts anvia-check
 import { updateSkills } from '@anvia/cli'
 
-const options = { cwd: './my-project', targets: ['cursor', 'codex'] as const }
-const preview = updateSkills(options)
-console.log(preview.targets.flatMap((target) => target.pending ?? []))
+const projectRoot = process.cwd()
+const preview = await updateSkills({ cwd: projectRoot })
 
-// Run after reviewing the pending paths.
-const applied = updateSkills({ ...options, apply: true })
-console.log(applied.targets.flatMap((target) => [...target.created, ...target.updated]))
-```
-
-### Skill options and targets
-
-```ts
-// Public type; all fields are optional.
-type SkillsOptions = {
-  cwd?: string
-  dir?: string
-  skillsDirectory?: string
-  targets?: readonly SkillsTarget[]
-}
-
-type SkillsTarget = 'anvia' | 'claude' | 'codex' | 'cursor' | 'agents'
-type SkillsWriteMode = 'init' | 'update'
-```
-
-`skillsTargetNames` is the readonly tuple `['anvia', 'claude', 'codex', 'cursor', 'agents']`.
-`isSkillsTarget(value: string): value is SkillsTarget` validates a target name. `SkillsWriteMode`
-is exported for integrations; `initSkills()` and `updateSkills()` select their own mode.
-
-## Report types
-
-`InstalledFileStatus` and `SkillFileStatus` are both `'up-to-date' | 'modified' | 'missing'`.
-Content comparison is exact; it cannot distinguish local edits from older package content.
-
-```ts
-type InstalledItemFile = {
-  filename: string
-  path: string
-  status: InstalledFileStatus
-}
-
-type InstalledItemReport = {
-  name: RegistryItemName
-  installed: boolean
-  complete: boolean
-  files: InstalledItemFile[]
-}
-
-type InstalledSkillFile = {
-  relativePath: string
-  path: string
-  status: SkillFileStatus
-}
-
-type InstalledSkillReport = {
-  name: string
-  installed: boolean
-  complete: boolean
-  files: InstalledSkillFile[]
-}
-
-type SkillsTargetResult = {
-  pending?: string[]
-  target: SkillsTarget
-  created: string[]
-  updated: string[]
-  skipped: number
-}
-
-type SkillsWriteResult = {
-  report: InstalledSkillReport[]
-  created: string[]
-  updated: string[]
-  targets: SkillsTargetResult[]
+for (const item of preview.plan.items) {
+  if (item.status === 'create' || item.status === 'update') console.log(item.status, item.path)
 }
 ```
 
-`installed` means at least one expected file exists; `complete` means all expected files exist.
-Skill-tree `skipped` counts differing files and missing files skipped during an unforced update.
-Cursor `skipped` counts differing rules; missing unforced-update rules are left absent without
-incrementing that count. AGENTS.md previews list the pending section path without writing; installation and applied updates
-synchronize only the generated section.
+`projectRoot` is your project directory.
 
-`AnviaRegistryItem` describes a shadcn registry item with `$schema`, `name`, `title`, `description`,
-`dependencies: string[]`, `type: 'registry:block' | 'registry:component'`, and `files`. Each file has
-`content`, `path`, `target`, and `type: 'registry:component'`. Optional `css` contains nested shadcn
-CSS rules. Items with one file are components; larger items are blocks.
+## UI
 
-Return to the [CLI overview](/packages/cli).
+| Export | Signature and behavior |
+| --- | --- |
+| `initUiProject` | `(options?: UiInitOptions) => void`. **Runs** the bundled shadcn `init` synchronously. Options: `cwd`, `force`, `template` (`'next'` or `'vite'`), `quiet`. |
+| `addUiRegistryItem` | `(name: RegistryItemName, options?: UiAddOptions) => void`. **Runs** shadcn `add` with a temporary registry file, which it removes afterward. shadcn **writes** component files and **installs** dependencies. Options: `cwd`, `force`, `quiet`. |
+| `inspectInstalledUiItems` | `(options?: UiInspectOptions) => InstalledItemReport[]`. Compares installed files with the registry. Throws without a readable `components.json`. |
+| `planUiUpdate` | `(options?) => { report, plan }`. Plans updates for installed items without writing. |
+| `updateUiItems` | `(options?: UiInspectOptions & { apply? }) => Promise<{ report, plan, result? }>`. **Writes** differing and missing files only with `apply: true`. |
+| `registryItemNames`, `isRegistryItemName`, `closestRegistryItemName` | Item names, guard, and a suggestion within an edit distance of two. |
+| `registryCatalog` | `Record<RegistryItemName, RegistryCatalogEntry>` with `title`, `description`, `files`, and `hasRevealCss`. |
+| `createRegistryItem` | `(name, { packageVersion?, registryDirectory? }) => AnviaRegistryItem`. Builds the shadcn registry JSON that pins `@anvia/react` to the bundled version. |
+| `bundledRegistryDirectory`, `resolveComponentsDirectory` | Resolve the bundled registry, or the project's components directory from `components.json` and path aliases. |
+| `uiDomain` | The `ui` command group. |
+
+`UiInspectOptions` is `{ cwd?, items?, registryDirectory? }`. `InstalledItemReport` is
+`{ name, installed, complete, files }`, where each file has `filename`, `path`, and `status`.
+
+```ts anvia-check
+import { updateUiItems } from '@anvia/cli'
+
+const projectRoot = process.cwd()
+const { plan } = await updateUiItems({ cwd: projectRoot, items: ['chat'] })
+
+if (plan.hasChanges) {
+  const { result } = await updateUiItems({ cwd: projectRoot, items: ['chat'], apply: true })
+  console.log(result?.updated)
+}
+```
+
+## Memory
+
+| Export | Signature and behavior |
+| --- | --- |
+| `initMemory` | `(options: MemoryInitOptions & { dryRun? }) => Promise<MemoryPlanResult & { result? }>`. **Writes** the helper and patches files, **installs** missing packages, and **runs** the schema generator unless `dryRun`. |
+| `planMemoryInit` | `(options: MemoryInitOptions, project?) => MemoryPlanResult`. Plans without writing. |
+| `checkMemorySetup` | `(options?: MemoryCheckOptions) => MemoryCheckReport`. Read-only; does not connect to a database. `ok` is false when any check has status `fail`. |
+| `missingMemoryPackages` | `(project, backend) => string[]`. `@anvia/core` and the backend package when missing from `package.json`. |
+| `supportsUnflaggedNodeSqlite` | `(nodeVersion: string) => boolean`. True for Node 22.13+, 23.4+, and 24+. |
+| `memoryBackendNames`, `memoryBackendCatalog`, `isMemoryBackendName` | `sqlite`, `postgres`, `drizzle`, `prisma`, with label, package name, and description. |
+| `detectInstalledMemoryBackends`, `detectRecommendedMemoryBackend` | Backends found in dependencies, and the default: Drizzle, then Prisma, then PostgreSQL (`pg`), then SQLite. |
+| `detectPrismaMajorVersion`, `detectDrizzleSchemaPath`, `detectPrismaSchemaPath`, `detectPrismaContractPath` | Detect the Prisma major version and schema or contract paths. |
+| `defaultMemoryHelperPath` | `(project) => string`. Default helper path. |
+| `hasDrizzleMemorySchema`, `hasPrisma7MemoryModels`, `hasPrisma8MemoryModels` | Test file content for the generated tables or models. |
+| `normalizeProjectRelativePath`, `validatePrisma8ContractPath`, `validateEnvVarName` | Validate user input. Paths outside the project throw. |
+| `renderMemoryHelperFile`, `renderPostgresEnvSection`, `renderSqliteGitignoreSection` | Render the helper file and the marked `.env.example` and `.gitignore` sections. |
+| `buildDrizzleSchemaCliArgs`, `buildPrismaSchemaCliArgs`, `resolvePackageCliEntry` | Build arguments for, and locate, the `@anvia/memory-drizzle` or `@anvia/memory-prisma` package CLI in `node_modules`. |
+| `runDrizzleSchemaCli`, `runPrismaSchemaCli` | **Run** that package CLI synchronously with Node. |
+| `memoryDomain` | The `memory` command group. |
+
+`MemoryInitOptions` is `{ backend, cwd?, outputPath?, dbPath?, envVar?, prismaVersion?, schemaPath?,
+contractPath?, placement?, install?, runSchemaGenerator?, force?, quiet? }`; `placement` is
+`'separate'` or `'append'`. `MemoryPlanResult` is `{ backend, outputPath, packagesToInstall, plan,
+nextSteps }`. `MemoryCheckReport` is `{ ok, backends, checks }`, with each check
+`{ id, status, message, hint? }`.
+
+```ts anvia-check
+import { checkMemorySetup, initMemory } from '@anvia/cli'
+
+const projectRoot = process.cwd()
+const preview = await initMemory({ cwd: projectRoot, backend: 'sqlite', dryRun: true })
+console.log(preview.plan.items.map((item) => item.path), preview.nextSteps)
+
+const report = checkMemorySetup({ cwd: projectRoot, backend: 'sqlite' })
+if (!report.ok) console.log(report.checks.filter((check) => check.status === 'fail'))
+```
+
+## Changes from 1.5.x
+
+| 1.5.x | 1.6.0 |
+| --- | --- |
+| `initializeProject(options)` | `initUiProject(options)` |
+| `addRegistryItem(name, { overwrite })` | `addUiRegistryItem(name, { force })` |
+| `inspectInstalledItems(options)` | `inspectInstalledUiItems(options)` |
+| `updateInstalledItems(options)` returning `{ updated }` | `await updateUiItems({ ...options, apply: true })` returning `{ report, plan, result? }` |
+| `initSkills()` and `updateSkills()` returning `SkillsWriteResult` synchronously | Async; return `SkillsPlanResult` plus `result` |
+| `SkillsWriteResult`, `SkillsTargetResult`, `SkillsWriteMode` | Removed; inspect `plan.items` and `PlanExecutionResult` |
+| Root `anvia init`, `anvia add`, `anvia update` | Removed; use `anvia ui init`, `anvia ui add`, `anvia ui update` |
+| `ui add --overwrite` | `ui add --force` |
+| `ui update --overwrite`, `skills update --force` | Removed; use `--apply` |
+
+`createRegistryItem`, `registryItemNames`, `isRegistryItemName`, `closestRegistryItemName`,
+`skillNames`, `skillsTargetNames`, `isSkillsTarget`, `bundledSkillsDirectory`,
+`skillsTargetDirectory`, and the `Installed*` report types keep their names. See
+[Releases](/packages/cli/releases).

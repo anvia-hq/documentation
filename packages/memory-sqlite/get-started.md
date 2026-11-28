@@ -29,6 +29,16 @@ A caller-owned database can be injected through `{ database }`: any driver imple
 
 Keep the same `sessionId`, `userId`, and relevant metadata when continuing a conversation; those values form the default storage scope.
 
+## Set it up with the CLI
+
+With `@anvia/cli` 1.6.0 or later, one command installs `@anvia/core` and `@anvia/memory-sqlite`, writes a `createMemoryStore()` helper that calls `ensure()`, and adds the database files to `.gitignore`:
+
+```sh
+pnpm dlx @anvia/cli memory init sqlite
+```
+
+It does not connect to the database. See [CLI session memory](/packages/cli/memory) for options and the files it changes.
+
 ## Next
 
 - [Configuration](/packages/memory-sqlite/configuration)

@@ -6,7 +6,7 @@ only validate APIs present in examples; they cannot reveal an exported API that 
 ## Source and inventory
 
 `scripts/sdk-coverage.json` records 102 public entrypoints across 37 public SDK packages at reviewed
-source revision `386b66ba97225f6378d57c586e0f75173d3efc8d`. Each entry links its owning guide and
+source revision `bb93ed32b623b7fb1c06f706427d7d481b82a60e`. Each entry links its owning guide and
 reference, with an export-name count and SHA-256 snapshot. The checker resolves TypeScript exports
 from source, including re-exports and types; `@anvia/core/internal/*` is excluded, as would be any
 package marked private. A new/removed entrypoint or changed exported name set requires editorial
@@ -20,7 +20,14 @@ tutorial. The `features` entries tie selected APIs to complete examples and name
 one named test may cover more than one feature; `utilities` records reference coverage or a reason
 for excluding a dedicated tutorial.
 
-A second 2026-11-28 review moves the baseline from `dd0dec5c` to `386b66ba`. It adds the 15
+A third 2026-11-28 review moves the baseline from `386b66ba` to `bb93ed32`. Only `@anvia/cli`
+changed: 1.6.0 rebuilt the CLI on a shared command foundation, added the `memory` domain, and grew the
+root export from 30 to 139 names while removing `addRegistryItem`, `initializeProject`,
+`inspectInstalledItems`, `updateInstalledItems`, `SkillsTargetResult`, `SkillsWriteMode`, and
+`SkillsWriteResult`. The [CLI API reference](/packages/cli/api-reference) documents the new surface
+and the [1.6.0 release notes](/packages/cli/releases#breaking-changes-in-1-6-0) map the removals.
+
+A second 2026-11-28 review moved the baseline from `dd0dec5c` to `386b66ba`. It added the 15
 `@anvia/extensions` 0.3.0 entrypoints (root, `tools`, ten toolkit subpaths, `guardrails`,
 `middlewares`, and `hooks`), documented under [`@anvia/extensions`](/packages/extensions). It also
 covers `@anvia/core` 1.25.1 (`createToolkit`, `isToolkit`, and toolkit types in `@anvia/core` and

@@ -6,7 +6,7 @@ copies these files; it does not execute the scripts or start an Anvia agent.
 
 ## Bundled skills
 
-CLI `1.5.0` includes these ten skills:
+CLI `1.6.0` includes these nine skills:
 
 | Skill | Use it for |
 | --- | --- |
@@ -19,7 +19,6 @@ CLI `1.5.0` includes these ten skills:
 | `anvia-pipeline` | Sequential, parallel, batch, and agent pipeline stages |
 | `anvia-rag` | Chunking, embeddings, vector stores, knowledge graphs, and retrieval |
 | `anvia-studio` | Serving and inspecting agents, traces, approvals, and observability |
-| `release-notes` | A generic release-note drafting demo |
 
 Since CLI `1.5.8`, the bundled skills are manual-invocation only. Each `SKILL.md` sets
 `disable-model-invocation: true` (Claude Code), and each `agents/openai.yaml` sets
@@ -30,8 +29,15 @@ Claude Code or `$anvia-agent` in Codex; the agent does not load it on its own.
 anvia skills list
 ```
 
-`list` prints bundled names, rather than inspecting installed files. The CLI has no per-skill
-installation flag.
+`list` prints bundled names and descriptions, rather than inspecting installed files. Since 1.6.0,
+`skills init` and `skills update` accept skill names to act on only those skills:
+
+```sh
+anvia skills init anvia-agent anvia-chat --claude
+```
+
+Unknown names fail with the list of available skills. The `release-notes` demo skill was removed
+from the bundle in 1.6.0.
 
 ## Install the canonical files
 
@@ -99,32 +105,37 @@ requires `--apply`.
 Preview the canonical copy and selected integrations:
 
 ```sh
-anvia skills update --claude --cursor --codex
+anvia skills update
 ```
 
-The preview lists paths that would change and writes nothing, including `AGENTS.md`. Apply the
-same selection explicitly:
+The preview lists paths that would change and writes nothing, including `AGENTS.md`. Apply it
+explicitly:
 
 ```sh
-anvia skills update --claude --cursor --codex --apply
+anvia skills update --apply
 ```
 
-Target choices are not saved. Without flags, updates only visit the canonical copy. Comparisons
+Without target flags, `update` detects the integrations already installed: `.claude/skills/<name>/`
+or `.cursor/rules/<name>.mdc` for a bundled skill name, and the Anvia section markers in `AGENTS.md`.
+Target flags replace detection. A custom canonical directory is not detected, so repeat `--dir`.
+In an interactive terminal, `--apply` asks for confirmation; pass `--yes` in scripts. Comparisons
 use the skills bundled with the CLI build you run.
 
 | Target | Preview | With `--apply` |
 | --- | --- | --- |
 | Canonical and Claude skill trees | List differing and missing files inside installed skills | Replace differing files and restore missing files within installed skills |
-| Cursor rules | List differing and missing rules | Replace differing rules and create missing rules for all bundled skills |
+| Cursor rules | List differing and missing rules for installed skills | Replace differing rules and create missing rules for installed skills |
 | AGENTS.md / Codex | Report a pending generated section without writing | Create or refresh the generated section, preserving surrounding instructions |
 
-`skills update --force` remains a compatibility alias for `--apply`. During installation,
-`skills init --force` still allows replacing differing skill files and Cursor rules.
+`skills update --force` was removed in 1.6.0 and is rejected as an unknown option; use `--apply`.
+During installation, `skills init --force` replaces differing skill files and Cursor rules; without
+it, `init` keeps existing differing files and reports them as skipped.
 
 For skill trees, a skill counts as installed when at least one file expected by the bundle exists.
 Removing an entire skill directory prevents `update`, including `--apply`, from reinstalling it.
-Run `skills init` to restore it. Cursor rules and the AGENTS.md list are generated from all bundled
-names, so they can still point to a skill directory you removed.
+Run `skills init` to restore it. Since 1.6.0, `update` rebuilds the AGENTS.md list from installed
+skills, so a removed skill drops out of it after `--apply`. It never deletes files: remove the
+Cursor rule for a skill you deleted yourself.
 
 The comparison cannot tell a local customization from an older bundled file: both differ from
 the current bundle. Review or commit your changes before using `--apply`.

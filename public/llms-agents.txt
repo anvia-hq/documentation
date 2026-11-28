@@ -1,7 +1,7 @@
 # Anvia Agents, Tools, and MCP
 
 > Current stable v1 implementation context for coding agents. Updated 2026-11-28; reviewed against
-> Anvia SDK `386b66ba` (`@anvia/core` 1.25.1, `@anvia/extensions` 0.3.0).
+> Anvia SDK `bb93ed32` (`@anvia/core` 1.25.1, `@anvia/extensions` 0.3.0, `@anvia/cli` 1.6.0).
 
 Anvia is a provider-neutral TypeScript runtime. The host application owns authentication,
 authorization, tenant scope, business services, persistence policy, deployment, and the response
@@ -228,7 +228,9 @@ tool arguments, tool results, or secrets.
 
 Session memory is opt-in through the Agent `memory` option. `InMemoryMemoryStore` suits tests and
 single processes; `@anvia/memory-postgres`, `@anvia/memory-sqlite`, `@anvia/memory-drizzle`, and
-`@anvia/memory-prisma` persist history in the application's database. Configure compaction under
+`@anvia/memory-prisma` persist history in the application's database; `pnpm dlx @anvia/cli memory init <backend>`
+(CLI 1.6.0+) installs the package, writes a helper, and generates Drizzle/Prisma schema, without running
+migrations. Configure compaction under
 `memory: { store, compaction: { trigger: { afterTokens }, retention, compactor } }`. `compactor` is
 required, for example `createSummaryMemoryCompactor({ model })`. `retention.recentTurns` keeps that
 many complete user-led turns (default 1) and `recentToolTurns` keeps completed tool rounds;

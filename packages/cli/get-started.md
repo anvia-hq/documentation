@@ -17,8 +17,9 @@ The guides use `anvia` as shorthand for either form. For example:
 pnpm dlx @anvia/cli skills init --cwd /path/to/my-project --codex
 ```
 
-These guides describe CLI `1.5.4`. If `ui` or `--apply` is unknown, you are running a release older
-than `1.4.0`; see [Troubleshooting](/packages/cli/troubleshooting#grouped-commands-or-apply-are-unknown).
+These guides describe CLI `1.6.0`; at review time npm's published tag was `1.5.8`, so check
+`anvia --version`. If `memory` is unknown, you are running a release older than `1.6.0`. If `ui` or
+`--apply` is unknown, you are running a release older than `1.4.0`; see [Troubleshooting](/packages/cli/troubleshooting#grouped-commands-or-apply-are-unknown).
 
 ## Install knowledge for your coding agent
 
@@ -42,8 +43,12 @@ anvia skills init --codex --cursor --dir agent-skills --cwd ./my-project
 ```
 
 Skills installation needs no React application, shadcn configuration, or provider API key.
-Read [Agent Skills](/packages/cli/agent-skills) for the catalog and output paths. Repeat target
-flags and directory options during later updates.
+Read [Agent Skills](/packages/cli/agent-skills) for the catalog and output paths. Later updates
+detect the Claude Code, Cursor, and AGENTS.md integrations already installed, so only `--dir` and
+`--cwd` need repeating.
+
+In an interactive terminal, `skills init` without target flags asks which integrations to configure
+and where the canonical directory lives. Pass `--yes` (or target flags and `--dir`) in scripts and CI.
 
 ## Prepare an existing React application
 
@@ -71,20 +76,33 @@ anvia ui add chat
 
 Follow the [component guide](/packages/cli/components) to connect `Chat` to a controller and server.
 
+## Set up session memory
+
+From a project that already has a `package.json`:
+
+```sh
+anvia memory list
+anvia memory init sqlite
+anvia memory check
+```
+
+`memory init` installs `@anvia/core` and the backend package with your package manager and writes a
+helper file. Read [Memory](/packages/cli/memory) for each backend's files, flags, and next steps.
+
 ## Preview and apply updates
 
 Both update commands write nothing by default, including selected agent integrations:
 
 ```sh
 anvia ui update composer
-anvia skills update --codex --cursor
+anvia skills update
 ```
 
 Review the listed paths, then repeat the command with `--apply`:
 
 ```sh
 anvia ui update composer --apply
-anvia skills update --codex --cursor --apply
+anvia skills update --apply
 ```
 
 Applying changes replaces differing files without merging local edits. Read the

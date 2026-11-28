@@ -25,6 +25,16 @@ const agent = new Agent({
 
 The client is lazy. `ensure()` provisions and verifies the extension, tables, and index. Production deployments usually run the exported schema SQL during migrations, then call `validate()` at startup.
 
+## Set it up with the CLI
+
+With `@anvia/cli` 1.6.0 or later, one command installs `@anvia/core` and `@anvia/memory-postgres`, writes a `createMemoryStore()` helper that reads the connection string from `DATABASE_URL`, and adds a placeholder entry to `.env.example`:
+
+```sh
+pnpm dlx @anvia/cli memory init postgres --env-var DATABASE_URL
+```
+
+It does not connect to the database. See [CLI session memory](/packages/cli/memory) for options and the files it changes.
+
 ## Next
 
 - [Configuration](/packages/memory-postgres/configuration)

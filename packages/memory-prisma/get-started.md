@@ -61,6 +61,16 @@ The `/v8` entrypoint supports inspection, transactional compaction, custom model
 same scope/error policies as the Prisma 7 store. The application owns migrations and closes the
 client during shutdown.
 
+## Set it up with the CLI
+
+With `@anvia/cli` 1.6.0 or later, one command installs `@anvia/core` and `@anvia/memory-prisma`, writes a `createMemoryStore(client)` helper, and runs this package's model generator (use `--prisma-version 8 --contract <path>` for Prisma 8); install the Prisma client and run migrations yourself:
+
+```sh
+pnpm dlx @anvia/cli memory init prisma --prisma-version 7
+```
+
+It does not connect to the database. See [CLI session memory](/packages/cli/memory) for options and the files it changes.
+
 ## Next
 
 - [Schema and migrations](/packages/memory-prisma/schema-and-migrations)

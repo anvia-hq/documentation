@@ -21,9 +21,9 @@ documentation baseline, Core is `1.25.1`, Studio is `1.6.0`, and the graph packa
 (`@anvia/neo4j` and `@anvia/memgraph` are `1.2.0`); other packages can have different versions.
 Check the package's release page or npm metadata rather than assuming one repository-wide version.
 
-These are versions in the reviewed SDK source (`386b66ba`, 2026-11-28), not a live npm-tag query.
+These are versions in the reviewed SDK source (`bb93ed32`, 2026-11-28), not a live npm-tag query.
 Durable is `1.0.1`, Azure and Jev are `1.0.0`, Client is `1.10.0`, and Server is `1.5.1`. Sandbox is
-`1.5.0`, Anthropic is `1.4.3`, React is `1.4.0`, and the headless primitives now ship inside `@anvia/react`; the separate
+`1.5.0`, Anthropic is `1.4.3`, CLI is `1.6.0` (npm still served `1.5.8` at review time), React is `1.4.0`, and the headless primitives now ship inside `@anvia/react`; the separate
 React UI package was removed. `@anvia/extensions` is `0.3.0`: it is pre-1.0, outside the stable v1
 boundary, and may change in minor releases. Pin exact versions in production environments when upgrades require
 deliberate review.
@@ -44,7 +44,7 @@ public behavior did not change.
 
 ## Lens server versus SDK
 
-Lens server documentation has its own [source/release review](/lens/#reviewed-baselines) dated 2026-11-23, with deployment/startup guidance checked against v0.20.1. Evaluation guidance was rechecked on 2026-11-28 against Lens v0.22.1, which stores per-trial evaluation results (trial number, trial count, and cache status). The SDK inventory is reviewed at `386b66ba` with `@anvia/lens` source 1.3.2; npm’s 1.2.5 artifact was independently checked for prompt APIs, and later source releases add OpenTelemetry 3.x alignment. Server and adapter versions are not synchronized. Use release-matched Compose assets and verify declared SDK ranges rather than refreshing coverage snapshots solely for a newer server.
+Lens server documentation has its own [source/release review](/lens/#reviewed-baselines) dated 2026-11-23, with deployment/startup guidance checked against v0.20.1. Evaluation guidance was rechecked on 2026-11-28 against Lens v0.22.1, which stores per-trial evaluation results (trial number, trial count, and cache status). The SDK inventory is reviewed at `bb93ed32` with `@anvia/lens` source 1.3.2; npm’s 1.2.5 artifact was independently checked for prompt APIs, and later source releases add OpenTelemetry 3.x alignment. Server and adapter versions are not synchronized. Use release-matched Compose assets and verify declared SDK ranges rather than refreshing coverage snapshots solely for a newer server.
 
 ## Runtime compatibility
 
@@ -61,7 +61,9 @@ Some adapters require a specific Node.js version, browser runtime, native depend
 - `@anvia/memgraph` requires Memgraph 3.6 or newer and matching vector dimensions;
 - `@anvia/mcp` requires Node.js 20 or newer and pins MCP protocol `2026-07-28` by default;
 - `@anvia/cli` requires Node.js 20.18.1 or newer; its UI setup targets existing Next.js or Vite
-  applications, while skills installation works in any project. CLI `1.3.0` and earlier have a
+  applications, while skills installation works in any project. CLI `1.6.0` removed the root
+  `init`/`add`/`update` aliases and several programmatic exports; see the
+  [1.6.0 breaking changes](/packages/cli/releases#breaking-changes-in-1-6-0). CLI `1.3.0` and earlier have a
   [React version-selection limitation](/packages/cli/troubleshooting#react-version-cannot-be-found)
   fixed in `1.4.0`;
 - Core document helpers operate on application-normalized text and do not require a file-parser peer;

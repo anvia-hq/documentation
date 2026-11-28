@@ -1036,6 +1036,7 @@ export default defineConfig({
                 { text: 'Get started', link: '/packages/cli/get-started' },
                 { text: 'Agent Skills', link: '/packages/cli/agent-skills' },
                 { text: 'Editable components', link: '/packages/cli/components' },
+                { text: 'Memory', link: '/packages/cli/memory' },
                 { text: 'API', link: '/packages/cli/api-reference' },
                 { text: 'Troubleshooting', link: '/packages/cli/troubleshooting' },
                 { text: 'Releases', link: '/packages/cli/releases' }

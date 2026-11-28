@@ -12,6 +12,16 @@ pnpm add @anvia/core @anvia/memory-prisma @prisma/client
 
 Use the adapter that matches the database layer the application already operates. See [Store adapters](/sdk/memory/store-adapters) for Drizzle, direct Postgres, and SQLite alternatives.
 
+### Set it up with the CLI
+
+`@anvia/cli` 1.6.0 and later can install the adapter and write a `createMemoryStore()` helper for you. It recommends a backend from your existing dependencies and, for Drizzle and Prisma, generates the memory schema without applying migrations:
+
+```sh
+pnpm dlx @anvia/cli memory init
+```
+
+Edit the generated helper to add the scope keys described below. See [CLI session memory](/packages/cli/memory) for every option and the files it changes.
+
 ## 2. Create the store
 
 ```ts
