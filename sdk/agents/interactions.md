@@ -1,10 +1,12 @@
 # Interactions and continuations
 
 An Agent interaction is an intentional, JSON-safe boundary where one run phase ends and control
-returns to the application. Anvia v1 supports two interaction types:
+returns to the application. Anvia v1 supports three interaction types:
 
 - `tool-approval` asks whether one validated tool call may execute;
-- `tool-question` asks for structured human answers before the tool call continues.
+- `tool-question` asks for structured human answers before the tool call continues;
+- `tool-response` collects a value the user submits for a tool call — a generative UI form, for
+  example — and resumes with it as the tool result.
 
 `generate()` and the terminal event from `stream()` return the same `interaction` outcome. It
 contains the public interaction request plus an opaque continuation that trusted server code can
@@ -79,6 +81,63 @@ if (result.type === 'interaction' && result.interaction.type === 'tool-question'
 
 Core rejects missing, duplicate, or undeclared choice answers when custom input is disabled.
 
+## Collect a user-submitted tool response
+
+A response tool suspends the call before any handler runs and resumes with the value the user
+submitted. `requiresResponse` lives on `createUITool` from `@anvia/core/ui`; `Tool.requiresResponse`
+and `Tool.parseOutput` in `@anvia/core/tool` are the runtime contract behind it.
+
+```ts
+import { Agent } from '@anvia/core/agent'
+import { createUITool, defineUITool } from '@anvia/core/ui'
+import { z } from 'zod'
+
+const collectPlan = defineUITool({
+  name: 'collect_plan',
+  description: 'Ask which plan fits and collect an optional note.',
+  inputSchema: z.object({ choices: z.array(z.string().min(1)).min(2) }),
+  outputSchema: z.object({ choice: z.string().min(1), note: z.string().optional() }),
+})
+
+const planTool = createUITool(collectPlan, { requiresResponse: true })
+const agent = new Agent({ id: 'onboarding', model, tools: [planTool] })
+```
+
+`requiresResponse` cannot be combined with a `handler` or with `requiresApproval`: the option types
+set both to `never`, and `createUITool` throws a `TypeError` if either is supplied at runtime. With the tool registered on the
+agent, `generate()` returns `type: 'interaction'` whose `interaction.type` is `'tool-response'`, with
+the validated arguments as `interaction.input` for the application to render:
+
+```ts
+let result = await agent.generate({ prompt: 'Which plan fits my team?' })
+
+if (result.type === 'interaction' && result.interaction.type === 'tool-response') {
+  result = await agent.resume(result.continuation, {
+    type: 'tool-response',
+    output: { choice: 'team', note: 'Four seats' },
+  })
+}
+
+if (result.type === 'response') console.log(result.output)
+```
+
+Core validates `output` with the tool's `parseOutput` before recording it. For a declaration with an
+`outputSchema` that is the declared schema; a declaration without one has a string result
+(`z.string()`), so declare `outputSchema` whenever the submitted value is structured. The resume
+records a `tool-response-response` tool message part and continues the same turn from that tool
+result, including any remaining tool calls. The tool must still be registered with
+`requiresResponse: true` when the response arrives, and a value that fails validation fails the
+resume rather than reaching the model. `model` is application-owned, as in every agent example.
+
+In the browser, `chat.interactions.pending` and `useHumanInput().responses.pending` list pending
+response requests, and `chat.respondToInteraction({ interactionId, response })` with
+`{ type: 'tool-response', output }` sends one. `chat.status` is `waiting` while the run is suspended,
+and `chat.respondingInteractions` holds the IDs currently in flight.
+`HumanInputPrimitive.Panel` and `HumanInputPrimitive.Status` cover only approvals and questions, so
+render a response request from `responses` in your own component. The server still owns
+authorization and the continuation. See [generative UI](/sdk/tools/generative-ui) for the complete
+widget example.
+
 ## Continue a stream
 
 Consume a stream through its terminal outcome. When it yields an interaction, resume with
@@ -129,8 +188,8 @@ Import the public boundary APIs from `@anvia/core/agent/interactions`:
 | API | Validates |
 | --- | --- |
 | `parseAgentContinuation(value)` | Continuation envelope, interaction shape, and strict-JSON state. |
-| `parseAgentInteractionRequest(value)` | Approval/question request shape, IDs, and question definitions. |
-| `parseAgentInteractionResponse(value)` | Response shape, including nonblank question answers. |
+| `parseAgentInteractionRequest(value)` | Approval, question, and tool-response request shape, IDs, and question definitions. |
+| `parseAgentInteractionResponse(value)` | Response shape, including nonblank question answers and strict-JSON tool output. |
 | `assertAgentInteractionResponse(request, response)` | Matching interaction type and exact question coverage; allowed choices when custom answers are disabled. |
 
 The corresponding `agentContinuationSchema`, `agentInteractionRequestSchema`, and

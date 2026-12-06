@@ -45,6 +45,14 @@ A score response must include a legend with exactly the numbered rubric levels a
 - Invalid answer envelopes, unknown options, invalid probabilities, mismatched legends, and invalid usage throw `DecisionProviderOutputError`.
 - Model-listing failures become `ModelListingError`.
 
+## Gateways
+
+Decisions normally go to the SDK's `/v1/systemone` path on `baseUrl`. A gateway that exposes the
+decision API elsewhere, or rejects request bodies compressed with zstd, is configured on the client
+rather than in the decision call: `decisionEndpoint` moves the decision request, `compression: false`
+sends bodies uncompressed, and `fetch` replaces the transport. Model listing and every other call
+keep `baseUrl`. See [Configuration](/packages/jev/configuration#use-a-gateway-such-as-openrouter).
+
 ## Unsupported surfaces
 
 The adapter exposes no completion, embedding, OCR, or media factory. Use another Anvia provider for agents and retrieval, or the official SDK directly for TypeSafe-native surfaces.

@@ -78,10 +78,10 @@ The hub authorizes each daemon to one sandbox and routes calls; it does not crea
 
 ## Build a desktop image
 
-For a virtual display that an agent can see and drive, generate an image with the desktop programs and daemon:
+For a virtual display that an agent can see and drive, generate an image with the desktop programs and daemon. `--feature desktop-shell` adds a dock, a terminal, a file manager, a dark theme, and a Chromium launcher; `--feature desktop` is the minimal image:
 
 ```sh
-pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image --name desk --feature desktop
+pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image --name desk --feature desktop-shell
 docker run --rm anvia-sandbox-desk:latest \
   /opt/anvia-daemon/node_modules/.bin/anvia-sandbox-daemon --check --require=desktop
 ```

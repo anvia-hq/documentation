@@ -1,6 +1,6 @@
 # `@anvia/extensions` API reference
 
-Exports of `@anvia/extensions` **0.3.0**, grouped by subpath. Toolkit factories return core's
+Exports of `@anvia/extensions` **0.6.0**, grouped by subpath. Toolkit factories return core's
 `Toolkit`, and every toolkit options type extends core `ToolkitOptions<ToolName>`
 (`include`, `exclude`, `prefix`, `requiresApproval`, `timeoutMs`, `instructions`). See
 [Toolkits](/packages/extensions/toolkits) and
@@ -22,6 +22,17 @@ Exports of `@anvia/extensions` **0.3.0**, grouped by subpath. Toolkit factories 
 | `@anvia/extensions/tools/scratchpad` | Notes toolkit |
 | `@anvia/extensions/tools/datetime` | Date and time toolkit |
 | `@anvia/extensions/tools/math` | Calculator toolkit |
+| `@anvia/extensions/tools/web-crawl` | Web crawl toolkit and Firecrawl and Jina providers |
+| `@anvia/extensions/tools/tavily` | Tavily API toolkit |
+| `@anvia/extensions/tools/exa` | Exa API toolkit |
+| `@anvia/extensions/tools/twelve-data` | Twelve Data toolkit and client |
+| `@anvia/extensions/tools/alpha-vantage` | Alpha Vantage toolkit and client |
+| `@anvia/extensions/tools/reasoning` | Reasoning toolkit |
+| `@anvia/extensions/tools/user-feedback` | User question toolkit |
+| `@anvia/extensions/tools/sql` | SQL toolkit and read-only guards |
+| `@anvia/extensions/tools/code-interpreter` | Sandboxed code toolkit |
+| `@anvia/extensions/tools/email` | Email toolkit and Resend provider |
+| `@anvia/extensions/tools/ui` | Chart and table toolkit |
 | `@anvia/extensions/guardrails` | Guardrail policies |
 | `@anvia/extensions/middlewares` | Agent middlewares |
 | `@anvia/extensions/hooks` | Lifecycle hooks |
@@ -239,6 +250,433 @@ function evaluateMathExpression(
   options?: { maxExpressionLength?: number; maxDepth?: number },
 ): number
 ```
+
+### `@anvia/extensions/tools/web-crawl`
+
+```ts
+function webCrawl(options: WebCrawlOptions): Toolkit
+type WebCrawlToolName = 'crawl' | 'map_site' | 'extract'
+type WebCrawlPage = { url: string; title?: string; content: string }
+type WebCrawlRequest = {
+  url: string
+  maxPages: number
+  maxDepth: number
+  includePaths?: readonly string[]
+  excludePaths?: readonly string[]
+  abortSignal?: AbortSignal
+}
+type WebCrawlResponse = { pages: readonly WebCrawlPage[] }
+type WebMapRequest = { url: string; limit: number; search?: string; abortSignal?: AbortSignal }
+type WebMapResponse = { urls: readonly string[] }
+type WebExtractRequest = {
+  urls: readonly string[]
+  prompt?: string
+  schema?: Record<string, unknown>
+  abortSignal?: AbortSignal
+}
+type WebExtractResult = { url: string; data: unknown }
+type WebExtractResponse = { results: readonly WebExtractResult[] }
+interface WebCrawlProvider {
+  readonly name: string
+  crawl?(request: WebCrawlRequest): Promise<WebCrawlResponse>
+  map?(request: WebMapRequest): Promise<WebMapResponse>
+  extract?(request: WebExtractRequest): Promise<WebExtractResponse>
+}
+type WebCrawlOptions = ToolkitOptions<WebCrawlToolName> & UrlSafetyOptions & {
+  provider: WebCrawlProvider
+  maxPages?: number
+  maxPagesLimit?: number
+  maxDepth?: number
+  maxDepthLimit?: number
+  mapLimit?: number
+  mapLimitLimit?: number
+  maxExtractUrls?: number
+  maxCharsPerPage?: number
+  maxTotalChars?: number
+}
+
+function firecrawlCrawl(options: FirecrawlCrawlProviderOptions): WebCrawlProvider
+function jinaCrawl(options?: JinaCrawlProviderOptions): WebCrawlProvider
+type FirecrawlCrawlProviderOptions = {
+  apiKey: string
+  baseUrl?: string
+  pollIntervalMs?: number
+  maxWaitMs?: number
+  timeoutMs?: number
+  fetch?: typeof globalThis.fetch
+}
+type JinaCrawlProviderOptions = {
+  apiKey?: string
+  baseUrl?: string
+  timeoutMs?: number
+  fetch?: typeof globalThis.fetch
+}
+```
+
+`UrlSafetyOptions` adds `allowedHosts`, `blockedHosts`, `allowedOrigins`, `allowPrivateAddresses`,
+and `resolveAddress`. The toolkit registers only the tools its provider implements.
+
+### `@anvia/extensions/tools/tavily`
+
+```ts
+function tavilyTools(options: TavilyToolsOptions): Toolkit
+type TavilyToolName =
+  | 'tavily_search'
+  | 'tavily_extract'
+  | 'tavily_crawl'
+  | 'tavily_map'
+  | 'tavily_research'
+  | 'tavily_research_stream'
+  | 'tavily_research_get'
+  | 'tavily_feedback'
+  | 'tavily_usage'
+  | 'tavily_logs'
+  | 'tavily_generate_keys'
+  | 'tavily_deactivate_keys'
+  | 'tavily_key_info'
+  | 'tavily_org_usage'
+type TavilyToolsOptions = ToolkitOptions<TavilyToolName> & UrlSafetyOptions & {
+  apiKey: string
+  baseUrl?: string
+  enterpriseBaseUrl?: string
+  projectId?: string
+  sessionId?: string
+  humanId?: string
+  maxResponseBytes?: number
+  maxCharsPerResult?: number
+  maxTotalChars?: number
+  maxLimit?: number
+  maxOutputChars?: number
+  timeoutMs?: number
+  fetch?: typeof globalThis.fetch
+}
+```
+
+### `@anvia/extensions/tools/exa`
+
+```ts
+function exaTools(options: ExaToolsOptions): Toolkit
+type ExaToolName =
+  | ExaSearchToolName
+  | ExaMonitorToolName
+  | ExaAgentToolName
+  | ExaBatchToolName
+  | ExaWebsetsToolName
+  | ExaTeamManagementToolName
+type ExaSearchToolName = 'search' | 'get_contents' | 'answer' | 'find_similar'
+type ExaMonitorToolName =
+  | 'create_monitor'
+  | 'list_monitors'
+  | 'get_monitor'
+  | 'update_monitor'
+  | 'delete_monitor'
+  | 'trigger_monitor'
+  | 'batch_monitors'
+  | 'list_monitor_runs'
+  | 'get_monitor_run'
+type ExaAgentToolName =
+  | 'create_agent_run'
+  | 'list_agent_runs'
+  | 'get_agent_run'
+  | 'cancel_agent_run'
+  | 'stop_agent_run'
+  | 'delete_agent_run'
+  | 'list_agent_run_events'
+type ExaBatchToolName = 'create_batch' | 'list_batches' | 'get_batch' | 'cancel_batch' | 'delete_batch'
+type ExaWebsetsToolName = 'create_webset' | 'list_websets' | 'get_webset' | 'update_webset'
+  | 'delete_webset' | 'cancel_webset' | 'preview_webset' | 'list_webset_items'
+  | 'get_webset_item' | 'delete_webset_item' | 'create_webset_search' | 'get_webset_search'
+  | 'cancel_webset_search' | 'create_webset_enrichment' | 'get_webset_enrichment'
+  | 'update_webset_enrichment' | 'delete_webset_enrichment' | 'cancel_webset_enrichment'
+  | 'create_import' | 'list_imports' | 'get_import' | 'update_import' | 'delete_import'
+  | 'create_websets_monitor' | 'list_websets_monitors' | 'get_websets_monitor'
+  | 'update_websets_monitor' | 'delete_websets_monitor' | 'list_websets_monitor_runs'
+  | 'get_websets_monitor_run' | 'create_webhook' | 'list_webhooks' | 'get_webhook'
+  | 'update_webhook' | 'delete_webhook' | 'list_webhook_attempts' | 'list_events'
+  | 'get_event' | 'get_team_info'
+type ExaTeamManagementToolName =
+  | 'create_api_key'
+  | 'list_api_keys'
+  | 'get_api_key'
+  | 'update_api_key'
+  | 'rotate_api_key'
+  | 'revoke_previous_api_key_secret'
+  | 'delete_api_key'
+  | 'get_api_key_usage'
+  | 'get_team_credits'
+type ExaApiKeySecretEvent = { operation: 'create_api_key' | 'rotate_api_key'; publicId: string; secret: string }
+type ExaWebhookSecretEvent = { operation: 'create_webhook' | 'create_monitor'; id: string; secret: string }
+type ExaTeamManagementOptions = {
+  apiKey?: string
+  baseUrl?: string
+  onSecret?: (event: ExaApiKeySecretEvent) => void | Promise<void>
+}
+type ExaToolsOptions = ToolkitOptions<ExaToolName> & UrlSafetyOptions & {
+  apiKey: string
+  baseUrl?: string
+  maxBytes?: number
+  maxChars?: number
+  maxFieldChars?: number
+  fetch?: typeof globalThis.fetch
+  onWebhookSecret?: (event: ExaWebhookSecretEvent) => void | Promise<void>
+  teamManagement?: ExaTeamManagementOptions
+}
+```
+
+Sixty-four tools are registered by default. `teamManagement` adds seven of the nine Team Management
+tools, and `create_api_key` and `rotate_api_key` as well once `teamManagement.onSecret` is set.
+
+### `@anvia/extensions/tools/twelve-data`
+
+```ts
+function twelveData(options: TwelveDataOptions): Toolkit
+type TwelveDataOptions = ToolkitOptions & {
+  apiKey: string
+  baseUrl?: string
+  maxPoints?: number
+  maxPointsLimit?: number
+  maxChars?: number
+  maxResponseBytes?: number
+  fetch?: typeof globalThis.fetch
+}
+
+function createTwelveDataClient(options: TwelveDataClientOptions): TwelveDataClient
+type TwelveDataClient = {
+  request(
+    path: string,
+    params: TwelveDataParams,
+    options?: TwelveDataRequestOptions,
+  ): Promise<unknown>
+}
+type TwelveDataParams = Record<string, string | number | boolean | undefined>
+type TwelveDataRequestOptions = {
+  method?: 'GET' | 'POST'
+  body?: unknown
+  abortSignal?: AbortSignal
+}
+type TwelveDataClientOptions = {
+  apiKey: string
+  baseUrl?: string
+  fetch?: typeof globalThis.fetch
+  timeoutMs?: number
+  maxBytes?: number
+}
+class TwelveDataError extends Error {
+  readonly code: number
+  readonly rateLimited: boolean
+  readonly retryAfterSeconds: number | undefined
+}
+type ResponseLimits
+type TruncatedList
+```
+
+The toolkit's tools are typed as core tools rather than a named tool-name union; each is named after
+the Twelve Data endpoint or indicator it calls.
+
+### `@anvia/extensions/tools/alpha-vantage`
+
+```ts
+function alphaVantage(options: AlphaVantageOptions): Toolkit
+type AlphaVantageOptions = ToolkitOptions & {
+  apiKey: string
+  baseUrl?: string
+  maxChars?: number
+  maxBytes?: number
+  fetch?: typeof globalThis.fetch
+}
+
+function createAlphaVantageClient(options: AlphaVantageClientOptions): AlphaVantageClient
+type AlphaVantageClient = {
+  request(params: AlphaVantageParams, options?: AlphaVantageRequestOptions): Promise<unknown>
+}
+type AlphaVantageParams = Record<
+  string,
+  string | number | boolean | readonly string[] | undefined
+>
+type AlphaVantageRequestOptions = {
+  abortSignal?: AbortSignal
+  transform?: (body: unknown) => unknown
+}
+type AlphaVantageClientOptions = {
+  apiKey: string
+  baseUrl?: string
+  timeoutMs?: number
+  maxBytes?: number
+  maxChars?: number
+  fetch?: typeof globalThis.fetch
+}
+type AlphaVantageCsvTable = { columns: string[]; rows: Record<string, string>[] }
+```
+
+Tool names are the Alpha Vantage function names in lower case, such as `time_series_daily`,
+`global_quote`, and `symbol_search`.
+
+### `@anvia/extensions/tools/reasoning`
+
+```ts
+function reasoning(options?: ReasoningOptions): Toolkit
+type ReasoningToolName = 'think' | 'analyze' | 'search_knowledge'
+type ReasoningNextAction = 'continue' | 'validate' | 'final_answer'
+type ReasoningStep = {
+  index: number
+  kind: 'think' | 'analyze'
+  title: string
+  content: string
+  action?: string
+  result?: string
+  nextAction?: ReasoningNextAction
+  confidence?: number
+  createdAt: string
+}
+type ReasoningKnowledgeOptions =
+  | Omit<DenseVectorSearchToolOptions<unknown>, 'name'>
+  | Omit<HybridVectorSearchToolOptions<unknown>, 'name'>
+type ReasoningOptions = ToolkitOptions<ReasoningToolName> & {
+  knowledge?: ReasoningKnowledgeOptions
+  maxSteps?: number
+  onStep?: (step: ReasoningStep) => void | Promise<void>
+  now?: () => string
+}
+```
+
+`DenseVectorSearchToolOptions` and `HybridVectorSearchToolOptions` are core
+`@anvia/core/vector-store` types; `search_knowledge` is only registered when `knowledge` is set.
+
+### `@anvia/extensions/tools/user-feedback`
+
+```ts
+function userFeedback(options?: UserFeedbackOptions): Toolkit
+type UserFeedbackToolName = 'ask_user'
+type UserFeedbackOptions = ToolkitOptions<UserFeedbackToolName> & { description?: string }
+```
+
+`ask_user` is core's question tool, so a call suspends the run with a `tool-question` interaction.
+
+### `@anvia/extensions/tools/sql`
+
+```ts
+function sql(options: SqlOptions): Toolkit
+type SqlReadToolName = 'sql_query' | 'list_tables' | 'describe_table'
+type SqlWriteToolName = 'sql_execute'
+type SqlToolName = SqlReadToolName | SqlWriteToolName
+type SqlColumn = {
+  name: string
+  type: string
+  nullable?: boolean
+  primaryKey?: boolean
+  defaultValue?: string | null
+}
+type SqlQueryRequest = { sql: string; readOnly: boolean; maxRows: number; abortSignal?: AbortSignal }
+type SqlQueryResult = {
+  columns?: readonly string[]
+  rows: readonly Record<string, unknown>[]
+  rowCount?: number
+}
+interface SqlDriver {
+  query(request: SqlQueryRequest): Promise<SqlQueryResult>
+  listTables(request: { schema?: string; abortSignal?: AbortSignal }): Promise<readonly string[]>
+  describeTable(request: {
+    table: string
+    schema?: string
+    abortSignal?: AbortSignal
+  }): Promise<readonly SqlColumn[]>
+}
+type SqlOptions = ToolkitOptions<SqlToolName> & {
+  driver: SqlDriver
+  readOnly?: boolean
+  maxRows?: number
+  maxChars?: number
+  maxCellChars?: number
+  dialect?: string
+}
+
+function assertReadOnlySql(sql: string): string
+function assertSingleSqlStatement(sql: string): string
+```
+
+### `@anvia/extensions/tools/code-interpreter`
+
+```ts
+function codeInterpreter(options: CodeInterpreterOptions): Toolkit
+type CodeInterpreterToolName = 'run_code'
+interface CodeSandbox {
+  writeTextFile(options: {
+    path: string
+    text: string
+    abortSignal?: AbortSignal
+  }): Promise<void>
+  execText(options: {
+    command: string
+    args?: readonly string[]
+    cwd?: string
+    timeoutMs?: number
+    abortSignal?: AbortSignal
+  }): Promise<
+    | { status: 'exited'; exitCode: number; stdout: string; stderr: string; durationMs: number }
+    | { status: 'timed_out'; stdout: string; stderr: string; durationMs: number }
+  >
+}
+type CodeLanguage = { command: string; extension: string; args?: readonly string[] }
+type CodeInterpreterOptions = ToolkitOptions<CodeInterpreterToolName> & {
+  sandbox: CodeSandbox
+  languages?: Record<string, CodeLanguage>
+  maxCodeChars?: number
+  maxOutputChars?: number
+  timeoutMs?: number
+  scriptDir?: string
+}
+const DEFAULT_CODE_LANGUAGES: Record<string, CodeLanguage>
+```
+
+### `@anvia/extensions/tools/email`
+
+```ts
+function email(options: EmailOptions): Toolkit
+function resend(options: ResendProviderOptions): EmailProvider
+type EmailToolName = 'send_email'
+type EmailSendRequest = {
+  from: string
+  to: readonly string[]
+  cc?: readonly string[]
+  bcc?: readonly string[]
+  replyTo?: string
+  subject: string
+  text?: string
+  html?: string
+  abortSignal?: AbortSignal
+}
+type EmailSendResult = { id?: string }
+interface EmailProvider {
+  readonly name: string
+  send(request: EmailSendRequest): Promise<EmailSendResult>
+}
+type EmailOptions = ToolkitOptions<EmailToolName> & {
+  provider: EmailProvider
+  from: string
+  allowedRecipients?: readonly string[]
+  allowedDomains?: readonly string[]
+  maxRecipients?: number
+  maxSubjectChars?: number
+  maxBodyBytes?: number
+}
+type ResendProviderOptions = {
+  apiKey: string
+  baseUrl?: string
+  timeoutMs?: number
+  fetch?: typeof globalThis.fetch
+}
+```
+
+### `@anvia/extensions/tools/ui`
+
+```ts
+function ui(options?: UIOptions): Toolkit
+type UIToolName = 'show_chart' | 'show_table'
+type UIOptions = ToolkitOptions<UIToolName>
+```
+
+The toolkit wraps core's `@anvia/core/ui` tools (`createUITool`, `showChart`, `showTable`), which
+return a tool-response interaction that Studio renders in the transcript.
 
 ### `@anvia/extensions/tools`
 

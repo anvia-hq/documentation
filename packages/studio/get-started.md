@@ -25,7 +25,12 @@ studio.start({
 })
 ```
 
-Open `http://127.0.0.1:4021/playground`. Studio calls the registered runtime objects directly; it does not create copies with separate tools, memory, or provider credentials.
+Open `http://127.0.0.1:4021`: the root redirects to the console's Home page at `/home`, which lists
+recent activity and links the served destinations. **Chat** at `/playground` is where a run happens;
+`/ui` and `/ui/home` redirect to `/home`, and a compatibility path such as `/ui/playground` redirects to
+`/playground`. The sidebar groups those destinations and lists only the ones the registered runtime
+serves, and **Cmd+K**/**Ctrl+K** opens the command palette. Studio calls the registered runtime objects
+directly; it does not create copies with separate tools, memory, or provider credentials.
 
 Stable unique target IDs matter because URLs, sessions, traces, and pipeline replay records use them. Studio can uniquify duplicate registrations, but relying on that makes stored references less predictable.
 

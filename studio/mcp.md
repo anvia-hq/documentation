@@ -2,7 +2,8 @@
 
 The MCP view shows the remote tools available to a Studio agent, grouped by the Model Context Protocol server that supplied them. Use it to confirm that the expected server connected, review the model-facing contracts, and exercise a remote tool before relying on model routing.
 
-Open `http://localhost:4021/ui/mcps` when Studio is running on port `4021`.
+Open `http://localhost:4021/mcps` when Studio is running on port `4021`; the compatibility path
+`/ui/mcps` redirects there.
 
 Studio does not establish MCP connections from the browser. Your application connects to each server, registers it on an agent, and then passes the agent to Studio.
 
@@ -39,7 +40,8 @@ new Studio([agent]).start({ port: 4021 })
 
 ## Read the inventory
 
-Select an agent at the top of the page when Studio has more than one. The summary reports the number of MCP servers and tools for that agent. Each server section then shows:
+Select an agent in the page header when Studio has more than one. Two counters beside it report the
+number of MCP servers and tools for that agent. Each server section then shows:
 
 - the MCP server name and owning agent ID;
 - every discovered tool's name and description;
@@ -53,7 +55,10 @@ If a server is missing, confirm that it connected successfully and that at least
 
 ## Run an MCP tool directly
 
-Select **Use**, provide JSON-compatible arguments, and select **Run**. Studio invokes the adapted tool through the same agent tool registry and displays its result, error, timing, and any emitted stream events.
+Select **Use** on the tool's card — this page keeps its own selection, separate from the Tools rail —
+provide JSON-compatible arguments, and select **Run**. Studio invokes the adapted tool through the
+same agent tool registry and displays its result or error, timing, and any emitted stream events in
+the shared runner, labelled **Result** or **Tool error**.
 
 For example, an arithmetic tool might accept:
 
@@ -70,7 +75,7 @@ This checks the complete remote execution path: local input validation, the MCP 
 The MCP runner is not a dry run. It calls the selected tool immediately, and an approval badge does not add an approval step to this runner. Use development credentials and test data for tools that write, send, charge, delete, or trigger jobs.
 :::
 
-Use the [Playground approval workflow](/studio/playground/approvals-and-questions) to test an agent run that pauses for human approval. Use [Run tools directly](/studio/tools/run-tools-directly) for the common result and failure behavior shared by local, dynamic, and MCP tools.
+Use the [Chat approval workflow](/studio/playground/approvals-and-questions) to test an agent run that pauses for human approval. Use [Run tools directly](/studio/tools/run-tools-directly) for the common result and failure behavior shared by local, dynamic, and MCP tools.
 
 ## Studio and MCP have different responsibilities
 

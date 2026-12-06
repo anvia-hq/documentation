@@ -1,6 +1,6 @@
 # Graph and inputs
 
-The pipeline graph answers two questions before you run anything: what stages exist, and how does data move between them? The Input tab then lets you exercise that graph with any JSON-compatible value accepted by the pipeline.
+The pipeline graph answers two questions before you run anything: what stages exist, and how does data move between them? The Run tab then lets you exercise that graph with a value that matches the pipeline's input schema.
 
 ## Read the graph
 
@@ -54,28 +54,35 @@ const pipeline = new Pipeline({
 
 ```
 
-Select a node in Studio and open **Metadata**. The inspector can show:
+Select a node in the graph to open the stage inspector in the sidebar. It takes the place of the
+tabs until you close it, and it can show:
 
-- its stable ID, label, kind, and description;
-- custom metadata added by the pipeline builder;
-- an agent ID for an agent stage;
-- a nested pipeline ID for a composed pipeline;
+- the stage's ID, kind, and description;
 - a branch key for a parallel or route branch;
-- the active run status when that stage has started, completed, or failed.
+- its full node path when it is nested;
+- previous and next stage controls for walking the graph;
+- the run status when that stage has started, completed, or failed;
+- **Input**, **Output**, and **Error** cards holding the payloads recorded for that stage, each with
+  **Pretty**/**JSON** and **Copy** controls.
 
-The summary above the selected node reports total nodes and edges, agent and extractor counts, and whether the graph contains a parallel stage. The node total includes the synthetic input and output nodes; the pipeline's stage count does not.
+The canvas overlay reports the stage count, whether the graph contains a parallel stage, and the
+agent count. The stage count excludes the synthetic input and output nodes, so it matches what the
+pipeline runs.
 
-## Enter input as JSON
+## Enter input with the schema-driven editor
 
-Studio's Input editor accepts a JSON value. This includes strings, numbers, booleans, `null`, arrays, and objects.
+Studio derives a JSON Schema from the pipeline's `inputSchema` and renders an editor for it, so the
+form you fill in matches the shape that pipeline accepts.
 
-For a `z.string()` pipeline, include the JSON quotes:
+| Pipeline input schema | Editor |
+| --- | --- |
+| Plain `z.string()` | A text field. Type `ORDER 11001` directly; Studio wraps it as the JSON string `"ORDER 11001"` for you. |
+| `z.object({...})` | Named fields with a **Form** and **JSON** mode over the same value. |
+| Any other shape | A single labelled field for that shape, without a mode switch. |
 
-```json
-"ORDER 11001"
-```
-
-Entering `ORDER 11001` without quotes is not valid JSON, so Studio stops before sending a run request.
+The editor starts from `metadata.sampleInput` when the pipeline declares one, and otherwise from the
+schema's defaults, enum values, and required fields. After you edit, **Reset sample** restores that
+starting value; while it is untouched the header shows `Sample loaded`.
 
 For a typed object pipeline:
 
@@ -110,12 +117,16 @@ Enter the matching object:
 }
 ```
 
-There are two separate validation boundaries:
+Each editor mode still produces one JSON value, and the pipeline validates that value with its input
+schema before the first stage runs. The two failure points are different:
 
-1. Studio parses the editor text as JSON. Invalid JSON never starts a run.
-2. The pipeline validates the parsed value with its input schema. A valid JSON value of the wrong shape starts a run that ends in an error.
+1. **JSON** mode parses its text as JSON. Malformed JSON never starts a run.
+2. The pipeline parses the submitted value with its input schema. A well-formed value of the wrong
+   shape starts a run that ends in an error.
 
-Studio submits the parsed value without converting an object into text or a string into an object. Keep the editor value aligned with the pipeline's `inputSchema`.
+**Form** and plain-text modes keep the value well-formed, so a mistake there surfaces as a schema
+failure on the run rather than a client-side parse error. Studio submits the value unchanged: an
+object stays an object, and plain text becomes a string.
 
 ## Watch stage state
 
@@ -127,6 +138,10 @@ During a Studio run, stage lifecycle logs drive the status shown on graph nodes:
 | `completed` | The stage returned and reported its duration. |
 | `failed` | The stage threw or rejected and reported an error. |
 
-Statuses belong to the active run and are not a permanent overlay of an older run. Input validation happens before a named stage, so a schema failure produces a failed run without marking one of the workflow stages as failed.
+Statuses belong to the active run, or to the saved run you are inspecting, and are not a permanent
+overlay of an unrelated run. Input validation happens before a named stage, so a schema failure
+produces a failed run without marking one of the workflow stages as failed. The stage inspector's
+**Input** and **Output** cards come from the run record, so they appear once the run record loads
+rather than from the live event stream.
 
 Continue with [Runs, logs, and replay](/studio/pipelines/runs-logs-and-replay) to inspect the evidence created by each execution.

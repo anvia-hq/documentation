@@ -17,9 +17,10 @@ The guides use `anvia` as shorthand for either form. For example:
 pnpm dlx @anvia/cli skills init --cwd /path/to/my-project --codex
 ```
 
-These guides describe CLI `1.6.0`; at review time npm's published tag was `1.5.8`, so check
-`anvia --version`. If `memory` is unknown, you are running a release older than `1.6.0`. If `ui` or
-`--apply` is unknown, you are running a release older than `1.4.0`; see [Troubleshooting](/packages/cli/troubleshooting#grouped-commands-or-apply-are-unknown).
+These guides describe CLI `1.8.1`; check `anvia --version` for the release you have installed. If
+`sandbox` is unknown, you are running a release older than `1.7.0`; if `memory` is unknown, older than
+`1.6.0`. If `ui` or `--apply` is unknown, you are running a release older than `1.4.0`; see
+[Troubleshooting](/packages/cli/troubleshooting#grouped-commands-or-apply-are-unknown).
 
 ## Install knowledge for your coding agent
 
@@ -88,6 +89,29 @@ anvia memory check
 
 `memory init` installs `@anvia/core` and the backend package with your package manager and writes a
 helper file. Read [Memory](/packages/cli/memory) for each backend's files, flags, and next steps.
+
+## Configure a sandbox
+
+`sandbox init` writes a helper that creates a sandbox and hands the agent the sandbox tools. Choose
+the mode your workload runs in:
+
+::: code-group
+
+```sh [Docker]
+anvia sandbox init docker
+```
+
+```sh [Remote daemon]
+anvia sandbox init remote --approve-exec
+```
+
+:::
+
+Docker mode writes `createAgentSandbox()` and installs `@anvia/core` and `@anvia/sandbox`; remote
+mode writes `createRemoteSandboxHub()` and adds the token and hub URL to `.env.example`. Run
+`anvia sandbox check` afterwards to confirm packages, the Node.js version, and the Docker or remote
+environment. See the [CLI reference](/packages/cli/api-reference#sandbox) for every flag and
+[Sandboxes](/packages/sandbox) for the runtime.
 
 ## Preview and apply updates
 

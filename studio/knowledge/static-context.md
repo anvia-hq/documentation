@@ -2,7 +2,7 @@
 
 The Static Context view lists the small documents configured directly on each Studio agent. These documents are always available to that agent; no similarity search decides whether they are included.
 
-Open `http://localhost:4021/ui/knowledge/static-context`.
+Open `http://localhost:4021/knowledge/static-context`.
 
 ## Add static context
 

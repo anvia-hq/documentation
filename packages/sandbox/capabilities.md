@@ -6,7 +6,7 @@ The package exposes Docker sandboxes, a remote runtime, an inspection adapter, p
 | --- | --- |
 | Lifecycle | Explicit image check, pull, and ensure; create, list, stop, resume by ID, destroy by ID or handle, and async disposal |
 | Commands | Buffered `exec`, string-decoded `execText`, and event-based `execStream`, stdin, env, cwd, timeout, abort signal, and output bounds |
-| Files | Binary/text read and write, listing, bounded paged text reads, and creation-time seeding |
+| Files | Binary/text read and write, listing, bounded paged text reads, and creation-time seeding; reads, listings, and writes reject symlinks in any path component |
 | Workspaces | Ephemeral Docker volumes or existing named Docker volumes |
 | Processes | Start, list, read bounded logs, and stop long-running processes |
 | Ports | Publish declared ports to random loopback host ports and wait for readiness |
@@ -19,7 +19,7 @@ The package exposes Docker sandboxes, a remote runtime, an inspection adapter, p
 | Desktop | Virtual display, screenshots, input actions, resizing, a control lock, and a VNC viewer path |
 | Desktop tools | Screenshot, click, mouse, drag, scroll, type, key, cursor, and wait tools with coordinate scaling |
 | Daemon CLI | `anvia-sandbox-daemon` with environment configuration and `--check` / `--require` / `--version`, strict flag validation, and tunnel environment options |
-| Image CLI | Generate and optionally build composed runtime images with `create-image`, including from an existing manifest or directory with `--from` |
+| Image CLI | Generate and optionally build composed runtime images with `create-image`, including from an existing manifest or directory with `--from`, and a `desktop-shell` desktop flavor |
 
 ## Image builder
 
@@ -34,6 +34,16 @@ pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image \
 The CLI supports curated runtimes and features plus explicit apt, npm, and uv packages. `--dry-run` prints without writing or building; `--no-build` writes the Docker context only. Generated custom package versions can drift unless pinned.
 
 `--feature desktop` adds Node.js and writes an image that installs Xvnc, openbox, xdotool, ImageMagick, xterm, tmux, and the daemon with `node-pty`, then runs it as a non-root `sandbox` user. It cannot be combined with `playwright`. The generated image starts the daemon, so it is for the remote runtime rather than `DockerSandboxClient`.
+
+`--feature desktop-shell` adds `desktop` and installs the programs a usable desktop needs: `plank`
+for the dock, `Yaru-dark` GTK and icon themes with the Inter, Liberation, and Noto emoji fonts,
+`lxterminal`, `pcmanfm` as the file manager, `picom` as the compositor, `feh` for the wallpaper,
+Chromium, `dbus-x11`, `tini`, and the wallpaper and Openbox theming that the reference image uses.
+It also installs an `/usr/local/bin/anvia-chromium` launcher that starts Chromium with
+`--no-sandbox --test-type` unless `ANVIA_CHROMIUM_SANDBOX=1` is set, and uses `tini` as the
+entrypoint so desktop programs do not leave zombie processes. The feature string is
+exactly `desktop-shell`; it implies `desktop`, so it cannot be combined with `playwright`. See
+[Remote desktop](/sdk/advanced/sandbox/desktop#generated-desktop-images).
 
 ## Boundaries
 

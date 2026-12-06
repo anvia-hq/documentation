@@ -20,6 +20,15 @@ tutorial. The `features` entries tie selected APIs to complete examples and name
 one named test may cover more than one feature; `utilities` records reference coverage or a reason
 for excluding a dedicated tutorial.
 
+A fourth review, on 2026-12-05, moves the baseline from `bb93ed32` to `a778f7f4`. It adds 21 public
+entrypoints: the eight `@anvia/rsi` subpaths of the new pre-1.0 self-improvement package
+(`@anvia/rsi`, `/sqlite`, `/postgres`, `/drizzle`, `/prisma`, `/protocol`, `/http`, `/client`), the
+generative-UI surfaces `@anvia/core/ui` and `@anvia/react/ui`, and eleven
+`@anvia/extensions/tools/*` toolkits (reasoning, user-feedback, sql, code-interpreter, email,
+web-crawl, tavily, exa, twelve-data, alpha-vantage, ui). Existing name sets changed for `@anvia/core` (305 exports), `@anvia/extensions` (212) and its `tools` barrel (162), `@anvia/react` (141), `@anvia/studio` (179), `@anvia/cli` (193),
+`@anvia/core/agent/interactions` (16) and `@anvia/core/completion` (100). Review the package release pages for the user-visible changes; the
+snapshot only proves the exported names.
+
 A third 2026-11-28 review moves the baseline from `386b66ba` to `bb93ed32`. Only `@anvia/cli`
 changed: 1.6.0 rebuilt the CLI on a shared command foundation, added the `memory` domain, and grew the
 root export from 30 to 139 names while removing `addRegistryItem`, `initializeProject`,

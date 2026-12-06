@@ -1,6 +1,6 @@
 # Pipelines
 
-Studio turns an Anvia pipeline into a runnable development surface. Register a pipeline once, then use the browser to inspect its graph, supply input, watch stages change state, read runtime logs, and rerun saved inputs.
+Studio turns an Anvia pipeline into a runnable development surface. Register a pipeline once, then use the browser to inspect its graph, supply typed input, watch stages change state, read each stage's input and output, and rerun saved runs.
 
 Studio does not replace the pipeline API. Build and type the workflow with `Pipeline`; use Studio to understand how that workflow behaves while you develop it.
 
@@ -38,8 +38,9 @@ new Studio([ticketPipeline]).start({ port: 4021 });
 
 ```
 
-Open `http://localhost:4021/ui/pipelines`. The Pipelines item remains available even when no
-pipeline is registered; in that case Studio shows an empty state explaining what to configure.
+Open `http://localhost:4021/pipelines`; the compatibility path `/ui/pipelines` redirects there.
+Pipelines appears in the sidebar once at least one pipeline is registered. Without one, the
+capability is not served and `/pipelines` reports that the runtime does not expose pipelines.
 
 You can register several pipelines, or mix pipelines and agents in the same target list:
 
@@ -58,32 +59,32 @@ Use a stable, descriptive pipeline `id`. Studio uses it to address the pipeline,
 ```text
 Select pipeline
       ↓
-Inspect graph and node metadata
+Inspect graph and stage metadata
       ↓
-Enter JSON-compatible input
+Fill the schema-driven input editor
       ↓
 Run and watch stage state
       ↓
-Inspect output, logs, and saved run
+Inspect output, per-stage payloads, logs, and history
       ↓
-Change the implementation or rerun the saved input
+Change the implementation, load a saved input, or rerun a saved run
 ```
 
-The pipeline inspector has four tabs:
+The inspector sidebar has three tabs. Selecting a node in the graph opens a stage inspector in place
+of the tab panels until you close it.
 
 | Tab | What it shows |
 | --- | --- |
-| **Input** | A JSON editor and the control that starts a run. |
-| **Metadata** | Graph counts plus details for the selected node. |
-| **Runs** | Saved run status, timing, output or error, and the **Rerun** action. |
+| **Run** | The typed input editor, the **Run** control (which becomes **Stop** while a run is active), the latest output or error, and the stage list. |
+| **History** | Saved runs with their status, time, and duration, plus **Load input** and **Rerun**. |
 | **Logs** | Ordered pipeline and stage lifecycle events. |
 
 ## Choose the next page
 
 | Goal | Page |
 | --- | --- |
-| Understand the graph, node details, and JSON input rules | [Graph and inputs](/studio/pipelines/graph-and-inputs) |
-| Inspect stage events, outputs, failures, persistence, and replay | [Runs, logs, and replay](/studio/pipelines/runs-logs-and-replay) |
+| Understand the graph, stage details, and typed input rules | [Graph and inputs](/studio/pipelines/graph-and-inputs) |
+| Inspect stage events, stage payloads, failures, persistence, and replay | [Runs, logs, and replay](/studio/pipelines/runs-logs-and-replay) |
 | Learn how to construct typed pipelines | [Anvia SDK pipelines](/sdk/pipelines) |
 
-Studio is most useful for a pipeline with meaningful stage names and descriptions. They become the labels and explanations in the inspector, so operational names such as `Load account` or `Draft response` are more useful than generic names such as `Step 2`.
+Studio is most useful for a pipeline with meaningful stage names and descriptions. They become the labels and explanations in the inspector, so operational names such as `Load account` or `Draft response` are more useful than generic names such as `Step 2`. A `metadata.sampleInput` value becomes the editor's starting value and its **Reset sample** target.

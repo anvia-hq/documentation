@@ -17,23 +17,23 @@ Package pages summarize these boundaries, while the package manifest remains the
 ## Stable versions
 
 Each package publishes stable releases through its own npm `latest` tag. As of the current
-documentation baseline, Core is `1.25.1`, Studio is `1.6.0`, and the graph packages are `1.3.0`
-(`@anvia/neo4j` and `@anvia/memgraph` are `1.2.0`); other packages can have different versions.
+documentation baseline, Core is `1.27.0`, Studio is `1.9.0`, and the graph packages are `1.3.0`
+(`@anvia/neo4j` is `1.2.1` and `@anvia/memgraph` is `1.2.0`); other packages can have different versions.
 Check the package's release page or npm metadata rather than assuming one repository-wide version.
 
-These are versions in the reviewed SDK source (`bb93ed32`, 2026-11-28), not a live npm-tag query.
-Durable is `1.0.1`, Azure and Jev are `1.0.0`, Client is `1.10.0`, and Server is `1.5.1`. Sandbox is
-`1.5.0`, Anthropic is `1.4.3`, CLI is `1.6.0` (npm still served `1.5.8` at review time), React is `1.4.0`, and the headless primitives now ship inside `@anvia/react`; the separate
-React UI package was removed. `@anvia/extensions` is `0.3.0`: it is pre-1.0, outside the stable v1
-boundary, and may change in minor releases. Pin exact versions in production environments when upgrades require
-deliberate review.
+These are versions in the reviewed SDK source (`a778f7f4`, 2026-12-05), not a live npm-tag query.
+Durable is `1.0.2`, Azure is `1.0.1`, Jev is `1.1.0`, Client is `1.11.0`, and Server is `1.5.1`. Sandbox is
+`1.6.0`, Anthropic is `1.4.4`, CLI is `1.8.1`, React is `1.5.0`, and the headless primitives ship inside
+`@anvia/react`. `@anvia/extensions` is `0.6.0` and `@anvia/rsi` is `0.3.0`: both are pre-1.0, outside the
+stable v1 boundary, and may change in minor releases. Pin exact versions in production environments when
+upgrades require deliberate review.
 
 ```json
 {
   "dependencies": {
-    "@anvia/core": "1.25.1",
-    "@anvia/openai": "1.4.1",
-    "@anvia/studio": "1.6.0"
+    "@anvia/core": "1.27.0",
+    "@anvia/openai": "1.4.2",
+    "@anvia/studio": "1.9.0"
   }
 }
 ```

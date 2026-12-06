@@ -70,7 +70,7 @@ Studio uses dedicated tables and does not write into your product tables:
 | `anvia_studio_session_logs` | Ordered runtime lifecycle logs. |
 | `anvia_studio_traces` | Trace summaries, observations, input, output, errors, and usage. |
 | `anvia_studio_pipeline_logs` | Ordered pipeline runtime logs. |
-| `anvia_studio_pipeline_runs` | Saved pipeline input, output, status, timing, and metadata. |
+| `anvia_studio_pipeline_runs` | Saved pipeline input, output, status, timing, metadata, and one record per stage. |
 
 The adapter enables SQLite WAL mode and foreign-key enforcement. Deleting a Studio session removes its stored messages, runs, logs, and session traces.
 

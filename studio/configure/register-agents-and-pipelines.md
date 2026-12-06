@@ -1,6 +1,6 @@
 # Register agents and pipelines
 
-The first argument to `Studio` is a list of runnable Anvia targets. Register the agents you want to exercise in the Playground and the pipelines you want to inspect in the pipeline workspace.
+The first argument to `Studio` is a list of runnable Anvia targets. Register the agents you want to exercise in Chat and the pipelines you want to inspect in the pipeline workspace.
 
 ```ts
 import { Studio } from '@anvia/studio'
@@ -58,7 +58,7 @@ new Studio([
 ]).start()
 ```
 
-The selected agent controls agent-aware views such as the Playground, Tools, Knowledge, and Memory. Switching the selection does not rebuild or mutate any agent.
+The selected agent controls agent-aware views such as Chat, Tools, MCPs, Knowledge, and Memory. Switching the selection does not rebuild or mutate any agent, and the Agents page shows every agent as a card with a **Chat** action.
 
 Use [quick prompts](/studio/configure/quick-prompts) when each agent needs its own ready-to-run examples.
 
@@ -97,7 +97,7 @@ new Studio([supportAgent, ticketPipeline]).start();
 
 ```
 
-Studio preserves the pipeline's name, description, and JSON-compatible metadata. Its stable ID is used by the graph, run, log, and replay routes. Pipeline metadata such as an owner or sample input is useful for explaining the workflow in the inspector.
+Studio preserves the pipeline's name, description, and JSON-compatible metadata. Its stable ID is used by the graph, run, log, and replay routes. Pipeline metadata such as an owner or sample input is useful for explaining the workflow in the inspector, and `metadata.sampleInput` becomes the starting value of the Run tab's input editor.
 
 Learn how to read the registered workflow in [Pipelines](/studio/pipelines).
 

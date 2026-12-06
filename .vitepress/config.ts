@@ -988,6 +988,22 @@ export default defineConfig({
               ]
             },
             {
+              text: '@anvia/rsi',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/packages/rsi' },
+                { text: 'Get started', link: '/packages/rsi/get-started' },
+                { text: 'Capabilities', link: '/packages/rsi/capabilities' },
+                { text: 'Configuration', link: '/packages/rsi/configuration' },
+                { text: 'Stores', link: '/packages/rsi/stores' },
+                { text: 'Evolution and rollout', link: '/packages/rsi/evolve-and-rollout' },
+                { text: 'Scopes and locks', link: '/packages/rsi/scopes-and-locks' },
+                { text: 'HTTP and client', link: '/packages/rsi/http-and-client' },
+                { text: 'API', link: '/packages/rsi/api-reference' },
+                { text: 'Releases', link: '/packages/rsi/releases' }
+              ]
+            },
+            {
               text: '@anvia/jev',
               collapsed: true,
               items: [

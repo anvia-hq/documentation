@@ -1,7 +1,32 @@
 # Releases
 
-The reviewed source release is `@anvia/studio` **1.6.0**. The entries below summarize recent v1
+The reviewed source release is `@anvia/studio` **1.9.0**. The entries below summarize recent v1
 changes and preserve notable v0 Studio milestones.
+
+## Changes in 1.9.0
+
+Reviewed `1.8.0` → `1.9.0` against SDK source on 2026-12-05. Studio renders generative-UI tool responses in the transcript, with a **Rendered**/**Raw** toggle on a tool entry that carries one. The rendered side comes from the `show_chart` and `show_table` tools of the `@anvia/extensions/tools/ui` toolkit built on Core 1.27.0's `@anvia/core/ui` primitives; the raw side keeps the recorded arguments and result. This release also updates `@anvia/react` to 1.5.0, `@anvia/client` to 1.11.0, `@anvia/graph` to 1.3.0, and `@anvia/server` to 1.5.1. See [Generative UI](/sdk/tools/generative-ui).
+
+## Changes in 1.8.0
+
+Reviewed `1.7.0` → `1.8.0` against SDK source on 2026-12-05. The Sandboxes page is a workbench: a file pane, a file preview, and a bottom dock for processes, logs, and ports. Directory listings now load without blanking the panel. Previews add syntax highlighting, rendered markdown, HTML and SVG, inline PDF, audio, and video, more image types, and text detection for files with unknown or missing extensions.
+
+A sandbox view panel now names the view by its own label instead of "Browser". A sandbox whose daemon has not connected is reported as unavailable (HTTP 503) instead of an internal error, and the panel shows a "Sandbox not connected" message while it waits. Run failures no longer raise the global error banner; they appear once, in the transcript, as a readable heading and message instead of raw serialized JSON. See [Sandboxes](/studio/sandboxes).
+
+## Changes in 1.7.0
+
+Reviewed `1.6.1` → `1.7.0` against SDK source on 2026-12-05. The console is redesigned: a neutral, monochrome theme with fewer separators; a grouped, collapsible sidebar that lists only the features the runtime serves; a Cmd/Ctrl+K command palette for pages, agents, teams, and sessions; a new Home page at `/home`, which is now the default landing route, with recents, snapshot sparklines for sessions, runs, and tokens, runs by agent, and recent runs and sessions; a Chat toolbar holding the agent selector, the Sessions toggle, and New session; compact page toolbars; and hero empty states for Sessions and Traces. The same release refreshes the UI with Mynaui icons, groups assistant replies into one turn with tool calls inside, adds richer response metrics (usage, cache, and context detail), a not-found state for sessions that no longer exist, a cooler dark theme, a new favicon, and a type scale without arbitrary font sizes. Separate assistant text parts now appear as separate transcript entries instead of running together.
+
+Pipelines gain typed input and per-stage history. `Pipeline.inputSchema` is exposed and kept through every derived stage, so Studio renders typed input fields from its JSON Schema instead of a raw JSON box; run `stage_started` and `stage_completed` events carry the stage `input` and `output`, and Studio persists a record per stage for each pipeline run (`StudioPipelineStageRunRecord`, `StudioPipelineRunRecord.stages`). Studio's run streams also report the underlying error name and message instead of a generic failure message, so provider and tool errors are visible while debugging. See [Pipeline runs, logs, and replay](/studio/pipelines/runs-logs-and-replay) and [the API reference](/packages/studio/api-reference).
+
+## Changes in 1.6.1
+
+Reviewed `1.6.0` → `1.6.1` against SDK source on 2026-12-05. A hardening release across security, streaming lifecycle, storage consistency, and UI concurrency:
+
+- `GET /agents/:agentId/runtime` projects only safe model metadata, so a provider API key cannot leak; the server bind hostname defaults to `127.0.0.1`; IPv6 host validation is normalized; UI asset filenames are validated strictly against path traversal.
+- Streaming run, pipeline, tool, and eval lifecycle leases are fixed, cancellation aborts the underlying agent stream, a concurrent run on the same session is rejected with `409 Conflict`, interaction agent ownership is validated, and sandbox view WebSocket and lease concurrency is hardened.
+- SQLite store multi-step operations and migrations run in transactions, compaction revisions are monotonic, `(session_id, run_id)` and `(pipeline_id, run_id)` keys are composite, in-memory and SQLite store semantics match, and child trace observations survive a suspend.
+- Playground streaming paint stalls and stale asynchronous UI races in Sessions, Teams, BrowserView, SchemaArgumentEditor, Pipelines, Traces, Tools, Sandboxes, Memory, and Knowledge are fixed, runtime errors surface in the UI shell, and dead internal modules are removed.
 
 ## Changes in 1.6.0
 
@@ -19,10 +44,14 @@ Reviewed `1.3.24` → `1.5.1` against SDK source on 2026-11-23. Bounds JSON requ
 
 Reviewed `1.3.14` → `1.3.24` against SDK source on 2026-11-04. Added Host/Origin validation with `allowedHosts` (1.3.19), remote sandbox desktop views and asynchronous view control (1.3.22), the suspended-run guard in Playground (1.3.21), and provider-switch filtering for remembered model controls (1.3.24). Dependency releases also align Client, Server, React, React UI, and Graph.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/7815383f045fa45ac64534bbfcc67fcb52b70e86/packages/tool-studio/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/tool-studio/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.9.0` | Rendered generative-UI tool responses in the transcript with a **Rendered**/**Raw** toggle, using the `@anvia/extensions/tools/ui` toolkit and Core's `@anvia/core/ui` primitives; updated React, Client, Graph, and Server. |
+| `1.8.0` | Rebuilt Sandboxes as a workbench with a files pane, richer previews, and a processes/logs/ports dock; named view panels by their own label; reported a sandbox without a connected daemon as HTTP 503 instead of an internal error; moved run failures into the transcript. |
+| `1.7.0` | Redesigned the console: Home at `/home` as the landing route, a grouped collapsible sidebar limited to served features, a Cmd/Ctrl+K command palette, a Chat toolbar, richer response metrics, and separate transcript entries for separate text parts. Rendered typed pipeline input from `inputSchema` and persisted a record per pipeline stage. |
+| `1.6.1` | Hardened security, streaming leases, storage consistency, and UI concurrency: safe model metadata projection in the runtime route, a `127.0.0.1` bind default, `409 Conflict` for concurrent session runs, transactional SQLite writes, composite run keys, and stale-async fixes across views. |
 | `1.6.0` | Added automatic sandbox discovery from agent tools (`autoDiscoverSandboxes`) and opt-in sandbox disposal during `shutdown()` through a registration `dispose` function. |
 | `1.5.3` | Added the `Skills` label and color to the context breakdown and updated Client and React. |
 | `1.3.24` | Filtered replayed history when a conversation switches providers and kept only model controls the newly selected model offers, avoiding HTTP 400 responses. |
@@ -68,8 +97,11 @@ See the [source changelog](https://github.com/anvia-hq/anvia/blob/7815383f045fa4
 - Check Studio's declared Core, Graph, Server, React, and React UI dependency ranges; these packages
   release independently.
 - Back up local SQLite files before a version change when their data matters.
-- Re-test custom stores against current public store contracts.
-- Review route and UI-option behavior when embedding Studio in another server.
+- Re-test custom stores against current public store contracts. Saved pipeline runs now carry an
+  optional `stages` array; records written before 1.7.0 simply have none.
+- Review route and UI-option behavior when embedding Studio in another server. The console entry is
+  `/home`; `ui.path` remains the compatibility redirect and asset prefix, not a router base.
+- Confirm the intended bind address after 1.6.1: the server hostname now defaults to `127.0.0.1`.
 - Re-test approval and question interactions, linked phase history, graceful cancellation, model
   policy, graph registrations, sandbox registrations, browser-view authorization, and custom client
   scripts.

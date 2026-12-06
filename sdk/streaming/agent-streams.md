@@ -66,6 +66,12 @@ if (outcome.type === 'response') console.log(outcome.output)
 - Await `stream.result` for the terminal outcome without manually draining events, or after the
   chosen iterator finishes.
 
+A `text_delta` event carries the turn number and the provider's optional `id`. Deltas that share an id
+form one text part and a different id starts another, so one turn can stream several parts.
+`stream.textStream` yields every delta in arrival order, whichever part it belongs to. `stream.text` and
+a response outcome's `text` are the last assistant message's text, which joins that response's text
+parts with a newline; a structured `output` is parsed from the same text.
+
 Awaiting `text` or `result` starts an internal drain when no iterator is active. Do not start a
 second iterator on the same handle; the final promises remain safe to await after iteration.
 

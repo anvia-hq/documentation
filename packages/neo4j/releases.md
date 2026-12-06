@@ -1,6 +1,10 @@
 # Releases
 
-The reviewed source release is `@anvia/neo4j` **1.2.0**.
+The reviewed source release is `@anvia/neo4j` **1.2.1**.
+
+## Changes in 1.2.1
+
+Reviewed `1.2.0` → `1.2.1` against SDK source on 2026-12-05. Adds `"default"` export conditions so `require(esm)` and CJS loaders such as `drizzle-kit` resolve the package entrypoints, and accepts Neo4j 2026's `NODE_PROPERTY_UNIQUENESS` constraint type alongside `UNIQUENESS` during managed graph constraint validation.
 
 ## Changes in 1.1.9
 
@@ -10,10 +14,11 @@ Reviewed `1.1.5` → `1.1.9` against SDK source on 2026-11-23. Refreshes runtime
 
 Reviewed `1.1.4` → `1.1.5` against SDK source on 2026-10-15. Refreshed package READMEs with current overviews, quickstarts, and links to the detailed guides. Review the source changelog for any dependency changes included in your upgrade.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/2322fcd9b00e4cb82166c7aca319454ee97abe4e/packages/graph-neo4j/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/graph-neo4j/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.2.1` | Added `"default"` export conditions for `require(esm)` and CJS loaders, and accepted Neo4j 2026's `NODE_PROPERTY_UNIQUENESS` constraint type in managed graph constraint validation. |
 | `1.1.4` | Updated upstream runtime and schema dependencies and aligned with Graph `1.1.4`. |
 | `1.1.3` | Declared compatible workspace peer ranges so additive internal dependency releases do not force major releases of dependents. |
 | `1.1.2` | Moved zod to peerDependencies (`^4.4.0`), plus dependency updates. |

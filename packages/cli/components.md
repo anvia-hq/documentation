@@ -8,18 +8,34 @@ the generated files.
 
 | Item | Files included |
 | --- | --- |
-| `chat` | All seven component files |
+| `chat` | All seven chat component files |
 | `thread` | `attachment`, `markdown`, `tool-fallback`, `message`, `thread` |
 | `message` | `attachment`, `markdown`, `tool-fallback`, `message` |
 | `composer` | `attachment`, `composer` |
 | `attachment` | `attachment` |
 | `markdown` | `markdown` |
 | `tool-fallback` | `tool-fallback` |
+| `rsi-feedback` | `rsi-feedback` |
+| `rsi-diff` | `rsi-diff` |
+| `rsi-rollout` | `rsi-rollout` |
+| `rsi-approvals` | `rsi-diff`, `rsi-approvals` |
+| `rsi-console` | `rsi-diff`, `rsi-rollout`, `rsi-approvals`, `rsi-console` |
 
 Every file has a `.tsx` extension. The target is `@components/anvia/<filename>`, resolved through
 the `components` alias in `components.json`; a common result is `src/components/anvia/`.
 The `chat`, `thread`, `message`, and `markdown` items also provide stream reveal CSS with a
-reduced-motion fallback.
+reduced-motion fallback. The twelve items are the seven chat items and the five added in CLI `1.8.0`.
+
+The chat items install the `@anvia/react` version recorded with the bundled registry. The five
+`rsi-*` items install `@anvia/rsi` instead, and every RSI item except `rsi-feedback` also pins the
+`zod` peer range that `@anvia/rsi` declares. They are client components built on
+`@anvia/rsi/client` and `@anvia/rsi/protocol`: `rsi-feedback` takes an `RsiClient` and a `runId`,
+`rsi-diff` renders harness configuration diffs, `rsi-rollout` shows rollout status with
+pause/evolve/rollback controls, `rsi-approvals` shows the revision approval queue, and
+`rsi-console` composes all three behind one client or `baseUrl`. Point `baseUrl` at your own RSI
+service and authorize it in application code; installing files does not create one. `@anvia/rsi`
+declares Node.js **22.16 or newer**, so check the runtime before installing an RSI item even though
+the CLI itself runs on 20.18.1.
 
 ## Prepare your application
 
@@ -41,8 +57,14 @@ anvia ui add chat
 ```
 
 Choose any item from the registry table above. The command writes application-owned files through
-shadcn and installs the `@anvia/react` version recorded alongside the bundled registry. CLI and
-`@anvia/react` versions are independent. Use `--cwd <path>` for another app and `--force` to replace existing
+shadcn and installs the `@anvia/react` version recorded alongside the bundled registry, or
+`@anvia/rsi` and its pinned `zod` for an RSI item:
+
+```sh
+anvia ui add rsi-console
+```
+
+CLI and `@anvia/react` versions are independent. Use `--cwd <path>` for another app and `--force` to replace existing
 component files during installation (`--overwrite` before 1.6.0).
 
 Since 1.6.0, `ui add` accepts several items, such as `anvia ui add composer markdown`, and installs them
@@ -95,7 +117,7 @@ anvia ui update composer --apply
 ```
 
 Multiple names are accepted, for example `ui update composer markdown`. With no names, the CLI
-checks all seven registry items. File statuses are `up-to-date`, `modified`, and `missing`.
+checks all twelve registry items. File statuses are `up-to-date`, `modified`, and `missing`.
 `modified` means the content differs from the CLI's bundled source; it does not distinguish an
 older version from your own edits. Applying changes replaces differing files without merging.
 
@@ -107,7 +129,8 @@ Name the item you intend to update and inspect its preview before applying it.
 :::
 
 An item with none of its files present is skipped even with `--apply`. Missing files in an
-item that counts as installed are restored. Shared paths are counted and written once. `ui update --overwrite` was removed in 1.6.0; use `--apply`.
+item that counts as installed are restored. Shared paths are counted and written once.
+`ui update --overwrite` was removed in 1.6.0; use `--apply`.
 In an interactive terminal, `--apply` asks for confirmation; pass `--yes` in scripts.
 
 `ui update` rewrites component files directly. It does not run shadcn, upgrade npm dependencies,

@@ -8,7 +8,8 @@ Anvia Studio (`@anvia/studio`) is a local browser console for running and debugg
 - You need to inspect a tool's schema or invoke it directly with validated arguments.
 - You want to follow the model generations and tool calls behind one development session.
 - You need to see what context, retrieval evidence, memory, or MCP tools an agent actually receives.
-- You want to run a pipeline, read its logs, and replay saved input.
+- You want to run a pipeline, read its logs and each stage's input and output, and replay a saved input.
+- You need to see what is inside a sandbox workspace - files and previews, running processes, published ports - while an agent works.
 
 ## How it works
 
@@ -33,9 +34,15 @@ const agent = new Agent({
 new Studio([agent]).start({ hostname: '127.0.0.1', port: 4021 })
 ```
 
-Open `http://127.0.0.1:4021/playground`. Studio discovers capabilities from what you register and fills the matching views: Playground, Agents, Tools, Traces, Pipelines, Graphs, Knowledge, Memory, MCPs, sandboxes, and Status. Eval suites passed through the `evals` option are exposed by the runtime as well.
+Open `http://127.0.0.1:4021`. The root redirects to the console's Home page at `/home`, and **Chat** at
+`/playground` is where you run an agent. Studio discovers capabilities from what you register and fills
+the matching destinations: Home, Chat, Pipelines, then the grouped Build (Agents, Tools, MCPs,
+Sandboxes), Observability (Sessions, Traces, Status), and Knowledge (Knowledge tabs, Memory, Graphs)
+sections. The sidebar lists only the destinations the runtime serves, and **Cmd+K**/**Ctrl+K** opens the
+command palette for pages, agents, teams, and sessions. Eval suites passed through the `evals` option
+are exposed by the runtime as well.
 
-These views are not mocked. A Playground run calls the registered agent through its normal `generate()` or `stream()` path, tool invocation uses the registered tool, and provider calls stay in the Node.js process.
+These views are not mocked. A Chat run calls the registered agent through its normal `generate()` or `stream()` path, tool invocation uses the registered tool, and provider calls stay in the Node.js process.
 
 ## Studio data is not Lens telemetry
 

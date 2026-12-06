@@ -113,7 +113,7 @@ Frame `eventId` values are durable event sequences, which are global to the stor
 
 ## Interactions
 
-An approval or structured question arrives as an `interaction` event followed by `run_end` with status `suspended`. `useChat().respondToInteraction()` sends an `interaction_response` request; the transport delivers it to the run that produced it with `client.respond(runId, interactionId, response)` and then resumes the event stream after the last applied sequence. It does not submit a new prompt.
+An approval, structured question, or UI tool response arrives as an `interaction` event followed by `run_end` with status `suspended`. A `tool-response` request keeps the tool call's `input`; answer it with `{ type: 'tool-response', output }`. `useChat().respondToInteraction()` sends an `interaction_response` request; the transport delivers it to the run that produced it with `client.respond(runId, interactionId, response)` and then resumes the event stream after the last applied sequence. It does not submit a new prompt.
 
 If no run is active when an interaction response arrives, `send()` throws instead of guessing a run. Call `reattach(runId)` first, for example after restoring a saved run ID.
 

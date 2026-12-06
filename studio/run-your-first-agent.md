@@ -1,6 +1,6 @@
 # Run your first agent
 
-Register an Anvia agent with Studio, send a prompt from the Playground, and inspect the model work recorded for that session.
+Register an Anvia agent with Studio, send a prompt from Chat, and inspect the model work recorded for that session.
 
 ## Before you start
 
@@ -53,7 +53,9 @@ The key passed to `quickPrompts` must match the agent ID, `support`. Quick promp
 pnpm studio
 ```
 
-Open `http://127.0.0.1:4021/playground`. Studio should select **Support** as the available agent and show its quick prompts.
+Open `http://127.0.0.1:4021/home`, then choose **Chat** in the sidebar (or open
+`http://127.0.0.1:4021/playground` directly). Studio should select **Support** as the available agent
+and show its quick prompts.
 
 If the page does not open, first check the runtime directly:
 
@@ -65,7 +67,7 @@ A healthy Studio process returns a JSON response with `status: "ok"`.
 
 ## Send a prompt
 
-Create a session in the Playground, then send:
+Send the first prompt in Chat; Studio creates a session for it:
 
 ```text
 A customer says checkout fails, but has not shared an error message. What should I ask next?
@@ -77,12 +79,12 @@ The answer streams from the registered provider model. This is a real `supportAg
 
 After the response completes, use the Studio navigation to check the same execution from several angles:
 
-1. In **Playground**, review the user message, streamed assistant response, duration, and available usage.
+1. In **Chat**, review the user message, streamed assistant response, duration, and available usage.
 2. In **Sessions**, open the conversation and confirm the messages and recorded run steps are grouped together.
 3. In **Traces**, open the session trace and inspect the model generation, its input and output, timing, and usage.
-4. In **Agents**, open **Support** and verify the model, turn limit, and enabled capabilities match the code.
+4. In **Agents**, find the **Support** card and verify the model, turn limit, and enabled features match the code; its **Chat** action returns to the conversation.
 
-Studio automatically adds its local trace observer to registered agents. Runs created through the Playground are associated with a Studio session, allowing the generated trace to appear in the trace browser.
+Studio automatically adds its local trace observer to registered agents. Runs created through Chat are associated with a Studio session, allowing the generated trace to appear in the trace browser.
 
 ## Iterate on the agent
 

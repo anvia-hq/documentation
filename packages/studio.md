@@ -24,6 +24,9 @@ const studio = new Studio([supportAgent, triagePipeline], {
 studio.start({ port: 4310, hostname: '127.0.0.1' })
 ```
 
+The console opens on `/home`, its sidebar lists only the destinations the registered runtime serves,
+and **Cmd+K**/**Ctrl+K** opens the command palette for pages, agents, teams, and sessions.
+
 Register constructed agents and built pipelines, not their configuration helpers. Stable target IDs become Studio URLs, stored session keys, and replay references, so keep them unique.
 
 ## Persistence
@@ -57,6 +60,7 @@ Studio is a trusted local development surface. Binding to a public interface can
 - Register Neo4j or Memgraph explorers through `options.graphs` for a bounded, searchable graph view.
 - Provide dedicated stores when sessions, traces, or pipeline replays must survive restarts.
 - Studio discovers sandboxes from agent tools but does not destroy them unless a registration opts in with `disposeOnShutdown: true`; otherwise the application owns cleanup.
+- Open a pipeline's **Run**, **History**, and **Logs** tabs to supply typed input, inspect each stage's payloads, and replay a saved input; every saved run keeps one record per stage.
 
 ## Next steps
 

@@ -2,7 +2,9 @@
 
 Studio turns each tool's input JSON Schema into an argument editor. This lets you understand the model-facing contract and prepare a valid test call without reconstructing the payload by hand.
 
-Select an agent in **Tools**, then select **Use** beside a tool. The runner shows its description, origin, approval badge, number of top-level fields, and expandable **Parameter schema**.
+Select an agent in the **Tools** header if Studio has more than one, then select the tool's row in
+the rail. The runner shows its description, origin, field count, an approval notice when the tool
+declares a policy, and an expandable **Parameter schema**.
 
 ## From Zod to the Studio form
 
@@ -26,7 +28,7 @@ const issueRefund = createTool({
 })
 ```
 
-Studio uses the input definition to render controls for:
+Studio uses the input definition to render the same argument editor it uses for pipeline input:
 
 | Schema shape | Editor behavior |
 | --- | --- |
@@ -61,7 +63,9 @@ outputSchema: z.object({
 })
 ```
 
-`createTool(...)` validates the handler result against this schema during execution. If the result is invalid, the run fails and Studio shows the serialized error. If it is valid, Studio displays the actual normalized value under **Tool result**.
+`createTool(...)` validates the handler result against this schema during execution. If the result is
+invalid, the run fails and Studio labels the panel **Tool error**. If it is valid, Studio displays
+the actual normalized value under **Result**.
 
 This gives you two complementary checks:
 

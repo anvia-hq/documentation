@@ -6,13 +6,13 @@ This is an integration probe, not a complete agent simulation.
 
 ## Run a tool
 
-Start an agent that exposes at least one tool, then open `http://localhost:4021/ui/tools`:
+Start an agent that exposes at least one tool, then open `http://localhost:4021/tools`:
 
-1. Select the agent when the Studio process has more than one.
-2. Select **Use** beside the tool.
+1. Select the agent in the page header when the Studio process has more than one.
+2. Select the tool's row in the rail. The runner opens with an empty `{}` argument value.
 3. Enter arguments in **Form** or **JSON** mode.
 4. Review the tool name and origin one more time.
-5. Select **Run**.
+5. Select **Run**, or press **Cmd+Enter**/**Ctrl+Enter** in the runner.
 
 For a tool such as `get_ticket`, the input might be:
 
@@ -26,9 +26,11 @@ Studio resolves the tool from the agent, parses and validates the input, calls t
 
 ## Read a successful run
 
-The primary panel shows **Tool result**. String results that contain JSON are rendered as structured JSON when possible; other values retain their display form.
+The primary panel is labelled **Result** for a success and **Tool error** for a failure, with elapsed
+time and **Pretty**/**JSON** and **Copy** controls. String results that contain JSON are rendered as
+structured JSON when possible; other values retain their display form.
 
-Expand **Raw run response** for the complete Studio envelope:
+Expand **Raw run envelope** for the complete Studio envelope:
 
 ```json
 {
@@ -57,16 +59,20 @@ Failures can occur at several boundaries:
 | Handler | Thrown dependency, authorization, or application errors fail the run. |
 | Output schema | A handler result that violates the declared output schema fails the run. |
 
-For an execution failure, Studio shows **Tool error** and preserves a raw envelope with `status: "error"`, serialized error details, timing, and emitted events. A failed run returns an error response but remains visible in the runner so you can adjust the arguments or implementation.
+For an execution failure, Studio shows **Tool error** and keeps the same raw envelope with `status:
+"error"`, serialized error details, timing, and emitted events. A failed run returns an error response
+but remains visible in the runner so you can adjust the arguments or implementation.
 
 ## What direct invocation bypasses
 
-Selecting **Run** calls the tool through `agent.callTool(...)`; it does not start an agent run. Therefore the direct runner does not exercise:
+Selecting **Run** calls the tool through `agent.callTool(...)`; it does not start an agent run. The
+runner also resets its argument value and result when you switch agent or tool. Therefore the direct
+runner does not exercise:
 
 - model tool selection or argument generation;
 - instructions, context retrieval, or multi-turn behavior;
-- lifecycle callbacks, guardrails, and the Playground transcript lifecycle;
-- the interactive approval flow;
+- lifecycle callbacks, guardrails, and the Chat transcript lifecycle;
+- the interactive approval flow, which stays in Chat;
 - the model's recovery after a tool result or error.
 
 The runner can invoke static, dynamic, and MCP-backed tools, but those calls are intentional manual executions. For a dynamic tool, the runner does not test whether semantic retrieval would select that definition for a prompt.
@@ -78,7 +84,10 @@ Direct does not mean dry-run. The handler can write to databases, call remote AP
 Use development credentials and test data. Keep authorization and tenancy checks inside the handler, and start with read-only tools when validating a new Studio setup.
 
 ::: warning Approval policies do not guard the direct runner
-An **approval required** badge describes agent-run policy. The Tools runner executes the selected handler immediately and does not display Approve/Reject controls. Use the [Playground approval workflow](/studio/playground/approvals-and-questions) when you need to test authorization pauses.
+The shield icon and approval notice describe agent-run policy. The Tools runner executes the selected
+handler immediately and never displays Approve/Reject controls. Use the
+[Chat approval workflow](/studio/playground/approvals-and-questions) when you need to test
+authorization pauses.
 :::
 
 Continue to [Approval behavior](/studio/tools/approval-behavior) for the exact distinction.

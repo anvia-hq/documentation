@@ -1,6 +1,6 @@
 # Quick prompts
 
-Quick prompts put representative, ready-to-run requests on an agent's empty Playground. They are useful for demos, regression checks, onboarding, and recurring development scenarios.
+Quick prompts put representative, ready-to-run requests on an agent's empty Chat view. They are useful for demos, regression checks, onboarding, and recurring development scenarios.
 
 ## Add prompts per agent
 
@@ -28,7 +28,7 @@ new Studio(
 ).start({ port: 4021 })
 ```
 
-Open the Playground and select an agent. Its prompts appear above the composer when the current conversation has no messages. Selecting a card runs that prompt immediately.
+Open Chat and select an agent in the toolbar. Its prompts appear above the composer when the current conversation has no messages. Selecting a card runs that prompt immediately.
 
 Quick prompts are Studio configuration. They do not change the agent's instructions, static context, memory, or tools.
 
@@ -85,11 +85,11 @@ Quick prompts are not automated evaluations and do not assert an expected result
 
 ## Agent inventory
 
-The Agents view reports the number of quick prompts registered for each agent. If the count is zero or the expected cards do not appear:
+Each card on the Agents page reports the number of quick prompts registered for that agent. If the count is zero or the expected cards do not appear:
 
 - confirm that the `quickPrompts` key matches the final agent ID;
 - make sure the selected agent is correct;
 - start a new empty conversation, because prompt cards are hidden after messages exist;
 - restart Studio after changing the server-side configuration.
 
-Continue with [Model catalog](/studio/configure/model-catalog), or return to the [Playground](/studio/playground).
+Continue with [Model catalog](/studio/configure/model-catalog), or return to [Chat](/studio/playground).

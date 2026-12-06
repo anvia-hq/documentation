@@ -13,6 +13,7 @@ If you are choosing between adapters, use the [feature matrix](/packages/feature
 | Family | Use it for | Start here |
 | --- | --- | --- |
 | Core runtime | Agents, client/MCP protocols, streaming server responses, React state/UI, and ready-made extensions | [`@anvia/core`](/packages/core) |
+| Self-improvement | Eval-gated harness evolution, rollout, and per-tenant overrides for one agent harness | [`@anvia/rsi`](/packages/rsi) |
 | Model providers | Completion, embedding, image, audio, transcription, and OCR models | [`@anvia/openai`](/packages/openai) |
 | Memory | Durable agent sessions and message history | [`@anvia/memory-sqlite`](/packages/memory-sqlite) |
 | Vector stores | Retrieval indexes for embedded documents | [`@anvia/pgvector`](/packages/pgvector) |

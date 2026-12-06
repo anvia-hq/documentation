@@ -1,6 +1,14 @@
 # Releases
 
-The reviewed source release is `@anvia/client` **1.10.0**.
+The reviewed source release is `@anvia/client` **1.11.0**.
+
+## Changes in 1.11.0
+
+Reviewed `1.10.1` → `1.11.0` against SDK source on 2026-12-05. Part of the Phase 2 interactive UI tool changeset: the durable chat transport maps the `tool-response` interaction kind, keeping the request's `input` and routing the `{ type: 'tool-response', output }` response to the active run like an approval. `requiresResponse`, runtime `parseOutput` validation, and `useHumanInput().responses` belong to `@anvia/core` and `@anvia/react`. See [durable chat transport](/packages/client/durable-chat#interactions).
+
+## Changes in 1.10.1
+
+Reviewed `1.10.0` → `1.10.1` against SDK source on 2026-12-05. A `text_delta` whose id differs from the active part's id opens a new text part instead of appending to the open one, and a completed response whose text arrives in several parts keeps them separate instead of joining them. Frame names and fields are unchanged, but one message can now emit several `text_start`/`text_end` pairs. See [event types](/sdk/streaming/event-types#completion-events).
 
 ## Changes in 1.10.0
 
@@ -14,10 +22,12 @@ Reviewed `1.7.0` → `1.9.0` against SDK source on 2026-11-23. Adds durable run 
 
 Reviewed `1.2.0` → `1.7.0` against SDK source on 2026-11-04. Added durable discovery, queues, graphs, custom tasks, and operations support, followed by multimodal prompts and compatibility with compaction and goals. Queued steering is available through `DurableClient.steer()`; releases now accept Durable 0.8–0.13 for goal controls, continuing rounds, tracing, and the payload/agent-compatibility changes. HTTP submission types exclude server-owned trace context. Stream readers hardened malformed-frame handling and SSE parsing, the protocol gained `message_reset`, and `@anvia/client/durable-chat` added a `useChat` transport for durable runs. See [Durable HTTP](/packages/durable/http) and [Durable chat transport](/packages/client/durable-chat).
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/7815383f045fa45ac64534bbfcc67fcb52b70e86/packages/client/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/client/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.11.0` | Maps the `tool-response` interaction kind in the durable chat transport, keeping the tool `input` and routing the `{ type: 'tool-response', output }` response to the active run. |
+| `1.10.1` | Opened a new text part when a `text_delta` carries a different id, and kept terminal responses with several text parts as separate parts. |
 | `1.10.0` | Added validated `contextBreakdown` on `message_end`, `turn_end`, `run_end`, and `UIMessage.generation`, including `messagesToUIMessages` hydration. |
 | `1.7.0` | Added `@anvia/client/durable-chat`, a `ClientTransport` adapter for `useChat` over `@anvia/durable`, with interaction routing, run-ID/sequence resume, explicit run controls, and `DurableBusyError` for HTTP 409. `DurableHttpError` now exposes `status`, `code`, `field`, and the server message; the optional Durable peer range accepts 0.13. |
 | `1.6.0` | Added the validated `message_reset` stream event for retried unfinished generations. The reducer clears the message's parts, metadata, and generation state while retaining its ID and role. Upgrade server and frontend Client packages together. |
@@ -43,6 +53,7 @@ See the [source changelog](https://github.com/anvia-hq/anvia/blob/7815383f045fa4
 - Handle `type: 'interaction_response'` only on routes that own a secure continuation registry.
 - Upgrade `@anvia/core`, `@anvia/server`, and `@anvia/react` together.
 - Clear or migrate persisted v2 chat state before enabling v3 automatic resume.
+- Render every text part of an assistant message instead of assuming one. `messageText()` and `assistantText()` already concatenate them.
 - Update custom `memory_compaction` decoders for the required token-count fields.
 - Handle `message_reset` in custom reducers, or use `applyClientStreamEvent()`; old validators reject it.
 - Decide which malformed frames may be skipped. Use `onParseError` for recovery or `strict: true` to fail the stream; durable streams are always strict.

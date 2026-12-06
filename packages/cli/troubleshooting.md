@@ -7,10 +7,25 @@ CLI `1.6.0` removed the root `init`, `add`, and `update` aliases, `ui add --over
 `anvia ui update`, `ui add --force`, and `--apply`. Options are parsed strictly, so an unknown flag
 fails instead of being ignored. See [Releases](/packages/cli/releases#changes-in-1-6-0).
 
-## `memory` is unknown
+## `memory` or `sandbox` is unknown
 
-The `memory` commands were added in CLI `1.6.0`. Check `anvia --version`; at review time npm's
-published tag was `1.5.8`.
+The `memory` commands were added in CLI `1.6.0` and the `sandbox` commands in `1.7.0`. Check
+`anvia --version` and upgrade with `pnpm dlx @anvia/cli@latest` if the group is missing.
+
+## `sandbox check` fails
+
+`sandbox check` exits `1` only when a check fails: a missing `@anvia/core` or `@anvia/sandbox`
+package, Node.js older than 20.12.0, an unreachable Docker CLI or daemon, or an `ANVIA_CONTROL_URL`
+that is not a `ws://` or `wss://` URL. A missing `ANVIA_SANDBOX_TOKEN` or a missing local image is a
+warning, not a failure. Pass `--docker-path` when the Docker CLI is not on `PATH`, and
+`--json` for the full report.
+
+## `sandbox create-image` cannot find `@anvia/sandbox`
+
+The command forwards to the package's own image builder, so `@anvia/sandbox` must be installed in the
+project's `node_modules`. Run `anvia sandbox init` first, install the package with your package
+manager, or run `anvia-sandbox create-image` through your package manager's exec command. An
+interactive terminal offers to install the package for you.
 
 ## A command waits for input in CI
 
@@ -34,7 +49,7 @@ example `@anvia/react-ui@1.3.0`, which may not be published. That package was me
 Anvia packages release independently.
 
 Upgrade the CLI, or, if you must stay on an older release, follow the
-[explicit-version workaround](/packages/cli/components#install-the-registry-with-an-explicit-react-version).
+[explicit-version workaround](/packages/cli/components#install-the-registry-with-an-explicit-anvia-react-version).
 Check the versions of the packages you intend to install:
 
 ```sh
@@ -109,7 +124,11 @@ the transport. See the [working component example](/packages/cli/components#conn
 
 Check Node.js is at least `20.18.1`, `--cwd` points to the intended project, and `--dir` has a
 value. `ui init` accepts only `next` or `vite`; `ui add` and `ui update` accept registry item names;
-`skills` requires `list`, `init`, or `update`; `memory` requires `list`, `init`, or `check`.
+`skills` requires `list`, `init`, or `update`; `memory` requires `list`, `init`, or `check`;
+`sandbox` requires `init`, `create-image`, or `check`. Docker-only sandbox flags (`--image`,
+`--pull`, `--workspace`, `--volume`, `--network`) and remote-only flags (`--hub-port`,
+`--sandbox-id`, `--desktop`) are rejected in the other mode, and `--volume` requires
+`--workspace docker-volume`.
 
 The CLI prints caught errors and sets exit code `1`. Unknown commands and options also fail.
 Run either update command without `--apply` for a preview; `memory init --dry-run` previews memory

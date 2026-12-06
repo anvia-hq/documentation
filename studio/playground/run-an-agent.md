@@ -67,7 +67,7 @@ new Studio([agent], {
 Start the file with your project’s TypeScript runner, then open:
 
 ```txt
-http://localhost:4021/ui/playground
+http://localhost:4021/playground
 ```
 
 Select the quick prompt or enter:
@@ -84,13 +84,20 @@ The transcript should show this sequence:
 4. The assistant response completes with its duration and any available token metrics.
 5. When tracing is available, the response footer links directly to the completed trace.
 
+If the run fails, the transcript shows one error entry with a readable heading and message; there is no
+separate banner above the conversation.
+
 The exact wording and tool-call order remain model-dependent. Inspect the tool entry to verify the agent used application data instead of judging the run only by its prose.
 
 ## Continue the conversation
 
-The first prompt creates a Studio session automatically. Follow-up prompts in the same chat send the session ID, allowing the runtime to continue with the stored conversation.
+The first prompt creates a Studio session automatically. Follow-up prompts in the same chat send the
+session ID, allowing the runtime to continue with the stored conversation. The toolbar shows the
+session title and a **Sessions** toggle for moving between saved sessions.
 
-Choosing **New chat** starts a fresh session. Selecting another agent also clears the current transcript because a Studio session belongs to one agent.
+Choosing **New session** in the toolbar starts a fresh session. Selecting another agent also clears
+the current transcript because a Studio session belongs to one agent, and both controls stay disabled
+while a run is active.
 
 By default, sessions are held in memory. Restarting the process clears them unless you configure a persistent session store.
 

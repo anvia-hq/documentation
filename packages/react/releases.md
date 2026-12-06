@@ -1,8 +1,29 @@
 # Releases
 
-The reviewed source release is `@anvia/react` **1.4.0**. The entries below preserve notable v0
+The reviewed source release is `@anvia/react` **1.5.0**. The entries below preserve notable v0
 protocol milestones and the primitive history the package inherited when `@anvia/react-ui` was
 merged into it.
+
+## Changes in 1.5.0
+
+Reviewed `1.4.0` → `1.5.0` against SDK source on 2026-12-05. The release adds an experimental
+generative UI surface on a new `@anvia/react/ui` entry point, also re-exported from the root:
+
+- Base primitives: `createToolUIRenderer` builds a `MessagePrimitive.Tool` render function from
+  `@anvia/core/ui` declarations, validating tool input and output before rendering, and
+  `composeToolUIRenderers` combines several renderers. `UIChart` and `UITable` display chart and
+  table data with no charting dependency.
+- Composed layouts: `UIStack`, `UIGrid`, `UICard`, and `UIText` layout primitives, the
+  `ComposedUITree` renderer for flat ID-referenced node lists, and `createComposedUIRenderer` for a
+  `compose_ui` tool.
+- Interactive tools: `useHumanInput()` gains `responses` for `tool-response` interactions, so a
+  widget can collect a value and resume the run with `respondToInteraction()`. The 1.27.0
+  `@anvia/core` release adds the matching `tool-response` interaction kind, `requiresResponse` on
+  `createUITool`, and runtime `parseOutput` validation.
+
+Unlike the headless primitives, these components carry inline default styles and stable
+`data-ui-component` and `data-ui-slot` attributes. The entry point is experimental; see
+[generative UI](/sdk/tools/generative-ui).
 
 ## Changes in 1.4.0
 
@@ -38,10 +59,11 @@ Reviewed `1.1.4` → `1.1.5` against SDK source on 2026-11-04. Preserved detaile
 
 Reviewed `1.1.3` → `1.1.4` against SDK source on 2026-10-15. Refreshed package READMEs with current overviews, quickstarts, and links to the detailed guides. Review the source changelog for any dependency changes included in your upgrade.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/7815383f045fa45ac64534bbfcc67fcb52b70e86/packages/react/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/react/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.5.0` | Added experimental generative UI: `@anvia/react/ui` tool renderers (`createToolUIRenderer`, `composeToolUIRenderers`, `createComposedUIRenderer`), styled `UIChart`, `UITable`, `UIStack`, `UIGrid`, `UICard`, `UIText`, and `ComposedUITree`, plus `useHumanInput().responses` for `tool-response` interactions. |
 | `1.4.0` | `ChatProvider` accepts `transport` and `useChat` options as an alternative to `controller`; `useChat` exposes `contextBreakdown` and `ContextMeterPrimitive` passes `breakdown` to its render prop. |
 | `1.3.0` | Merged the headless primitives from `@anvia/react-ui` into this package with no API change, marked the package side-effect free, and moved the CLI registry and Studio onto `@anvia/react`. |
 | `1.2.0` | Added `useDurableChat()` and bounded `maxRetainedEvents` for `useChat()` and `useCompletion()`. |
@@ -79,6 +101,7 @@ The last React UI changelog is available in the
 - Remove `@anvia/react-ui` and rename its imports to `@anvia/react` and its subpaths, then delete the duplicate dependency.
 - Align `@anvia/core`, `@anvia/server`, and `@anvia/react` when adopting protocol changes.
 - Replace `approveTool()`, `rejectTool()`, and `answerToolQuestion()` calls with `respondToInteraction({ interactionId, response })`.
+- On 1.5.0, render `tool-response` interactions from `useHumanInput().responses`; `HumanInputPrimitive.Panel` and `Status` do not cover them.
 - Re-test custom event mappers whenever Core adds a stream event type.
 - Verify stop behavior for custom transports; they must honor `AbortSignal`.
 - When enabling resume, test reload, reconnect, terminal cleanup, and expired/missing server state.

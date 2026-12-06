@@ -1,7 +1,29 @@
 # Releases
 
-The reviewed source release is `@anvia/core` **1.25.1**. The source changelog is authoritative; the
+The reviewed source release is `@anvia/core` **1.27.0**. The source changelog is authoritative; the
 entries below summarize recent v1 changes and preserve notable v0 compatibility milestones.
+
+## Changes in 1.27.0
+
+Reviewed `1.26.0` → `1.27.0` against SDK source on 2026-12-05. Adds the experimental generative-UI surface:
+
+- `@anvia/core/ui` exports `defineUITool` and `createUITool`, with matching `createToolUIRenderer` and `composeToolUIRenderers` helpers in `@anvia/react`.
+- Level 2 composed generative UI adds `defineComposeUITool`, `createComposeUITool`, and `validateComposedUITree` in `@anvia/core/ui`, layout primitives (`UIStack`, `UIGrid`, `UICard`, `UIText`), the `ComposedUITree` type, and `createComposedUIRenderer` in `@anvia/react`.
+- Phase 2 interactive UI tools add the `tool-response` interaction kind, `requiresResponse` on `createUITool`, runtime `parseOutput` validation, and `useHumanInput().responses`.
+
+The changelog marks these primitives experimental; treat their contracts as subject to change. See [Generative UI](/sdk/tools/generative-ui).
+
+## Changes in 1.26.0
+
+Reviewed `1.25.3` → `1.26.0` against SDK source on 2026-12-05. `Pipeline.inputSchema` is public and is kept through every derived stage. Pipeline run `stage_started` and `stage_completed` events now carry the stage `input` and `output`, which is what lets `@anvia/studio` render typed input fields from the pipeline's JSON Schema and persist a record per stage. Studio's run streams also report the underlying error name and message instead of a generic failure message, so provider and tool errors are visible while debugging. The same release accepts streams whose terminal response splits text into several parts: `text_delta` events may carry an `id`, deltas with different ids become separate text parts, and a single streamed text part may match consecutive terminal text parts, so a model that sends two messages in one turn no longer fails with "Completion provider returned an invalid stream event."
+
+## Changes in 1.25.3
+
+Reviewed `1.25.2` → `1.25.3` against SDK source on 2026-12-05. Tool execution now races against `abortSignal` and propagates aborts instead of converting them to tool errors, and `agent_tool_event` payloads carry `toolCallId` from `toolCall.toolCallId`.
+
+## Changes in 1.25.2
+
+Reviewed `1.25.1` → `1.25.2` against SDK source on 2026-12-05. Runtime and gateway compatibility fixes across `@anvia/core`, `@anvia/durable`, `@anvia/neo4j`, and `@anvia/jev`: `"default"` export conditions let `require(esm)` and CJS loaders such as `drizzle-kit` resolve package entrypoints; `SqlDurableStore.claim()` casts `$3` as `$3::text::jsonb` so strict Postgres drivers handle `agentIds` filters consistently with other `jsonb` queries; Neo4j 2026's `NODE_PROPERTY_UNIQUENESS` constraint type is accepted alongside `UNIQUENESS`; and `JevClientOptions` gains `decisionEndpoint`, `compression`, and `fetch` for custom gateways such as OpenRouter. See [`@anvia/durable`](/packages/durable).
 
 ## Changes in 1.25.1
 
@@ -31,10 +53,14 @@ Reviewed `1.17.3` → `1.21.1` against SDK source on 2026-11-23. Adds the contex
 
 Reviewed `1.9.0` → `1.17.3` against SDK source on 2026-11-04. Added OpenAI Decisions and typed refusal errors (1.10), active-loop compaction and broader credential redaction (1.11), summary temperature omission (1.11.1), question-tool defaults and input limits (1.12), durable steering protocol 4 (1.13), observer failure reporting (1.14), replay-aware durable tracing (1.14.1), Pipeline decision and route stages (1.15), richer vector metrics and filters (1.16), model-listing metadata (1.17.0 and 1.17.1), and bounded media estimates plus optional compaction temperature (1.17.3). See [Decisions](/sdk/decisions), [compaction](/sdk/memory/compaction), [observability](/sdk/observability), and [Pipeline decisions and routing](/sdk/pipelines/decisions-and-routing).
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/386b66ba97225f6378d57c586e0f75173d3efc8d/packages/core/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/core/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.27.0` | Added experimental generative UI: `@anvia/core/ui` `defineUITool`/`createUITool`, composed UI tools with `UIStack`/`UIGrid`/`UICard`/`UIText` layout primitives, and the `tool-response` interaction kind with `requiresResponse` and `parseOutput` validation; renderers live in `@anvia/react`. |
+| `1.26.0` | Exposed `Pipeline.inputSchema` through every derived stage, added stage `input` and `output` to `stage_started` and `stage_completed` run events, and accepted terminal responses that split text into several parts via `text_delta` ids. |
+| `1.25.3` | Raced tool execution against `abortSignal` so aborts propagate instead of becoming tool errors, and added `toolCallId` to `agent_tool_event` payloads. |
+| `1.25.2` | Added `"default"` export conditions for `require(esm)` and CJS loaders, cast `agentIds` filters through `$3::text::jsonb` in `SqlDurableStore.claim()`, accepted Neo4j 2026 `NODE_PROPERTY_UNIQUENESS` constraints, and added `decisionEndpoint`, `compression`, and `fetch` to `JevClientOptions`. |
 | `1.25.1` | Preserves Studio sandbox discovery metadata through `createToolkit`. |
 | `1.25.0` | Added `createToolkit`/`isToolkit` and toolkit support in `Agent.tools` and tool indexes; lifecycle arrays (`AgentLifecycleInput`, `normalizeAgentLifecycle`); optional `forcedToolChoice` capability with `'auto'` fallback in `extract()` and judges. |
 | `1.24.1` | Judges omit `temperature` unless set (new opt-in `temperature` on judge metrics); `temperature` capability validation; cause messages and inferred `provider`/`configuration`/`timeout` kinds in `EvalOutcome.fromError()`; no `extract()` retries for non-retryable 4xx errors; TypeScript 7 suite typing. |
@@ -88,6 +114,7 @@ See the [source changelog](https://github.com/anvia-hq/anvia/blob/386b66ba97225f
 
 - Read every minor-version entry crossed by the upgrade; pre-1.0 minor releases can contain meaningful contract changes.
 - If upgrading from before `0.19.0`, replace removed hook and middleware aliases before updating.
+- Read `pipeline.inputSchema` when the pipeline declares one: it is public from 1.26.0 and is carried through every derived stage, so runtime consumers such as `@anvia/studio` can derive an input form without re-declaring the schema.
 - Upgrade provider, memory, vector, Server, and React packages together when their changelogs reference the new Core version.
 - Switch on Agent outcome `type`: `response`, `interaction`, or `blocked`. Use `agent.resume(continuation, response)` or pass the same continuation and response to `agent.stream(...)`.
 - Replace wrapped Agent `final` event handling with direct terminal outcome events. Choose one `AgentStream` surface: full events, `textStream`, `text`, or `result`.

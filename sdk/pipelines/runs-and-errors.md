@@ -89,9 +89,23 @@ const result = await pipeline.run({
 })
 ```
 
-The sink receives `stage_started`, `stage_completed`, and `stage_failed`. Completed and failed events
-include `durationMs`; failed events also include the error. Sink failures are isolated unless
-`failOnObserverError: true` is passed to `run()`.
+The sink receives `stage_started`, `stage_completed`, and `stage_failed`. Every event carries `runId`,
+`pipelineId`, the node, and its path. In addition:
+
+| Event | Fields |
+| --- | --- |
+| `stage_started` | `input` — the value the stage receives, omitted when it is `undefined`. |
+| `stage_completed` | `output` — the value the stage returned, omitted when it is `undefined`; `durationMs`. |
+| `stage_failed` | `error`; `durationMs`. |
+
+The payload fields are typed `unknown`, so a sink can record or redact them before they leave the
+process. Event names and exports are unchanged, so an existing sink keeps working and simply ignores
+the new fields. `input` and `output` follow the node kind: a branch receives the parent's value, and a
+composed pipeline stage reports the value it passed to the nested pipeline.
+
+Sink failures are isolated unless `failOnObserverError: true` is passed to `run()`. To capture stage
+payloads against a durable record, write them in the same observer, as [Studio](/studio/pipelines/runs-logs-and-replay)
+does for its pipeline history.
 
 Use constructor-level `observability` for trace backends and the per-run `observer` for operational
 stage events. They can be enabled together because they serve different consumers.

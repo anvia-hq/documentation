@@ -44,13 +44,32 @@ await chat.respondToInteraction({
 })
 ```
 
-For a structured question, pass `{ type: 'tool-question', answers: [{ questionId, value }] }` as the response. The pending entry contains the complete `AgentInteractionRequest` under `request`.
+For a structured question, pass `{ type: 'tool-question', answers: [{ questionId, value }] }` as the response, and for a user-submitted tool value, such as a generative UI form, pass `{ type: 'tool-response', output }`. The pending entry contains the complete `AgentInteractionRequest` under `request`.
 
 `maxRetainedEvents` bounds how many of the newest events the hook keeps. It is a positive safe integer and is
 unbounded by default. It truncates the retained event list, not the transcript or `messages`; `onEvent` still
 receives every event.
 
 `runUsage` holds the aggregate `Usage` for the latest run; the hook refreshes it from `run_end` and `error` events while per-message usage stays on each assistant message. `contextBreakdown` holds the latest run's scaled segment split, taken from `message_end`, `turn_end`, and `run_end` frames or from a replayed message's `generation`.
+
+## `useHumanInput`
+
+```ts
+import { useHumanInput } from '@anvia/react'
+
+const { approvals, questions, responses } = useHumanInput()
+```
+
+`useHumanInput()` reads the chat controller from `ChatProvider` and groups `chat.interactions` by
+request type. `approvals`, `questions`, and `responses` each contain `all` and `pending` arrays of
+`ClientInteraction` values whose `request` is the matching `AgentInteractionRequest`. `responses`
+holds the `tool-response` requests of interactive — usually generative UI — tools.
+
+`HumanInputPrimitive.Panel` and `HumanInputPrimitive.Status` read only `approvals` and `questions`,
+so a pending tool response is neither rendered nor counted by them. Render it from
+`responses.pending` and send
+`chat.respondToInteraction({ interactionId: item.request.id, response: { type: 'tool-response', output } })`.
+See [generative UI](/sdk/tools/generative-ui) for the widget and form flow.
 
 ## `useDurableChat`
 
@@ -123,3 +142,8 @@ Overview results replace the current graph; `expand` results merge by node and r
 ## Related client API
 
 Use `createHttpClientTransport({ endpoint, format, headers, body, fetch, init })` for HTTP or `createDirectClientTransport({ handler })` for an in-process stream. Public `UIMessage`, client-event, attachment, protocol, and transport types come from `@anvia/client`.
+
+Generative UI tool renderers (`createToolUIRenderer`, `composeToolUIRenderers`,
+`createComposedUIRenderer`) and their components are not hooks; they are documented in the
+[primitives API reference](/packages/react/primitives-api-reference) and in
+[generative UI](/sdk/tools/generative-ui).

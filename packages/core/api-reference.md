@@ -259,6 +259,48 @@ if (pending.type === 'interaction' && pending.interaction.type === 'tool-approva
 
 The continuation must return to the originating agent. Approval is orchestration; authorization still belongs in the tool handler. `createQuestionTool({ name, description })` creates the other first-class interaction boundary for structured free-text or choice questions.
 
+## Generative UI tools
+
+Import from `@anvia/core/ui` (1.27.0+). A UI tool is an ordinary `Tool` whose call the client renders as a
+component; the declaration is shared by the server and the client, and `createUITool` builds the runtime tool.
+
+```ts
+import { createUITool, defineUITool, showChart } from '@anvia/core/ui'
+import { z } from 'zod'
+
+export const getRevenue = defineUITool({
+  name: 'get_revenue',
+  description: 'Show quarterly revenue for a year.',
+  inputSchema: z.object({ year: z.number().int() }),
+  outputSchema: z.object({ year: z.number().int(), totalUsd: z.number() }),
+})
+
+const revenueTool = createUITool(getRevenue, {
+  handler: ({ year }) => ({ year, totalUsd: 1_250_000 }),
+})
+
+const chartTool = createUITool(showChart)
+```
+
+`defineUITool` is a pure, frozen declaration (`name`, `description`, `inputSchema`, optional `outputSchema`,
+optional `requiresApproval`, optional `examples`). A declaration with `outputSchema` needs a `handler` unless it
+is created with `requiresResponse: true`, which suspends the run as a `tool-response` interaction instead; an
+interactive tool cannot also declare `handler` or `requiresApproval`. A display-only tool answers the model
+with `DEFAULT_UI_TOOL_ACKNOWLEDGEMENT`.
+
+Values: `defineUITool`, `createUITool`, `DEFAULT_UI_TOOL_ACKNOWLEDGEMENT`, `defineComposeUITool`,
+`createComposeUITool`, `validateComposedUITree`, `DEFAULT_COMPOSE_UI_MAX_DEPTH`, `DEFAULT_COMPOSE_UI_MAX_NODES`,
+`showChart`, `showTable`. Types: `DefineUIToolOptions`, `UIToolDefinition`, `CreateDisplayUIToolOptions`,
+`CreateDataUIToolOptions`, `ComposedUIInput`, `ComposedUINode`, `ComposedLayoutNode`, `ComposedStackNode`,
+`ComposedGridNode`, `ComposedCardNode`, `ComposedTextNode`, `ComposedComponentNode`, `ComposedUIToolComponent`,
+`ComposedLayoutGap`, `DefineComposeUIToolOptions`, `ValidateComposedUIOptions`, `ShowChartInput`,
+`ShowTableInput`.
+
+The `tool-response` request and reply join `tool-approval` and `tool-question` in `@anvia/core/agent/interactions`;
+the submitted value is validated with `Tool.parseOutput` and recorded as a `ToolOutputResponsePart`
+(`type: 'tool-response-response'`) in `@anvia/core/completion`. See
+[Generative UI](/sdk/tools/generative-ui).
+
 ## Guardrails and lifecycle
 
 `@anvia/core/guardrails` exports `defineGuardrailPolicy`, `defineInputGuardrail`, `defineOutputGuardrail`, and built-in factories under `guardrails`.
@@ -551,6 +593,10 @@ which observer contributes `result.trace`; `errorPolicy` is `'ignore'` by defaul
 
 The `observer` passed to `run()` is the separate `PipelineRunObserver` stage-event sink.
 `failOnObserverError` applies only to that sink.
+
+`PipelineRunEvent` keeps the `stage_started`, `stage_completed`, and `stage_failed` names. `stage_started`
+carries the stage `input`, `stage_completed` carries `durationMs` and the stage `output`, and `stage_failed`
+carries `durationMs` and `error`. The payloads are optional so a sink can consume older shapes.
 
 The subpath exports graph and stage metadata plus `PipelineObserver`, `PipelineRunObservation`,
 `PipelineStageObservation`, their lifecycle argument types, `PipelineObservabilityOptions`,

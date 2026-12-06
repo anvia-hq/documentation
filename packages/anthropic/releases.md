@@ -1,6 +1,10 @@
 # Releases
 
-Reviewed source release: `1.4.3`. The entries below summarize the 1.0 line and preserve notable v0 history.
+Reviewed source release: `1.4.4`. The entries below summarize the 1.0 line and preserve notable v0 history.
+
+## Changes in 1.4.4
+
+Reviewed `1.4.3` → `1.4.4` against SDK source on 2026-12-05. The default `max_tokens` rises from `1024` to a model-aware `16384`, capped by each model's maximum output tokens and by the `@anthropic-ai/sdk` non-streaming threshold, with a `4096` fallback for unrecognized models; an omitted `maxTokens` now keeps `providerOptions.max_tokens` instead of replacing it. A non-streaming `completion()` above the threshold streams internally and returns the assembled response, and `providerOptions.stream` is stripped from normalized request params. See [token limits](/packages/anthropic/configuration#token-limits).
 
 ## Changes in 1.4.3
 
@@ -22,12 +26,13 @@ Reviewed `1.1.8` → `1.4.0` against SDK source on 2026-11-23. Adds prompt cachi
 
 Reviewed `1.1.4` → `1.1.7` against SDK source on 2026-10-15. Refreshed package guidance and updated upstream Anthropic and Vertex SDK dependencies. Review the source changelog for the dependency versions crossed by your upgrade.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/386b66ba97225f6378d57c586e0f75173d3efc8d/packages/provider-anthropic/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/provider-anthropic/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 ## Recent changes
 
 | Version | Type | Summary |
 | --- | --- | --- |
+| `1.4.4` | Patch | Raised the default `max_tokens` to a model-aware `16384` with a `4096` unknown-model fallback, preserved `providerOptions.max_tokens` when `maxTokens` is omitted, stripped `providerOptions.stream`, and streamed non-streaming calls internally above the SDK threshold. |
 | `1.4.3` | Patch | Claude Opus, Sonnet, and Haiku 5.5 and Fable and Mythos 5.1+ declare `forcedToolChoice: false`; forced tool choice is rejected and `extract()` falls back to `'auto'`. |
 | `1.4.2` | Patch | Declared `temperature: false`; the normalized `temperature` field is rejected with `CompletionCapabilityError` and never serialized. |
 | `1.4.1` | Patch | Moved shared provider utilities to the internal `@anvia/core/internal/provider` subpath, split monolithic completion and decision modules, and guards against non-object provider responses in the embedding, image, and transcription adapters. |
