@@ -78,6 +78,36 @@ The target configuration types are `StudioAgent`, `StudioAgentConfig`, `StudioAg
 Retrieval evidence may include `StudioKnowledgeEvidenceMatch` entries (`toolName` and `score`) when a dynamic tool
 index selected definitions for a generation. A score ranks a match; it is not execution evidence.
 
+## Pipelines, input schemas, and stage records
+
+A `StudioPipelineDetail` adds the pipeline graph and an optional `inputSchema` to `StudioPipelineConfig`.
+`inputSchema` is a **JSON Schema** derived from the pipeline's Zod `inputSchema` with
+`z.toJSONSchema(...)` in input mode, not the Zod schema itself; it is `undefined` when the schema cannot
+be represented as JSON - derivation throws, or the result is not a JSON object - and is then omitted
+from the detail.
+The console uses it to render typed input fields instead of a raw JSON box.
+
+```ts
+type StudioPipelineStageRunStatus = 'running' | 'completed' | 'failed'
+
+type StudioPipelineStageRunRecord = {
+  path: string[]
+  status: StudioPipelineStageRunStatus
+  input?: JsonValue
+  output?: JsonValue
+  error?: JsonValue
+  durationMs?: number
+  startedAt?: string
+  endedAt?: string
+}
+```
+
+`StudioPipelineRunRecord` and `StudioPipelineRunSaveInput` carry an optional `stages` array of those
+records. Studio appends one per stage that starts, filling `input` from the pipeline's `stage_started`
+event and `output`, `error`, and `durationMs` from its terminal event, so a stored run keeps each
+stage's payloads after the stream that produced them is gone. A record saved by an older Studio
+version simply has no `stages`; treat the field as optional when reading stored history.
+
 ## Models
 
 ```ts
@@ -214,7 +244,7 @@ The remaining public types are grouped by the Studio surface that produces or co
 | Questions | `StudioToolQuestion`, `StudioToolQuestionChoice`, `StudioToolQuestionPrompt`, `StudioToolQuestionAnswer`, `StudioToolQuestionStatus`, `StudioToolQuestionTranscript`, `StudioToolQuestionRequestEvent`, `StudioToolQuestionResultEvent` |
 | Sessions and transcripts | `StudioSession`, `StudioSessionSummary`, `StudioSessionCreateInput`, `StudioSessionListOptions`, `StudioSessionRunStatus`, `StudioSessionRunTranscriptInput`, `StudioTranscriptEntry`, `StudioTranscriptChatEntry`, `StudioTranscriptReasoningEntry`, `StudioTranscriptToolEntry`, `StudioTranscriptAttachment`, `StudioTranscriptChildAgentEvent` |
 | Session logs | `StudioSessionLogEntry`, `StudioSessionLogAppendInput`, `StudioSessionLogListOptions`, `StudioSessionLogLevel`, `StudioSessionLogCategory`, `StudioSessionLogEvent` |
-| Pipeline runs | `StudioPipelineRunRequest`, `StudioPipelineReplayRequest`, `StudioPipelineRunResponse`, `StudioPipelineRunRecord`, `StudioPipelineRunSaveInput`, `StudioPipelineRunListOptions`, `StudioPipelineRunGetOptions`, `StudioPipelineRunStatus`, `StudioPipelineFinalEvent` |
+| Pipeline runs | `StudioPipelineRunRequest`, `StudioPipelineReplayRequest`, `StudioPipelineRunResponse`, `StudioPipelineRunRecord`, `StudioPipelineRunSaveInput`, `StudioPipelineRunListOptions`, `StudioPipelineRunGetOptions`, `StudioPipelineRunStatus`, `StudioPipelineStageRunStatus`, `StudioPipelineStageRunRecord`, `StudioPipelineFinalEvent` |
 | Pipeline logs | `StudioPipelineLogEntry`, `StudioPipelineLogAppendInput`, `StudioPipelineLogListOptions`, `StudioPipelineLogLevel`, `StudioPipelineLogCategory`, `StudioPipelineLogEvent` |
 | Knowledge | `StudioAgentKnowledgeConfig`, `StudioKnowledgeSourceKind`, `StudioKnowledgeSourceSummary`, `StudioStaticKnowledgeDocument`, `StudioKnowledgeEvidence`, `StudioKnowledgeEvidenceDocument`, `StudioKnowledgeItem`, `StudioKnowledgeItemKind`, `StudioKnowledgeItemsPage`, `StudioKnowledgeSummary` |
 | Graphs | `StudioGraphRegistration`, `StudioGraphConfig`, `StudioGraphExploreRequest` |

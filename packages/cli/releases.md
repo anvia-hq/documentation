@@ -1,8 +1,39 @@
 # CLI releases
 
 The CLI package versions independently from `@anvia/react` and the runtime SDK. The reviewed
-source release is `@anvia/cli` **1.6.0**. At review time (2026-11-28) npm's published tag was
-still `1.5.8`; check `anvia --version` before relying on 1.6.0 behavior.
+source release is `@anvia/cli` **1.8.1** (2026-12-05). Packages publish independently, so check
+`anvia --version` before relying on a specific release.
+
+## Changes in 1.8.1
+
+Reviewed `1.8.0` → `1.8.1` against SDK source on 2026-12-05. Patch release: `anvia sandbox
+create-image --help` lists the `desktop-shell` image feature alongside `artifacts`, `desktop`, and
+`playwright`. No behavior changes.
+
+## Changes in 1.8.0
+
+Reviewed `1.7.0` → `1.8.0` against SDK source on 2026-12-05. Adds five editable RSI components to the
+`anvia ui` registry — `rsi-feedback`, `rsi-diff`, `rsi-rollout`, `rsi-approvals`, and `rsi-console` —
+built on `@anvia/rsi/client` and `@anvia/rsi/protocol`. The registry now installs more than
+`@anvia/react`: an RSI item pins the bundled `@anvia/rsi` version, and every RSI item except
+`rsi-feedback` also pins the `zod` peer range that `@anvia/rsi` declares. The registry has twelve
+items. See [Editable components](/packages/cli/components#registry-items).
+
+## Changes in 1.7.0
+
+Reviewed `1.6.0` → `1.7.0` against SDK source on 2026-12-05. Adds the `anvia sandbox` command group:
+
+- **`anvia sandbox init [docker|remote]`** scaffolds a local `DockerSandboxClient` or a remote
+  `RemoteSandboxHub` helper, with `@clack/prompts` wizards and scriptable flags: `--output`,
+  `--image`, `--pull`, `--workspace`, `--volume`, `--network`, `--hub-port`, `--sandbox-id`,
+  `--desktop`, `--approve-exec`, `--no-install`, `--force`, and `--dry-run`. Remote mode also patches
+  an `# anvia-sandbox:start` … `# anvia-sandbox:end` block into `.env.example`.
+- **`anvia sandbox create-image [...]`** delegates to the installed `@anvia/sandbox` image builder,
+  forwarding every argument; `-- --help` prints its full flag list.
+- **`anvia sandbox check [docker|remote]`** diagnoses packages, the Node.js version, the Docker CLI
+  and daemon or remote environment values, with `--image` and `--docker-path` for Docker.
+
+See [`anvia sandbox`](/packages/cli/api-reference#sandbox) for every command and flag.
 
 ## Changes in 1.6.0
 
@@ -54,10 +85,13 @@ Reviewed `1.5.2` → `1.5.6` against SDK source on 2026-11-23. Adds richer vecto
 
 Reviewed `1.5.0` → `1.5.1` against SDK source on 2026-10-15. Bundled the durable-goals skill guidance for persisted handoffs, verified completion, budgets, and resumable sessions. UI installation and skills installation remain separate workflows.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/bb93ed32b623b7fb1c06f706427d7d481b82a60e/packages/cli/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/cli/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.8.1` | Listed the `desktop-shell` image feature in `anvia sandbox create-image` help. |
+| `1.8.0` | Added the RSI registry items `rsi-feedback`, `rsi-diff`, `rsi-rollout`, `rsi-approvals`, and `rsi-console`; the registry now installs `@anvia/rsi` and a pinned `zod` as well as `@anvia/react`. |
+| `1.7.0` | Added the `anvia sandbox` domain: `init`, `create-image`, and `check`, with wizards, scriptable flags, a generated helper file, and an `.env.example` marker section. |
 | `1.6.0` | Added `memory list/init/check`, interactive prompts, global `--cwd`/`--yes`/`--json`/`--version`, `ui list`, multi-item `ui add`, selective `skills init`/`update`, and adapter detection on `skills update`. Removed the root aliases, `--overwrite`, `skills update --force`, the `release-notes` skill, and several programmatic exports. |
 | `1.5.8` | Made the bundled Agent Skills manual-invocation only for Claude Code and Codex. |
 | `1.5.7` | Registry items declare `@anvia/react` after the headless primitives moved there from `@anvia/react-ui`. |

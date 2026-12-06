@@ -1,17 +1,19 @@
 # `@anvia/cli`
 
 `@anvia/cli` installs Anvia knowledge for your coding agent, editable React components for your
-application, and session-memory setup for your database. It runs on Node.js **20.18.1 or newer**.
+application, session-memory setup for your database, and sandbox scaffolding for
+`@anvia/sandbox`. It runs on Node.js **20.18.1 or newer**.
 
 Examples use `anvia` as shorthand for the published CLI. Run it with `pnpm dlx @anvia/cli` or
-install `@anvia/cli` as a development dependency. The reviewed source release is `1.6.0`; at review time
-(2026-11-28) npm's published tag was still `1.5.8`. Check `anvia --version`.
+install `@anvia/cli` as a development dependency. The reviewed source release is `1.8.1`
+(2026-12-05). Packages publish independently, so check `anvia --version` for the release you have.
 
 | Group | What it manages | Start here |
 | --- | --- | --- |
 | `anvia ui` | Application-owned Tailwind components over `@anvia/react` primitives | [Components](/packages/cli/components) |
 | `anvia skills` | `skills/<name>/` and optional Claude Code, Cursor, or AGENTS.md integrations | [Agent Skills](/packages/cli/agent-skills) |
 | `anvia memory` | Session memory on SQLite, PostgreSQL, Drizzle, or Prisma: helper file, packages, schema, and checks | [Memory](/packages/cli/memory) |
+| `anvia sandbox` | Docker or remote-daemon sandbox setup, custom image builds, and Docker diagnostics | [Sandbox commands](#set-up-a-sandbox) |
 
 ## Commands at a glance
 
@@ -30,6 +32,10 @@ anvia skills update --apply
 anvia memory list
 anvia memory init [sqlite|postgres|drizzle|prisma]
 anvia memory check
+
+anvia sandbox init [docker|remote]
+anvia sandbox create-image [...]        # forwards to @anvia/sandbox
+anvia sandbox check [docker|remote]
 ```
 
 Both update commands preview changes without writing files. Pass `--apply` to write them.
@@ -59,13 +65,15 @@ anvia ui add chat
 ```
 
 UI setup configures shadcn in an existing Next.js or Vite application. It does not create an
-application or a server endpoint. The registry contains `chat`, `thread`, `message`, `composer`,
-`attachment`, `markdown`, and `tool-fallback`; `anvia ui list` shows them, and `ui add` accepts
-several at once. Larger items include the files they depend on.
+application or a server endpoint. The registry has twelve items: `chat`, `thread`, `message`,
+`composer`, `attachment`, `markdown`, `tool-fallback`, and the RSI components `rsi-feedback`,
+`rsi-diff`, `rsi-rollout`, `rsi-approvals`, and `rsi-console`. `anvia ui list` shows them, and
+`ui add` accepts several at once. Larger items include the files they depend on.
 Generated components belong to your application and can be customized directly.
 
-The CLI records the `@anvia/react` version matching its bundled registry. Anvia packages release
-independently; matching CLI and `@anvia/react` version numbers are not a compatibility requirement.
+The CLI records the `@anvia/react` version matching its bundled registry, and the `@anvia/rsi`
+version for RSI items. Anvia packages release independently; matching CLI and `@anvia/react`
+version numbers are not a compatibility requirement.
 
 ## Set up session memory
 
@@ -77,6 +85,20 @@ anvia memory check
 `memory init` writes a memory helper, installs `@anvia/core` and the backend package, and generates
 the memory schema for Drizzle or Prisma. It does not run migrations. Read [Memory](/packages/cli/memory)
 before running it in an existing project.
+
+## Set up a sandbox
+
+```sh
+anvia sandbox init remote
+anvia sandbox check
+```
+
+`sandbox init` writes a `createAgentSandbox()` helper for local Docker or a `createRemoteSandboxHub()`
+helper for a remote daemon, installs missing `@anvia/core` and `@anvia/sandbox` packages, and, in
+remote mode, adds a marked block to `.env.example`. `sandbox check` diagnoses packages, the Node.js
+version, and Docker or remote environment values. `sandbox create-image` forwards its arguments to
+the `@anvia/sandbox` image builder. See the [API reference](/packages/cli/api-reference#sandbox) for
+every flag.
 
 Continue with [Get started](/packages/cli/get-started), [API reference](/packages/cli/api-reference),
 [Troubleshooting](/packages/cli/troubleshooting), or [Releases](/packages/cli/releases).

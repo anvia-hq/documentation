@@ -48,7 +48,7 @@ for (const summary of await client.listSandboxes()) {
 }
 ```
 
-Stopping preserves the container. Resumption restarts it and returns a new handle. Destroying is terminal. The application must retain and authorize IDs and reconcile stopped containers after crashes.
+Stopping preserves the container. Resumption starts a stopped container and returns a new handle. It is safe to call on a container that is already running: `resumeSandbox({ id })` starts it only when Docker reports it is not running, so it no longer stops and restarts a healthy container and in-flight processes survive. A paused or dead container fails with `invalid_state`. Destroying is terminal. The application must retain and authorize IDs and reconcile stopped containers after crashes.
 
 ## Reuse an application-owned volume
 

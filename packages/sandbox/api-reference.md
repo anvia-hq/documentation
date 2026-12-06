@@ -27,7 +27,7 @@ interface DockerSandbox extends AsyncDisposable {
 }
 ```
 
-`DockerSandbox` is a public handle interface, not a constructable export. Create handles through `DockerSandboxClient`.
+`DockerSandbox` is a public handle interface, not a constructable export. Create handles through `DockerSandboxClient`. `resumeSandbox({ id })` starts the container only when Docker reports it as not running, so it does not interrupt a sandbox that is already running; a paused or dead container fails with `invalid_state`.
 
 ```ts
 type CreateDockerSandboxOptions = {
@@ -96,6 +96,8 @@ interface SandboxRuntime {
 Every method receives one options object. Binary command output and process logs are `Uint8Array`. `DockerSandboxExecResult` is discriminated by `status: 'exited' | 'timed_out'`; only the exited form has `exitCode`.
 
 The related public type families are `DockerSandboxExec*`, `DockerSandboxRead*`, `DockerSandboxWrite*`, `DockerSandboxFile*`, `DockerSandboxProcess*`, `DockerSandboxPublishedPort`, and `DockerSandboxWaitForPortOptions`.
+
+`readFile`, `readTextFile`, `readTextFilePage`, and `listFiles` reject symlinks in any path component, including dangling parent links, with `invalid_path` and the message `Sandbox path contains a symbolic link: <path>`; a failed inspection is `docker_command_failed` with `Unable to inspect the sandbox path.` A write inspects the path before creating directories and again before copying bytes. The remote runtime performs its own path checks; see [Remote sandboxes](/sdk/advanced/sandbox/remote#differences-from-the-docker-runtime).
 
 ## Read-only inspection
 
@@ -334,7 +336,7 @@ The `anvia-sandbox-daemon` executable reads the same required values from `ANVIA
 
 ## CLI
 
-`anvia-sandbox create-image` accepts `--from <dir|manifest>` to build from an existing manifest or directory and `--version` to print the package version. A non-interactive run needs `--name` and at least one `--runtime` or `--feature`, or `--from`.
+`anvia-sandbox create-image` accepts `--from <dir|manifest>` to build from an existing manifest or directory and `--version` to print the package version. A non-interactive run needs `--name` and at least one `--runtime` or `--feature`, or `--from`. Features are `artifacts`, `desktop`, `desktop-shell`, and `playwright`; `desktop-shell` implies `desktop`, and `desktop` cannot be combined with `playwright`.
 
 ## Errors
 

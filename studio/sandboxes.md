@@ -1,8 +1,8 @@
 # Sandboxes
 
-Studio inspects the sandboxes your agents use: a read-only view of files, processes, and logs, plus a remote sandbox's live desktop that a person can watch and take over. Use it to answer, “What is in the workspace, what is running, and what did it print?” while developing an agent.
+Studio inspects the sandboxes your agents use: a read-only workbench for files, previews, processes, and ports, plus a remote sandbox's live desktop that a person can watch and take over. Use it to answer, “What is in the workspace, what is running, and what did it print?” while developing an agent.
 
-Open `http://localhost:4021/sandboxes`. The compatibility path `http://localhost:4021/ui/sandboxes` redirects to the same page with the default UI configuration.
+Open `http://localhost:4021/sandboxes`. The compatibility path `http://localhost:4021/ui/sandboxes` redirects to the same page with the default UI configuration. The workbench places a file browser beside a preview pane, with a dock below it for **Processes** and **Ports**; when Studio inspects more than one sandbox, a rail on the left switches between them.
 
 ![Studio sandbox inspector showing files, a published port, and a managed process](/images/studio/sandbox-inspector.png)
 
@@ -105,13 +105,17 @@ Two explicit registrations with the same provider and ID are rejected.
 
 | Surface | What Studio shows |
 | --- | --- |
-| **Files** | One directory level at a time, with breadcrumbs, entry type, and size. |
-| **File preview** | UTF-8 text and common image formats, plus a download action. |
-| **Published ports** | Container port and protocol mapped to the provider's host and host port. |
-| **Managed processes** | Command, arguments, state, and bounded stdout and stderr. |
+| **Files** | One directory level at a time, with breadcrumbs, entry type, and size. A new listing loads in place instead of blanking the pane. |
+| **File preview** | Syntax-highlighted source, rendered Markdown, HTML, and SVG with a **Preview**/**Source** toggle, images, inline PDF, audio, and video, or plain text. A **Download** action is always available. |
+| **Published ports** | Container port and protocol mapped to the provider's host and host port, in the **Ports** dock tab. |
+| **Managed processes** | Command, arguments, state, and bounded stdout and stderr, in the **Processes** dock tab. |
 | **Registered views** | Authorized noVNC desktop views, including a remote sandbox's live desktop. |
 
-Studio previews recognized text and image files up to 1 MiB. Other binary files and larger previews are downloads. The runtime refuses file responses larger than 10 MiB, requires relative paths, rejects traversal, disables caching, and bounds process-log reads.
+Preview limits are 1 MiB for inline text and 10 MiB for media such as PDF, audio, and video. A file
+above its limit, or one whose type is download-only, shows a short notice instead of its contents.
+Files with an unknown or missing extension are sniffed: a NUL-free payload that decodes as UTF-8 is
+shown as text. The runtime refuses file responses larger than 10 MiB, requires relative paths,
+rejects traversal, disables caching, and bounds process-log reads.
 
 Register a desktop view through the sandbox registration's `views` array, or let desktop tools register it; see [Inspect a remote sandbox](#inspect-a-remote-sandbox).
 
@@ -147,6 +151,11 @@ The explicit registration and the discovered desktop share the provider and ID `
 Studio and the hub must run in the same process, because the desktop is streamed through the hub's own link. The hub still authorizes and routes the daemon connection; `studioSandbox` only turns an already connected sandbox into a Studio registration.
 
 Pass `desktop: false` to register the inspector alone, or `desktop: { id, label }` to name the view. `studioDesktopView(hub.desktop('sbx_123'))` returns just the view. Desktop tools take `studio: { id, label }` to name their discovered view, or `studio: false` to omit it.
+
+A view panel is titled with its own registered label rather than a generic name. If the sandbox's
+daemon has not connected, the panel says **Sandbox not connected** and waits, and the view route
+returns HTTP 503 with "The sandbox is not connected. Start its daemon and try again." instead of an
+internal error.
 
 The desktop panel is view-only until a person explicitly takes control. A viewer watches the live display and can type and click only while it holds control. While they hold it, their input reaches the desktop and the agent's desktop tools fail with `desktop_locked` until they release control or stop renewing. The lease is renewed by the UI and expires when abandoned. Closing the panel does not forget the desktop; use the **Browser** button beside the composer to show it again.
 

@@ -68,14 +68,15 @@ Review the complete execution boundary before allowing agents to run commands or
 
 ## Remote desktop
 
-- Build the desktop from a pinned, scanned image with only the programs the workflow needs.
+- Build the desktop from a pinned, scanned image with only the programs the workflow needs. `create-image --feature desktop-shell` produces the reference desktop; `--feature desktop` is the minimal one.
 - Install Xvnc, or Xvfb with x11vnc, plus xdotool, xrandr, and ImageMagick; verify with `--check --require=desktop`.
+- Account for the `tini` entrypoint in `desktop-shell` images, which reaps the desktop programs' children, and for the `anvia-chromium` launcher, which passes `--no-sandbox` unless `ANVIA_CHROMIUM_SANDBOX=1`.
 - Choose the starting and maximum resolution deliberately; larger displays cost CPU and bandwidth.
 - Set `lock.leaseMs`, `lock.maxLeaseMs`, and `lock.waitForReleaseMs` for the expected human takeover.
 - Authorize who may take over and who may only watch; do not rely on `desktop_locked` for authorization.
 - Keep `release({ force: true })` and a bare `release()` in operator-only code paths.
 - Treat the VNC port as reachable by any code in the sandbox; it is not a security boundary.
-- Decide the Chromium sandbox tradeoff explicitly when using the reference image.
+- Decide the Chromium sandbox tradeoff explicitly when using the reference image or a `desktop-shell` image.
 - Do not put secrets on the desktop clipboard; clipboard sync is best-effort and audio is not supported.
 - Expect desktop processes and state to be lost on daemon or sandbox restart; persist files in the workspace.
 

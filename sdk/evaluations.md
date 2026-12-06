@@ -202,6 +202,9 @@ const target = agentEvalTarget<string, string, string>({
       if (interaction.type === 'tool-approval') {
         return { type: 'tool-approval', approved: true }
       }
+      if (interaction.type !== 'tool-question') {
+        throw new Error('Unexpected tool-response interaction')
+      }
       return { type: 'tool-question', answers: interaction.questions.map((question) => {
         if (question.id !== 'route') throw new Error('Unexpected question')
         return { questionId: question.id, value: 'support' }

@@ -108,7 +108,7 @@ handlers run in order per event, and a throw fails the run and skips later handl
 
 ## Ready-made extensions (pre-1.0)
 
-`@anvia/extensions` 0.3.0 ships toolkits, wrappers, guardrails, middleware, and hooks on subpaths.
+`@anvia/extensions` 0.6.0 ships toolkits, wrappers, guardrails, middleware, and hooks on subpaths.
 Most subpaths use Node built-ins (Node 20.3+). It is outside the stable v1 boundary.
 
 ```ts
@@ -134,7 +134,9 @@ const agent = new Agent({
 ```
 
 - Toolkits: `webSearch` (tavily, exa, brave, searxng, serper, perplexity, firecrawl, jina providers),
-  `webFetch`, `httpClient`, `filesystem`, `shell`, `git`, `todo`, `scratchpad`, `datetime`, `math`.
+  `webFetch`, `webCrawl` (crawl, map_site, extract), `httpClient`, `filesystem`, `shell`, `git`,
+  `todo`, `scratchpad`, `datetime`, `math`, `reasoning`, `userFeedback`, `sql`, `codeInterpreter`,
+  `email`, `tavilyTools`, `exaTools`, `twelveData`, `alphaVantage`, and `ui` (charts and tables).
   Each returns a `Toolkit` and accepts `ToolkitOptions`.
 - Approval defaults: `shell`'s `run_command` always; `filesystem`'s `delete_file`; `git_commit`
   (only with `readOnly: false`). `git` is read-only by default and commits run repository hooks.

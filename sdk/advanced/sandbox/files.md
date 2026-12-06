@@ -15,7 +15,9 @@ const fileTools = createDockerSandboxTools({
 
 Paths are workspace-relative (for example `notes/result.txt`). Agent tool calls also accept an absolute path inside the sandbox workdir (for example `/workspace/notes/result.txt` with the default workdir); paths outside the workdir are rejected. Command `cwd` values follow the same rule. `read_file` returns one bounded page of UTF-8 text; binary artifacts should use trusted runtime methods.
 
-File writes reject symlinks in any destination path component, including dangling links, with `invalid_path`. The runtime checks the path before it creates directories and again before it copies bytes. A failed inspection command returns `docker_command_failed`, and images must provide `sh`. The two checks are separate operations, so a process already running in the container can still race them by replacing a path component in between.
+Reads, listings, and writes reject symlinks in any path component, including dangling links, with `invalid_path` and the message `Sandbox path contains a symbolic link: <path>`. `read_file` and the runtime's `readFile`, `readTextFile`, and `readTextFilePage` inspect the path before copying bytes out, `list_files` and `listFiles` inspect it before running `find`, and a write inspects it once before it creates directories and again before it copies bytes. A failed inspection returns `docker_command_failed` with `Unable to inspect the sandbox path.`, and images must provide `sh`.
+
+Each inspection is a separate command from the operation that follows it, so a process already running in the container can still race the check by replacing a path component in between. Treat the guard as protection against a workspace that contains links, not against code that is actively rewriting the workspace.
 
 ## Use runtime methods from trusted code
 

@@ -4,7 +4,7 @@ Studio traces show how a local agent run moved through model generations and too
 
 ## Open the trace browser
 
-Run an agent from the Playground, then open **Traces**. Studio lists the latest traces with:
+Run an agent from Chat, then open **Traces**. Studio lists the latest traces with:
 
 | Column | Meaning |
 | --- | --- |

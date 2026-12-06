@@ -6,7 +6,7 @@ copies these files; it does not execute the scripts or start an Anvia agent.
 
 ## Bundled skills
 
-CLI `1.6.0` includes these nine skills:
+The CLI bundles these nine skills:
 
 | Skill | Use it for |
 | --- | --- |

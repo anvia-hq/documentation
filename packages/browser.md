@@ -13,7 +13,7 @@ instead: a remote sandbox can run a virtual display with Chromium, an agent can 
 
 | Retired surface | Current approach |
 | --- | --- |
-| Managed Chromium container and browser image | Build or pull an `@anvia/sandbox` desktop image and run `anvia-sandbox-daemon` |
+| Managed Chromium container and browser image | Build an `@anvia/sandbox` `desktop-shell` image and run `anvia-sandbox-daemon` |
 | `browser_snapshot`, `browser_click`, `browser_type`, and other semantic tools | `desktop_screenshot`, `desktop_click`, `desktop_type`, `desktop_key`, and the other tools from `createDesktopTools()` |
 | noVNC desktop and human-control lease | The sandbox desktop relay with `takeover()` and `release()`, or Studio's sandbox desktop view |
 | Session-scoped automation connection | The sandbox desktop capability exposed by `RemoteSandboxHub` |
@@ -25,9 +25,10 @@ action reliability for a desktop workflow.
 
 ## Migration outline
 
-1. Install `@anvia/sandbox` and use a desktop image. The `create-image --name <name> --feature desktop` builder
-   generates one, and the reference image under `packages/tool-sandbox/images/desktop` shows the
-   required programs.
+1. Install `@anvia/sandbox` and use a desktop image. The `create-image --name <name> --feature
+   desktop-shell` builder generates one with Chromium, a launcher, a dock, a terminal, and a file
+   manager; `--feature desktop` generates the smaller image, and the reference image under
+   `packages/tool-sandbox/images/desktop` shows the required programs.
 2. Run `anvia-sandbox-daemon` inside the sandbox and connect it to a `RemoteSandboxHub`.
 3. Open the desktop with `hub.desktop(sandboxId)` and pass `createDesktopTools({ sandbox })` to the
    agent.

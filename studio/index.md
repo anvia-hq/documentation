@@ -16,18 +16,21 @@ Studio discovers capabilities from the agents and pipelines you register. The br
 
 | Surface | What it helps you do |
 | --- | --- |
-| Playground | Stream a real agent run and keep related prompts in a session. |
+| Home | Land on recents, recent activity, and snapshot counts for agents, pipelines, sessions, runs, and tokens. |
+| Chat | Stream a real agent run and keep related prompts in a session. |
 | Agents | Verify identity, model, tools, context, memory, lifecycle configuration, and runtime limits. |
 | Tools | Inspect schemas and invoke a tool directly with validated arguments. |
 | Traces | Follow model generations and tool calls for a Studio session. |
-| Pipelines | Read a pipeline graph, run it, inspect logs, and replay saved input. |
+| Pipelines | Read a pipeline graph, run it with typed input, inspect stage payloads, and replay saved input. |
 | Graphs | Search a bounded overview, inspect public properties, and expand node neighborhoods. |
 | Knowledge | Inspect registered context, dynamic tools, and retrieval evidence. |
 | Memory | Explore users, conversations, messages, and recorded run steps. |
 | MCPs and sandboxes | Inspect connected MCP tools, active sandbox resources, and registered browser desktops. |
 | Status | Check registered targets, storage adapters, and enabled capabilities. |
 
-These are not mocked representations. Playground runs call the registered agent, tool execution uses the registered tool, and pipeline runs use the registered pipeline.
+These are not mocked representations. Chat runs call the registered agent, tool execution uses the registered tool, and pipeline runs use the registered pipeline.
+
+The console opens on **Home**. Its sidebar groups destinations under Home, Chat, and Pipelines; Build (Agents, Tools, MCPs, Sandboxes); Observability (Sessions, Traces, Status); and Knowledge (the Knowledge tabs, Memory, Graphs). Groups collapse, and a destination appears only when the registered runtime serves it. Press **Cmd+K** on macOS or **Ctrl+K** elsewhere to open the command palette for pages, agents, teams, sessions, and the theme switch.
 
 ## Where Studio fits
 
@@ -47,7 +50,7 @@ Use Studio while changing the agent. Use [Lens](/lens/) when the application nee
 | Page | What you will do |
 | --- | --- |
 | [Install and setup](/studio/install-and-setup) | Add Studio to an Anvia project and prepare a local entry point. |
-| [Run your first agent](/studio/run-your-first-agent) | Register an agent, open the Playground, and inspect a real run. |
+| [Run your first agent](/studio/run-your-first-agent) | Register an agent, open Chat, and inspect a real run. |
 | [How Studio works](/studio/how-studio-works) | Understand targets, discovery, execution, storage, and lifecycle. |
 | [Graph explorer](/studio/graphs) | Register a Neo4j or Memgraph graph and explore it safely. |
 

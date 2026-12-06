@@ -137,7 +137,8 @@ See [Compatibility and versioning](https://docs.anvia.dev/packages/compatibility
 - [Durable compaction](https://docs.anvia.dev/packages/durable/compaction): Registration-level summaries and recoverable active-loop projections without deleting canonical history.
 - [Durable steering](https://docs.anvia.dev/packages/durable/steering): Persisted user input and deduplicated receipts at safe execution boundaries.
 - [Durable tracing](https://docs.anvia.dev/packages/durable/tracing): Stable run traces, application chat grouping, and OpenTelemetry ID-generator setup.
-- [`@anvia/extensions`](https://docs.anvia.dev/packages/extensions): Pre-1.0 ready-made toolkits (web search and fetch, filesystem, shell, git, HTTP, todo, scratchpad, date and time, math), tool wrappers, guardrails, middleware, and lifecycle hooks.
+- [`@anvia/extensions`](https://docs.anvia.dev/packages/extensions): Pre-1.0 ready-made toolkits (web search and crawl, fetch, Exa, Tavily, filesystem, shell, git, HTTP, email, SQL, sandboxed code, reasoning, user questions, todo, scratchpad, date and time, math, market data, charts and tables), tool wrappers, guardrails, middleware, and lifecycle hooks.
+- [`@anvia/rsi`](https://docs.anvia.dev/packages/rsi): Pre-1.0 eval-gated self-improvement for one agent harness: bounded evolvable configuration, run and feedback capture, eval and trace-replay gating, canary rollout with rollback, per-tenant scopes, and SQL stores.
 - [`@anvia/mcp`](https://docs.anvia.dev/packages/mcp): MCP SDK v2 clients, transports, discovery, and lifecycle ownership.
 - [`@anvia/sandbox`](https://docs.anvia.dev/packages/sandbox): Docker-backed workspaces, remote runtime, in-sandbox daemon, virtual desktop, sandbox tools, and `sandboxToolkit()`/`desktopToolkit()`.
 - [`@anvia/studio`](https://docs.anvia.dev/packages/studio): Studio development UI and HTTP runtime around registered agents, pipelines, and graph explorers.

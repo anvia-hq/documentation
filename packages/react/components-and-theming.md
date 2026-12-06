@@ -1,7 +1,8 @@
 # Components and theming
 
 The `@anvia/react` primitives are a headless behavior layer designed for composition rather than
-one fixed chat layout.
+one fixed chat layout. The experimental `@anvia/react/ui` generative UI components are the one
+styled exception, covered in [styled UI components](#styled-ui-components) below.
 
 ## Compound components
 
@@ -31,8 +32,8 @@ Render-function children can customize a part while retaining its current contex
 
 ## Styling choices
 
-The package exports no CSS. The application owns overflow, editor focus, textarea sizing, image
-layout, overlays, disabled appearance, stream reveal, color, typography, spacing, and brand.
+The primitive families export no CSS. The application owns overflow, editor focus, textarea sizing,
+image layout, overlays, disabled appearance, stream reveal, color, typography, spacing, and brand.
 
 Style through ordinary props or stable attributes:
 
@@ -82,3 +83,47 @@ Set `live` only on the growing tail and style `[data-state='revealing']` in the 
 `markdown`, `message`, `thread`, and `chat` items install a reduced-motion-aware reveal animation.
 
 Custom Markdown components control link, image, and code behavior. Apply the application's navigation, download, and untrusted-content policy there.
+
+## Styled UI components
+
+`@anvia/react/ui` (experimental, also exported from the root) renders generative UI tool calls.
+Unlike the primitives, its components ship inline default styles so a chart or table is legible
+without a stylesheet:
+
+| Component | Default presentation |
+| --- | --- |
+| `UIChart` | Inline SVG figure with a title caption, baseline, axis labels, and a legend list |
+| `UITable` | Table with an optional caption, header row, `No rows` empty state, and `—` for null cells |
+| `UIStack` | Flex row or column with `sm`/`md`/`lg` gaps |
+| `UIGrid` | `repeat(n, minmax(0, 1fr))` grid, one to four columns |
+| `UICard` | Bordered, rounded section with an optional header and a body slot |
+| `UIText` | Paragraph, or a heading with a larger weight and size |
+
+Style them through the stable attributes rather than internal structure:
+
+```css
+[data-ui-component='card'] {
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+[data-ui-component='chart'] [data-ui-slot='legend-item'] {
+  font-size: 0.75rem;
+}
+
+[data-ui-component='table'] td {
+  font-variant-numeric: tabular-nums;
+}
+```
+
+`data-ui-component` is the component kind (`chart`, `table`, `stack`, `grid`, `card`, `text`, and the
+tool or component node kind a renderer wraps). `data-ui-slot` marks named parts: `title`, `legend`,
+`legend-item`, and `legend-swatch` in a chart; `card-header`, `card-title`, `card-subtitle`, and
+`card-body` in a card. Layout parts also set `data-direction`, `data-columns`, or `data-variant`.
+Chart series colors read `--anvia-chart-1` through `--anvia-chart-5`, so a theme can recolor series
+without replacing `UIChart`. Every component accepts `className` and `style`; `style` is merged after
+the defaults, so it wins.
+
+These components contain no data fetching, no authorization, and no error boundary: the application
+decides which tool data to show and wraps custom widgets in its own boundary. See
+[generative UI](/sdk/tools/generative-ui).

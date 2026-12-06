@@ -1,20 +1,20 @@
 # `@anvia/cli` API reference
 
 Command-line and programmatic reference for `@anvia/cli`. This page describes the reviewed source
-release **1.6.0**. On 2026-11-28, when it was reviewed, npm still served `1.5.8`; check
-`npm view @anvia/cli version` before relying on 1.6.0 behavior.
+release **1.8.1** (2026-12-05). Packages publish independently, so check
+`npm view @anvia/cli version` before relying on a specific release.
 
 ::: warning Stability
 The `anvia` command line is the primary interface. The root `@anvia/cli` export is supported for
 programmatic integration but is less stable: 1.6.0 removed and renamed exports and made several
-functions async in a minor release. Pin an exact version if you import it, and read
-[Changes from 1.5.x](#changes-from-1-5-x) before upgrading.
+functions async in a minor release, and 1.7.0 added the `sandbox` exports. Pin an exact version if
+you import it, and read [Changes from 1.5.x](#changes-from-1-5-x) before upgrading.
 :::
 
 ## Commands
 
 Use `anvia` as shorthand for `pnpm dlx @anvia/cli` or an installed `@anvia/cli` binary. The command
-groups are `memory`, `ui`, and `skills`; task guides are [Memory setup](/packages/cli/memory),
+groups are `memory`, `sandbox`, `ui`, and `skills`; task guides are [Memory setup](/packages/cli/memory),
 [Components](/packages/cli/components), and [Agent Skills](/packages/cli/agent-skills).
 
 ```text
@@ -33,6 +33,15 @@ anvia memory init [sqlite|postgres|drizzle|prisma] [--output <path>] [--db-path 
   [--append] [--no-install] [--skip-schema] [--force] [--dry-run]
 anvia memory check [sqlite|postgres|drizzle|prisma] [--env-var <name>] [--schema <path>]
   [--contract <path>] [--prisma-version <7|8>]
+
+anvia sandbox init [docker|remote] [--output <path>] [--image <ref>]
+  [--pull <never|if-missing|always>] [--workspace <ephemeral|docker-volume>] [--volume <name>]
+  [--network <none|bridge>] [--hub-port <port>] [--sandbox-id <id>] [--desktop]
+  [--approve-exec] [--no-install] [--force] [--dry-run]
+anvia sandbox create-image [--name <slug>] [--runtime <node|bun|python>]
+  [--feature <artifacts|desktop|desktop-shell|playwright>] [--apt <pkg>] [--npm <pkg>] [--uv <pkg>]
+  [--from <dir|manifest>] [--tag <tag>] [--output <dir>] [--no-build] [--dry-run] [--force]
+anvia sandbox check [docker|remote] [--image <ref>] [--docker-path <path>]
 ```
 
 ### Global options
@@ -76,9 +85,12 @@ Cancelling a prompt exits `130`.
 | `ui add [items...]` | Install one or more registry items through shadcn, one call per item. In a terminal with no items, a picker opens; without a terminal, items are required. `--force` overwrites existing component files. Unknown names get a suggestion. |
 | `ui update [items...]` | Preview differing and missing files in installed items (all items by default). `--apply` writes them directly without calling shadcn or installing packages. |
 
-Registry items are `chat`, `thread`, `message`, `composer`, `attachment`, `markdown`, and
-`tool-fallback`. `ui list` and `ui update` resolve the components directory from `components.json`
-and the `tsconfig.json` or `jsconfig.json` path aliases; see [Troubleshooting](/packages/cli/troubleshooting).
+Registry items are `chat`, `thread`, `message`, `composer`, `attachment`, `markdown`,
+`tool-fallback`, and the RSI components `rsi-feedback`, `rsi-diff`, `rsi-rollout`, `rsi-approvals`,
+and `rsi-console` (twelve in total). Items hold their dependency set, so `rsi-approvals` also writes
+`rsi-diff` and `rsi-console` writes `rsi-diff`, `rsi-rollout`, and `rsi-approvals`. `ui list` and
+`ui update` resolve the components directory from `components.json` and the `tsconfig.json` or
+`jsconfig.json` path aliases; see [Troubleshooting](/packages/cli/troubleshooting).
 
 ### `memory`
 
@@ -104,6 +116,65 @@ and the `tsconfig.json` or `jsconfig.json` path aliases; see [Troubleshooting](/
 
 See [Memory setup](/packages/cli/memory) for backend defaults, the files each backend changes, and
 the commands `init` runs.
+
+### `sandbox`
+
+Added in 1.7.0. These commands configure an existing project for `@anvia/sandbox` and diagnose the
+environment; they never create, start, or destroy a sandbox.
+
+| Command | Behavior |
+| --- | --- |
+| `sandbox init [docker\|remote]` | Scaffold a sandbox helper file, install missing `@anvia/core` and `@anvia/sandbox` packages, and, in `remote` mode, patch the `# anvia-sandbox:start` … `# anvia-sandbox:end` block in `.env.example`. In a terminal it asks for the mode, its settings, the helper path, approval policy, and whether to install packages, then previews and asks to apply. |
+| `sandbox create-image [...]` | Forward every argument to the installed `@anvia/sandbox` `create-image` command in `node_modules`. `--json` prints `{ command, exitCode, stdout, stderr }`; the child's exit code becomes the CLI's. Pass `-- --help` for the full image-builder flag list. |
+| `sandbox check [docker\|remote]` | Read-only diagnostics. Without a mode it uses `--image` or `--docker-path` to mean `docker`, then falls back to `remote` when `ANVIA_CONTROL_URL` or `ANVIA_SANDBOX_TOKEN` is set in the environment or `.env`/`.env.local`, and `docker` otherwise. Exits `1` when a check fails; warnings, such as a missing token or image, do not. |
+
+Without a mode argument, `init` also looks for `ANVIA_CONTROL_URL` or `ANVIA_SANDBOX_TOKEN` and
+defaults to `remote` when it finds one, otherwise `docker`. Without a terminal, or with `--yes` or
+`--json`, it uses those defaults and applies the plan immediately; `--dry-run` prints the plan
+instead. `--image`, `--pull`, `--workspace`, `--volume`, and `--network` are rejected with
+`remote`; `--hub-port`, `--sandbox-id`, and `--desktop` are rejected with `docker`; and `--volume`
+requires `--workspace docker-volume`.
+
+| Option | Applies to | Effect |
+| --- | --- | --- |
+| `--output <path>` | `init` | Helper file path inside the project; defaults to `src/anvia/sandbox.ts` (or `anvia/` without `src/`, `.mjs` without TypeScript) |
+| `--image <ref>` | `init`, `check` (`docker`) | Base image for the helper, default `node:22-bookworm`; for `check`, also verify that the image exists locally |
+| `--pull <never\|if-missing\|always>` | `init` (`docker`) | Pull policy written to the helper, default `if-missing` |
+| `--workspace <ephemeral\|docker-volume>` | `init` (`docker`) | Workspace persistence, default `ephemeral` |
+| `--volume <name>` | `init` (`docker`) | Docker volume name, default `anvia-workspace`; implies `--workspace docker-volume` |
+| `--network <none\|bridge>` | `init` (`docker`) | Container network policy, default `none` |
+| `--hub-port <port>` | `init`, and `.env.example` (`remote`) | `RemoteSandboxHub` port, default `8787` |
+| `--sandbox-id <id>` | `init` (`remote`) | Default sandbox ID in the helper, default `sandbox-1` |
+| `--desktop` | `init` (`remote`) | Add `desktopToolkit({ sandbox: hub.desktop(sandboxId) })` beside `sandboxToolkit` in the generated tools array |
+| `--docker-path <path>` | `check` (`docker`) | Docker CLI path, default `docker` |
+| `--approve-exec` | `init` | Write `requiresApproval: { exec_command: true }` into the toolkit options |
+| `--no-install` | `init` | Do not install packages |
+| `--force` | `init`, `create-image` | Overwrite an existing helper file, or regenerate a context previously created by the image builder |
+| `--dry-run` | `init`, `create-image` | Preview without writing files, installing packages, or building |
+
+`sandbox init docker` writes a helper exporting `createAgentSandbox()`, which calls
+`DockerSandboxClient.createSandbox()` with the chosen `image`, `pull`, `workspace`, and `network`
+options and wraps the handle in `sandboxToolkit`. `sandbox init remote` writes
+`createRemoteSandboxHub()`, which reads `ANVIA_SANDBOX_TOKEN`, builds an `authorize` callback that
+compares the token in constant time, listens on `127.0.0.1:<port>/daemon`, and returns
+`{ hub, sandboxId, port, tools }`. Its `.env.example` block sets `ANVIA_SANDBOX_HUB_PORT`,
+`ANVIA_CONTROL_URL=ws://127.0.0.1:<port>/daemon`, and a `change-me-in-development`
+`ANVIA_SANDBOX_TOKEN`; replace that placeholder and keep the real token out of version control.
+
+`sandbox check` reports the `@anvia/core` and `@anvia/sandbox` packages, the Node.js version
+(20.12.0 or newer), the Docker CLI and daemon, and, with `--image`, a local image. In `remote` mode
+it reports the token and parses `ANVIA_CONTROL_URL` as a `ws://` or `wss://` URL. It also lists image
+contexts found under `.anvia/sandbox-images/*/anvia-sandbox.json`.
+
+The domain is exported programmatically as `sandboxDomain`; `initSandbox`, `planSandboxInit`,
+`missingSandboxPackages`, `checkSandboxSetup`, `supportsSandboxNodeVersion`,
+`renderSandboxHelperFile`, `renderRemoteSandboxEnvSection`, `defaultSandboxHelperPath`,
+`detectRecommendedSandboxMode`, `detectSandboxImageManifests`, `isSandboxInstalled`,
+`readSandboxEnvValues`, `normalizeSandboxOutputPath`, the validators `validateDockerImageRef`,
+`validateDockerVolumeName`, `validateSandboxId`, and `validateHubPort`, the Docker probes
+`probeDockerCli`, `probeDockerDaemon`, and `probeDockerImage`, the `@anvia/sandbox` delegation
+helpers `resolveSandboxCliEntry` and `runSandboxCreateImageCli`, and the mode, workspace, network,
+and pull-policy catalogs, guards, and defaults listed under [Sandbox exports](#sandbox-exports).
 
 ## Public exports
 
@@ -174,6 +245,45 @@ import {
   createRegistryItem,
   bundledRegistryDirectory,
   resolveComponentsDirectory,
+  // Sandbox
+  sandboxDomain,
+  initSandbox,
+  planSandboxInit,
+  missingSandboxPackages,
+  checkSandboxSetup,
+  supportsSandboxNodeVersion,
+  defaultSandboxHelperPath,
+  detectRecommendedSandboxMode,
+  detectSandboxImageManifests,
+  isSandboxInstalled,
+  normalizeSandboxOutputPath,
+  readSandboxEnvValues,
+  validateDockerImageRef,
+  validateDockerVolumeName,
+  validateHubPort,
+  validateSandboxId,
+  probeDockerCli,
+  probeDockerDaemon,
+  probeDockerImage,
+  resolveSandboxCliEntry,
+  runSandboxCreateImageCli,
+  renderSandboxHelperFile,
+  renderRemoteSandboxEnvSection,
+  sandboxEnvSectionStart,
+  sandboxEnvSectionEnd,
+  sandboxModeNames,
+  sandboxModeCatalog,
+  sandboxWorkspaceTypes,
+  sandboxNetworkModes,
+  sandboxPullPolicies,
+  isSandboxMode,
+  isSandboxWorkspaceType,
+  isSandboxNetworkMode,
+  isSandboxPullPolicy,
+  defaultSandboxImage,
+  defaultSandboxVolume,
+  defaultSandboxHubPort,
+  defaultSandboxId,
   // Memory
   memoryDomain,
   initMemory,
@@ -246,6 +356,7 @@ import type {
   RegistryItemName,
   RegistryCatalogEntry,
   RegistryCss,
+  RegistryPackageKey,
   AnviaRegistryItem,
   RegistryFile,
   MemoryInitOptions,
@@ -261,6 +372,21 @@ import type {
   MemoryTemplateOptions,
   DrizzleSchemaCliOptions,
   PrismaSchemaCliOptions,
+  SandboxInitOptions,
+  SandboxPlanResult,
+  SandboxMode,
+  SandboxModeCatalogEntry,
+  SandboxWorkspaceType,
+  SandboxNetworkMode,
+  SandboxPullPolicy,
+  SandboxCheckOptions,
+  SandboxCheckReport,
+  SandboxCheckItem,
+  SandboxCheckStatus,
+  SandboxCheckProbes,
+  SandboxImageCliOptions,
+  SandboxTemplateOptions,
+  DockerProbeResult,
 } from '@anvia/cli'
 ```
 
@@ -273,7 +399,7 @@ propagate to programmatic callers.
 | --- | --- |
 | `runCli` | `(args: string[], options?: CliRunOptions) => Promise<void>`. Runs the `anvia` program with the given arguments. Usage errors throw `CliUsageError`, and a cancelled prompt throws `CliCancelError`; the `anvia` binary maps them to exit codes `1` and `130`. |
 | `createAnviaCli` | `(domains?: DomainDefinition[]) => { config: CliConfig; run(args, options?): Promise<void> }`. Builds the program with the default or custom command groups. |
-| `anviaCliDomains` | `DomainDefinition[]`: `memoryDomain`, `uiDomain`, `skillsDomain`. |
+| `anviaCliDomains` | `DomainDefinition[]`: `memoryDomain`, `sandboxDomain`, `uiDomain`, `skillsDomain`. |
 | `cliPackageVersion` | `() => string`. Version from the package manifest. |
 | `createCli` | `(config: CliConfig) => { config; run(args, options?) }`. Generic router for your own domains: global options, help, strict option parsing, and prompts. |
 | `formatRootHelp`, `formatDomainHelp`, `formatCommandHelp` | Return help text for the root, a group, or a command. |
@@ -296,7 +422,9 @@ await runCli(['skills', 'list', '--json'], {
 
 A domain is `{ name, label, description, commands }`; each `CommandDefinition` has `name`,
 `description`, optional `usage` and `options` (`CommandOptionSpec`: `type`, `short`, `description`,
-`valueName`), and `run(context: CommandContext): Promise<void>`. `CommandContext` provides
+`valueName`), optional `passthroughArgs`, and `run(context: CommandContext): Promise<void>`.
+`passthroughArgs: true` forwards the remaining arguments as `positionals` without strict option
+parsing, which is how `sandbox create-image` hands its flags to `@anvia/sandbox`. `CommandContext` provides
 `runtime` (`CliRuntime`), `project` (`ProjectContext`), `positionals`, and parsed `values`.
 
 ## Project context and package manager
@@ -392,8 +520,8 @@ for (const item of preview.plan.items) {
 | `planUiUpdate` | `(options?) => { report, plan }`. Plans updates for installed items without writing. |
 | `updateUiItems` | `(options?: UiInspectOptions & { apply? }) => Promise<{ report, plan, result? }>`. **Writes** differing and missing files only with `apply: true`. |
 | `registryItemNames`, `isRegistryItemName`, `closestRegistryItemName` | Item names, guard, and a suggestion within an edit distance of two. |
-| `registryCatalog` | `Record<RegistryItemName, RegistryCatalogEntry>` with `title`, `description`, `files`, and `hasRevealCss`. |
-| `createRegistryItem` | `(name, { packageVersion?, registryDirectory? }) => AnviaRegistryItem`. Builds the shadcn registry JSON that pins `@anvia/react` to the bundled version. |
+| `registryCatalog` | `Record<RegistryItemName, RegistryCatalogEntry>` with `title`, `description`, `files`, `hasRevealCss`, `packageKey` (`'react'` or `'rsi'`), and `requiresZod`. |
+| `createRegistryItem` | `(name, { packageVersion?, registryDirectory? }) => AnviaRegistryItem`. Builds the shadcn registry JSON that pins `@anvia/react`, or `@anvia/rsi` for RSI items, to the bundled version and adds a pinned `zod` for the RSI items that need it. |
 | `bundledRegistryDirectory`, `resolveComponentsDirectory` | Resolve the bundled registry, or the project's components directory from `components.json` and path aliases. |
 | `uiDomain` | The `ui` command group. |
 
@@ -449,6 +577,49 @@ const report = checkMemorySetup({ cwd: projectRoot, backend: 'sqlite' })
 if (!report.ok) console.log(report.checks.filter((check) => check.status === 'fail'))
 ```
 
+## Sandbox exports
+
+Added in 1.7.0. These exports back `anvia sandbox init` and `anvia sandbox check`.
+
+| Export | Signature and behavior |
+| --- | --- |
+| `initSandbox` | `(options: SandboxInitOptions & { dryRun? }) => Promise<SandboxPlanResult & { result?: PlanExecutionResult }>`. **Writes** the helper file and **installs** packages unless `dryRun`. |
+| `planSandboxInit` | `(options: SandboxInitOptions, project?) => SandboxPlanResult`. Plans without writing. |
+| `checkSandboxSetup` | `(options?: SandboxCheckOptions) => SandboxCheckReport`. Read-only; probes the Docker CLI, the daemon, and an optional image, or the remote environment values. `ok` is false when any check has status `fail`. |
+| `missingSandboxPackages` | `(project) => string[]`. `@anvia/core` and `@anvia/sandbox` when missing from `package.json`. |
+| `supportsSandboxNodeVersion` | `(nodeVersion: string) => boolean`. True for Node 20.12 and newer. |
+| `sandboxModeNames`, `sandboxModeCatalog`, `isSandboxMode` | `docker` and `remote`, with label, description, and entrypoint (`@anvia/sandbox` or `@anvia/sandbox/remote`). |
+| `sandboxWorkspaceTypes`, `sandboxNetworkModes`, `sandboxPullPolicies` | `ephemeral`/`docker-volume`, `none`/`bridge`, and `never`/`if-missing`/`always`, each with a guard (`isSandboxWorkspaceType`, `isSandboxNetworkMode`, `isSandboxPullPolicy`). |
+| `defaultSandboxImage`, `defaultSandboxVolume`, `defaultSandboxHubPort`, `defaultSandboxId` | `node:22-bookworm`, `anvia-workspace`, `8787`, and `sandbox-1`. |
+| `defaultSandboxHelperPath`, `normalizeSandboxOutputPath` | Default helper path (`src/anvia/sandbox.ts`, or `anvia/` without `src/`, `.mjs` without TypeScript), and its validated project-relative form. |
+| `detectRecommendedSandboxMode` | `(cwd, processEnv?) => SandboxMode`. `remote` when `ANVIA_CONTROL_URL` or `ANVIA_SANDBOX_TOKEN` is set in the environment or `.env`/`.env.local`, otherwise `docker`. |
+| `readSandboxEnvValues` | `(cwd, processEnv?) => Map<string, string>`. The three sandbox variables, with `processEnv` first, then `.env.local`, then `.env`. |
+| `detectSandboxImageManifests`, `isSandboxInstalled` | List `.anvia/sandbox-images/*/anvia-sandbox.json` contexts, or test for `@anvia/sandbox` in `package.json`. |
+| `validateDockerImageRef`, `validateDockerVolumeName`, `validateSandboxId`, `validateHubPort` | Validate and trim user input; invalid values throw. |
+| `renderSandboxHelperFile`, `renderRemoteSandboxEnvSection` | Render the `createAgentSandbox()` or `createRemoteSandboxHub()` helper, or the marked `.env.example` section. |
+| `sandboxEnvSectionStart`, `sandboxEnvSectionEnd` | `# anvia-sandbox:start` and `# anvia-sandbox:end`. |
+| `probeDockerCli`, `probeDockerDaemon`, `probeDockerImage` | Run one Docker command with a 5-second timeout and return `DockerProbeResult` (`{ ok, output }`). |
+| `resolveSandboxCliEntry`, `runSandboxCreateImageCli` | Locate `node_modules/@anvia/sandbox/dist/cli.js` and **run** it synchronously with `create-image` and the forwarded arguments. |
+| `sandboxDomain` | The `sandbox` command group. |
+
+`SandboxInitOptions` is `{ cwd?, mode, outputPath?, image?, pull?, workspace?, volumeName?,
+network?, approveExec?, hubPort?, sandboxId?, desktop?, install?, force?, quiet? }`.
+`SandboxPlanResult` is `{ mode, outputPath, packagesToInstall, plan, nextSteps }`.
+`SandboxCheckOptions` is `{ cwd?, mode?, image?, dockerPath?, probes? }`, where `probes` replaces the
+Docker, Node.js version, and environment probes; `SandboxCheckReport` is `{ ok, mode,
+imageManifests, checks }`, with each check `{ id, status, message, hint? }`.
+
+```ts anvia-check
+import { checkSandboxSetup, planSandboxInit } from '@anvia/cli'
+
+const projectRoot = process.cwd()
+const plan = planSandboxInit({ cwd: projectRoot, mode: 'docker' })
+console.log(plan.outputPath, plan.packagesToInstall, plan.plan.items.map((item) => item.path))
+
+const report = checkSandboxSetup({ cwd: projectRoot, mode: 'docker' })
+if (!report.ok) console.log(report.checks.filter((check) => check.status === 'fail'))
+```
+
 ## Changes from 1.5.x
 
 | 1.5.x | 1.6.0 |
@@ -467,3 +638,8 @@ if (!report.ok) console.log(report.checks.filter((check) => check.status === 'fa
 `skillNames`, `skillsTargetNames`, `isSkillsTarget`, `bundledSkillsDirectory`,
 `skillsTargetDirectory`, and the `Installed*` report types keep their names. See
 [Releases](/packages/cli/releases).
+
+Nothing was removed or renamed after 1.6.0. `1.7.0` added the [sandbox exports](#sandbox-exports) and
+`resolvePackageCliEntry` moved from the memory exports to the shared package-manager module without
+changing its name; `1.8.0` added the `RegistryPackageKey` type and the `packageKey` and `requiresZod`
+fields of `RegistryCatalogEntry`.

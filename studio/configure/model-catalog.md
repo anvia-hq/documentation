@@ -179,7 +179,7 @@ When a catalog model is selected, Studio validates the provider and agent policy
 
 For a persisted session, a successful selection is saved as `studioModel` metadata. That is why a later run in the same session can reuse the choice when no request model is sent.
 
-See [Models and attachments](/studio/playground/models-and-attachments) for selecting a model in the Playground or supplying the `model` field over HTTP.
+See [Models and attachments](/studio/playground/models-and-attachments) for selecting a model in Chat or supplying the `model` field over HTTP.
 
 ## Understand warnings and errors
 
@@ -197,4 +197,4 @@ Studio treats compatibility metadata and policy violations differently:
 
 An exact model in `allowed` can appear in the agent's catalog even when it was not returned by `listModels`. The provider factory is still the final authority on whether that model ID can actually run.
 
-Use restrictive policies when a model would be unsafe, unavailable, or too costly for a particular agent. Use modality and capability declarations to explain expected compatibility, then confirm it with representative Playground runs and [trace inspection](/studio/traces/inspect-a-trace).
+Use restrictive policies when a model would be unsafe, unavailable, or too costly for a particular agent. Use modality and capability declarations to explain expected compatibility, then confirm it with representative Chat runs and [trace inspection](/studio/traces/inspect-a-trace).

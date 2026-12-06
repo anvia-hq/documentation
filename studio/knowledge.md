@@ -2,7 +2,7 @@
 
 Studio's Knowledge workspace explains what information and dynamically selected capabilities an agent can receive. It combines configuration inspection with trace-backed evidence, so you can distinguish what is registered from what a model actually saw during a run.
 
-Open `http://localhost:4021/ui/knowledge`. Studio starts on **Static Context** and provides separate views for **Dynamic Context**, **Dynamic Tools**, and **Retrieval Log**.
+Open `http://localhost:4021/knowledge`. Studio starts on **Static Context** and provides separate views for **Dynamic Context**, **Dynamic Tools**, and **Retrieval Log**; the knowledge tabs sit under the sidebar's Knowledge group. The compatibility path `/ui/knowledge` redirects there.
 
 ![Studio Knowledge inspector showing dynamic context documents](/images/studio/knowledge-inspector.png)
 
@@ -50,7 +50,7 @@ For document ingestion, embeddings, and vector stores, start with [Anvia SDK Kno
 ## A practical debugging loop
 
 1. Browse the relevant source to confirm the expected item exists and is inspectable.
-2. Run a representative prompt in the [Playground](/studio/playground).
+2. Run a representative prompt in [Chat](/studio/playground).
 3. Open **Retrieval Log** and find the generation for that prompt.
 4. Compare its documents and tool names with the expected source contents.
 5. Open the linked trace when you need the complete generation input, output, timing, and metadata.

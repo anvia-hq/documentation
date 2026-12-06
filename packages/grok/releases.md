@@ -1,6 +1,10 @@
 # Releases
 
-Reviewed source release: `1.2.1`. The entries below summarize the 1.0 line and preserve notable v0 history.
+Reviewed source release: `1.2.2`. The entries below summarize the 1.0 line and preserve notable v0 history.
+
+## Changes in 1.2.2
+
+Reviewed `1.2.1` → `1.2.2` against SDK source on 2026-12-05. Dependency-only: depends on `@anvia/openai` 1.4.2, which tags Responses `text_delta` events with their output item and content index. Grok's own adapters are unchanged.
 
 ## Changes in 1.2.1
 
@@ -14,12 +18,13 @@ Reviewed `1.1.11` → `1.2.0` against SDK source on 2026-11-23. Aligns model IDs
 
 Reviewed `1.1.9` → `1.1.10` against SDK source on 2026-10-15. Aligned the OpenAI dependency with its Decisions-capable release. Grok retains its documented completion API; use the OpenAI package for OpenAI Decisions.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/2322fcd9b00e4cb82166c7aca319454ee97abe4e/packages/provider-grok/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/provider-grok/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 ## Recent changes
 
 | Version | Type | Summary |
 | --- | --- | --- |
+| `1.2.2` | Patch | Follows `@anvia/openai` 1.4.2, which tags Responses `text_delta` events with their output item and content index; no Grok adapter changes. |
 | `1.2.1` | Patch | Extracted model listing and unified controls, and now shares provider helpers through `@anvia/core/internal/provider`; depends on `@anvia/openai` 1.4.1. |
 | `1.1.9` | Patch | Updated to OpenAI adapter `1.2.0`, which adds the `@anvia/openai/adapters` export. |
 | `1.1.8` | Patch | Refreshed package README and usage guides. |

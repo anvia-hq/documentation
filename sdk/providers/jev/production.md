@@ -6,8 +6,10 @@ Treat `JevClient` as infrastructure and each decision model ID as a tested depen
 
 - Keep `TYPESAFE_API_KEY` and clients in server-only modules.
 - Fail startup when credentials or the model ID are missing.
-- Keep `baseUrl` and `headers` in trusted configuration.
+- Keep `baseUrl`, `decisionEndpoint`, `headers`, and `fetch` in trusted configuration.
 - Use an allow-list for any user-selectable model ID.
+- If a gateway rejects compressed bodies, set `compression: false` rather than retrying; confirm the
+  gateway's decision path with `decisionEndpoint` and that `listModels()` still reaches `baseUrl`.
 
 ## Capability tests
 

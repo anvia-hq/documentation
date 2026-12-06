@@ -2,7 +2,7 @@
 
 The Dynamic Context view browses document chunks exposed by the vector indexes registered on Studio agents. It helps you verify index contents and metadata before debugging semantic selection in an agent run.
 
-Open `http://localhost:4021/ui/knowledge/dynamic-context`.
+Open `http://localhost:4021/knowledge/dynamic-context`.
 
 ## Register an index
 

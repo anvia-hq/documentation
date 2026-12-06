@@ -1,7 +1,11 @@
 # Releases
 
-The reviewed source release is `@anvia/durable` **1.0.1**. The source README still describes the package as
+The reviewed source release is `@anvia/durable` **1.0.2**. The source README still describes the package as
 experimental, and its database records may change between releases.
+
+## Changes in 1.0.2
+
+Reviewed `1.0.1` → `1.0.2` against SDK source on 2026-12-05. Adds `"default"` export conditions so `require(esm)` and CJS loaders such as `drizzle-kit` resolve the package entrypoints, and casts the `agentIds` filter as `$3::text::jsonb` in `SqlDurableStore.claim()` so strict Postgres drivers such as `bun-sql` with Drizzle handle it like the other `jsonb` queries.
 
 ## Changes in 0.18.0
 
@@ -11,10 +15,11 @@ Reviewed `0.13.0` → `0.18.0` against SDK source on 2026-11-23. Adds Postgres/D
 
 Reviewed `0.3.0` → `0.13.0` against SDK source on 2026-11-04. Added registration compaction (0.4), verified multi-session goals (0.5), per-submission goal agents (0.6), shared histories and bounded inspection (0.7), queued steering and SQLite schema 9 (0.8), goal controls (0.9), continuing rounds (0.10), stable run traces (0.11), and application-selected observability sessions (0.12). Version 0.13 makes agent compatibility explicit and settles over-limit admissions as terminal failures. See [Goals](/packages/durable/goals), [Compaction](/packages/durable/compaction), [Steering](/packages/durable/steering), [Tracing](/packages/durable/tracing), and [Operations](/packages/durable/operations). Upgrade Core and Durable together for execution protocol 4; snapshots can contain linked history references, and database downgrades are unsupported.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/2322fcd9b00e4cb82166c7aca319454ee97abe4e/packages/durable/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/durable/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.0.2` | Added `"default"` export conditions for `require(esm)` and CJS loaders, and cast the `agentIds` claim filter as `$3::text::jsonb` for strict Postgres drivers. |
 | `0.13.0` | Rejects agent-level `retries` when it would retry; `retries: false`, `retries: 0`, and `retries: { maxAttempts: 1 }` remain accepted. Adds `runtime.compatibility()` and `onCompatibility`, reports static tools including skills, frozen options, and unavailable per-run settings, and lists only the unsupported feature groups an agent actually sets. Payload-limit admission now ends in terminal `failed`; `DurableLimitError` carries `code`, `field`, `limit`, and `actual`; HTTP maps payload to 413 and capacity to 429 with `{ error, code, field? }`; retry recomputes inherited history and never truncates a session. |
 | `0.3.0` | Accepted core structured user messages as durable prompts, enabling image and document inputs in runs, graph tasks, and owned agents. Multimodal content is validated and preserved across history and recovery, and request identities compare by canonical JSON. String prompts still work. Journals with structured prompts cannot be read by older releases. The client and server peer ranges allow the 0.3 line. |
 | `0.2.1` | Added validated runtime agent registration (`registerAgents`) and safe removal of idle registrations (`unregisterAgent`). Hosts can admit new immutable configurations without closing unrelated executions and unload archived ones while keeping journal history. Existing agent IDs cannot be overwritten, and unfinished runs or settling attempts prevent removal. |

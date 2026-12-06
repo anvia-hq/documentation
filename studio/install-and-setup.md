@@ -92,13 +92,14 @@ Start the local console:
 pnpm studio
 ```
 
-The process prints its browser address. With the configuration above, open:
+The process prints its browser address:
 
 ```text
-http://127.0.0.1:4021/playground
+http://127.0.0.1:4021
 ```
 
-The root URL redirects to the Playground by default.
+The root URL redirects to the console's Home page at `/home`. **Chat** is `/playground`; `/ui` and
+`/ui/home` also redirect to `/home`.
 
 ## Port and process behavior
 

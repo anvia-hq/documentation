@@ -9,6 +9,10 @@ own React state. The primitives (`ChatProvider`, `ThreadPrimitive`, `ComposerPri
 `MessagePrimitive`, and the other component families) render accessible markup with no stylesheet,
 so layout and product styling stay in the application.
 
+One entry point is different on purpose: `@anvia/react/ui` renders generative UI tool calls with
+styled default components (`UIChart`, `UITable`, `UIStack`, `UIGrid`, `UICard`, `UIText`) and the
+tool renderers that drive them. It is experimental and is also exported from the package root.
+
 ## Install
 
 ```sh
@@ -129,13 +133,14 @@ The adapter maps durable journal events to the same v3 frames, routes interactio
 - `useGraphExplorer` from `@anvia/react/graph-explorer`: graph exploration state over an application-provided `explore` callback, including nodes, relationships, selection, query matching, expansion, and refresh.
 - `useSmoothStreamText` and `useSmoothStreamItems`: display-only pacing for streamed text.
 - Headless primitives: chat, composer, messages, completion, human input, attachments, images, selection toolbar, thread lists, context meter, streamed Markdown, graph explorer, and optional sandbox terminal and desktop viewers.
+- Generative UI from `@anvia/react/ui`: `createToolUIRenderer`, `composeToolUIRenderers`, `createComposedUIRenderer`, `ComposedUITree`, and the styled `UIChart`, `UITable`, `UIStack`, `UIGrid`, `UICard`, and `UIText` components. See [generative UI](/sdk/tools/generative-ui).
 - `createHttpClientTransport` and `createDirectClientTransport` from `@anvia/client`: HTTP and in-process protocol boundaries.
 
 `useChat({ resume: { key } })` stores a version 3 cursor, transcript, interaction state, and last request in browser storage. The server must implement matching resumable client responses; the client option alone does not make a run durable.
 
-Use `chat.interactions.pending` to render approvals or structured questions, then call `chat.respondToInteraction({ interactionId, response })`. An interaction response is a new client-protocol request and starts a linked agent phase on the server.
+Use `chat.interactions.pending` to render approvals, structured questions, or tool responses, then call `chat.respondToInteraction({ interactionId, response })`. An interaction response is a new client-protocol request and starts a linked agent phase on the server.
 
-The package does not authenticate routes, authorize tool decisions, persist server conversations, create resumable storage, or provide a visual theme.
+The package does not authenticate routes, authorize tool decisions, persist server conversations, create resumable storage, or provide a theme system. The headless primitives ship no CSS; the experimental `@anvia/react/ui` components carry inline defaults and data attributes for the application to override.
 
 ## Migrating from `@anvia/react-ui`
 

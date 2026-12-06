@@ -29,12 +29,15 @@ studio.start({
 | --- | --- | --- |
 | `title` | `'Anvia Studio'` | Sets the browser document title. |
 | `path` | `'/ui'` | Sets the compatibility redirect and asset prefix. A missing leading slash is added and trailing slashes are removed. |
-| `rootRoutes` | `true` | Serves console pages such as `/playground`, `/sessions`, and `/tracing`. |
-| `redirectRoot` | `true` | Redirects `/` to `/playground`. |
+| `rootRoutes` | `true` | Serves console pages such as `/home`, `/playground`, `/sessions`, and `/tracing`. |
+| `redirectRoot` | `true` | Redirects `/` to the console entry, `/home`. |
 | `clientScript` | None (bundled app) | Supplies a custom JavaScript client at `<path>/assets/client.js` and switches to the legacy shell. Without it that route returns `404` and the bundled app is served. |
 | `protectShell` | `false` | Reserved shell-registration flag. It currently does not add authentication or authorization. |
 
-The configured `path` is not a new base path for the application router. Paths such as `/ui/playground` redirect to `/playground`; the bundled page itself is served by the root route. Consequently, setting `rootRoutes: false` disables the built-in console pages even though compatibility redirects remain registered.
+The configured `path` is not a new base path for the application router. Paths such as `/ui/playground`
+redirect to `/playground`, and the path itself redirects to `/home`; the bundled page is served by the
+root route. Consequently, setting `rootRoutes: false` disables the built-in console pages even though
+compatibility redirects remain registered.
 
 To run only the HTTP API, disable the UI:
 

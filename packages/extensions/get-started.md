@@ -9,7 +9,8 @@ output small, and reports usage after each run.
 pnpm add @anvia/core @anvia/openai @anvia/extensions zod
 ```
 
-Any provider package works; this example uses OpenAI. Run it on Node.js 20.3 or newer.
+Any provider package works; this example uses OpenAI. Run it on Node.js 20.3 or newer with
+`@anvia/extensions` 0.6.0.
 
 ## Build the agent
 
@@ -62,5 +63,8 @@ The toolkit's built-in instructions are appended to the agent's instructions. Pa
 ## Next steps
 
 - Pick more [toolkits](/packages/extensions/toolkits), or wrap one with `withToolRetry` or `withToolCache`.
+- Add `userFeedback()` to pause for structured questions, `reasoning()` to record a plan, or `sql()`
+  to query a database through a driver you own.
 - Add [guardrails, middlewares, and hooks](/packages/extensions/guardrails-middlewares-hooks).
-- Read [Security](/packages/extensions/security) before enabling `shell`, write access, or network tools.
+- Read [Security](/packages/extensions/security) before enabling `shell`, write access, network
+  tools, `email`, `codeInterpreter`, or the vendor toolkits.

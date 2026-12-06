@@ -31,6 +31,8 @@ type ClientStreamRequest =
 
 `applyClientStreamEvent(messages, event)` applies canonical events to `UIMessage[]`. Runtime status, usage, context usage, and trace correlation live in `UIMessage.generation`; app-owned metadata round-trips separately.
 
+The stream adapters emit one `text_start`, its `text_delta` frames, and a `text_end` per text part, so an assistant message can hold several text parts: a turn whose provider sent two messages ends with two parts instead of one joined part. The durable chat transport instead puts a message's deltas in a single text part. Part IDs in those frames are client-generated and stable for the life of the part, and the reducer appends each delta to the part named by `partId`. `messageText()` and `assistantText()` concatenate every text part of a message in order. See [event types](/sdk/streaming/event-types#completion-events) for the provider-side `id` that decides where a part starts.
+
 Errors are masked by default. Use `mapError` only at the trusted adapter boundary when the application intentionally exposes a safe public shape.
 
 ## Retries and message reset

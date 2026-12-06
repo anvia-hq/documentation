@@ -5,7 +5,7 @@ The Jev provider adapter supplies typed-decision models built on TypeSafe's offi
 | | |
 | --- | --- |
 | Support | First-party |
-| Version | `0.3.1` |
+| Version | `1.1.0` |
 | Runtime | ESM, server-side JavaScript, Node.js 20 or newer |
 | Peer | Matching `@anvia/core` release |
 
@@ -57,7 +57,7 @@ The package has no completion, embedding, OCR, or media factory. Decision operat
 
 ## Compatibility
 
-`@anvia/jev` is ESM and uses the official `@typesafe-ai/sdk`. Supply `baseUrl` and `headers` for a custom endpoint, or inject a preconfigured `TypeSafeClient`. Core owns retries, cancellation, and batch execution; the adapter disables the SDK's own retries.
+`@anvia/jev` is ESM and uses the official `@typesafe-ai/sdk`. Supply `baseUrl` and `headers` for a custom endpoint, or inject a preconfigured `TypeSafeClient`. Behind a gateway such as OpenRouter, add `decisionEndpoint` for the decision URL, `compression: false` when it rejects zstd request bodies, and `fetch` for a custom transport; see [Configuration](/packages/jev/configuration#use-a-gateway-such-as-openrouter). Core owns retries, cancellation, and batch execution; the adapter disables the SDK's own retries.
 
 ## Continue
 

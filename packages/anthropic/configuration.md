@@ -34,6 +34,12 @@ const anthropic = new AnthropicClient({ client: native })
 
 Use Anvia request fields for messages, documents, tools, token limits, and cancellation. Do not set `temperature`: since 1.4.2 the model declares `capabilities.temperature: false`, so a request or Agent with `temperature` fails with `CompletionCapabilityError` before the provider call. Put provider-specific options in completion `providerOptions`. Validate them against the selected Anthropic SDK and model; the adapter does not make vendor options portable.
 
+## Token limits
+
+Set an output limit with `maxTokens`. It resolves as `maxTokens`, then `providerOptions.max_tokens`, then a model-aware default: 16384, capped by the model's maximum output tokens and by the non-streaming threshold the adapter applies to `@anthropic-ai/sdk` requests (21333 tokens). The Opus 4 and 4.1 IDs that the SDK limits to 8192 non-streaming tokens are capped there instead: `claude-opus-4@20250514`, `claude-opus-4-1@20250805`, and `anthropic.claude-opus-4-1-20250805-v1:0`. An unrecognized custom model ID falls back to 4096, also capped by the threshold.
+
+A non-streaming `completion()` whose resolved `max_tokens` exceeds the threshold streams internally and returns the assembled response, so a large limit does not fail at the SDK. `providerOptions.stream` is stripped from the request: streaming is chosen by calling `streamCompletion()`, not by a provider option.
+
 ## Vertex AI
 
 `AnthropicVertexClientOptions` extends the official Vertex SDK `ClientOptions`. It supports project, region, Google authentication, access tokens, and transport configuration. See [Vertex AI](/packages/anthropic/vertex-ai) for examples and deployment boundaries.

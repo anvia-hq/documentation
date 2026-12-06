@@ -164,9 +164,10 @@ Inside it, `anvia-chromium` starts Chromium on the desktop. Chromium's own sandb
 
 For another base image, install the same packages: `tigervnc-standalone-server xdotool imagemagick x11-xserver-utils` (or `xvfb` with `x11vnc` for the fallback), plus `openbox` if you want a window manager.
 
-### Generated desktop image
+### Generated desktop images
 
-`create-image --name desk --feature desktop` generates an image for you:
+`create-image` generates one of two desktop images. `--feature desktop` is the minimal image built
+for this guide:
 
 ```sh
 pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image --name desk --feature desktop --apt chromium
@@ -176,9 +177,28 @@ docker run --rm -e ANVIA_CONTROL_URL=wss://hub.example.com/daemon \
   -e ANVIA_SANDBOX_TOKEN=... anvia-sandbox-desk:latest
 ```
 
-The feature adds Node.js and writes a Dockerfile that installs Xvnc, openbox, xdotool, ImageMagick, xterm, tmux, and `@anvia/sandbox` at the generating CLI's version with `node-pty`, then runs `anvia-sandbox-daemon` as a non-root `sandbox` user. Add your own programs with `--apt`. It cannot be combined with `playwright`.
+The feature adds Node.js and writes a Dockerfile that installs Xvnc, openbox, xdotool, ImageMagick, xterm, tmux, and `@anvia/sandbox` at the generating CLI's version with `node-pty`, then runs `anvia-sandbox-daemon` as a non-root `sandbox` user. Add your own programs with `--apt`. It cannot be combined with `playwright`. This image has no Chromium launcher: a browser you install with `--apt` needs `--no-sandbox` itself, or a container configuration that allows user namespaces.
 
-The generated image starts the daemon, so it is for the remote runtime, not for `DockerSandboxClient`. It builds on Debian bookworm, where `chromium` installs as a real package. Unlike the reference image it has no launcher that adds `--no-sandbox`, so a browser in the container needs either that flag or a container configuration that allows user namespaces.
+`--feature desktop-shell` builds the desktop the reference image shows, which is what most
+agent-facing workflows want:
+
+```sh
+pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image --name desk --feature desktop-shell
+```
+
+It implies `desktop`, so it cannot be combined with `playwright`, and it installs `plank` (dock),
+`Yaru-dark` GTK and icon themes with Inter, `lxterminal`, `pcmanfm` (file manager), `picom`
+(compositor), `dbus-x11`, Chromium, `tini`, and the wallpaper, dock, terminal, and window theming the
+reference image ships. The Chromium entry in the application menu starts
+`/usr/local/bin/anvia-chromium`, the same launcher the reference image has: it runs Chromium with
+`--no-sandbox --test-type` unless `ANVIA_CHROMIUM_SANDBOX=1` is set, and keeps its profile in
+`ANVIA_BROWSER_PROFILE` (default `$HOME/.chromium-profile`). `--test-type` hides the
+"unsupported command-line flag" banner that would otherwise appear in every screenshot. The image
+uses `tini` as the entrypoint, so the daemon and the programs it starts do not leave zombie
+processes behind.
+
+Both generated images start the daemon, so they are for the remote runtime, not for
+`DockerSandboxClient`, and both build on Debian bookworm.
 
 ## Daemon configuration
 

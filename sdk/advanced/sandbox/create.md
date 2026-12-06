@@ -53,7 +53,7 @@ pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image \
   --feature artifacts
 ```
 
-Pass `--from <dir|manifest>` to regenerate an image from an existing `anvia-sandbox.json` manifest, and `--version` to print the CLI version.
+Pass `--from <dir|manifest>` to regenerate an image from an existing `anvia-sandbox.json` manifest, and `--version` to print the CLI version. Features are `artifacts`, `desktop`, `desktop-shell`, and `playwright`; `desktop-shell` is the desktop flavor with a dock, terminal, file manager, and Chromium launcher, and it implies `desktop`.
 
 Use the generated tag as the `image` passed to `createSandbox()`. Build dependencies into the image instead of installing them during each agent run.
 

@@ -2,11 +2,11 @@
 
 The Retrieval Log shows the documents and tool definitions recorded on individual model generations. Use it to answer the most important retrieval-debugging question: **what did the model actually receive for this turn?**
 
-Open `http://localhost:4021/ui/knowledge/retrieval-log`.
+Open `http://localhost:4021/knowledge/retrieval-log`.
 
 ## Generate evidence
 
-Evidence comes from Studio traces, so first run the agent through the [Playground](/studio/playground) or another path that records traces in Studio's trace store. Then refresh the Retrieval Log.
+Evidence comes from Studio traces, so first run the agent through [Chat](/studio/playground) or another path that records traces in Studio's trace store. Then refresh the Retrieval Log.
 
 Each entry represents a generation observation and shows:
 

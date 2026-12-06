@@ -2,7 +2,7 @@
 
 The Dynamic Tools view inspects tool definitions stored in semantic indexes. These are the candidate capabilities Anvia can retrieve for a model turn when a large catalog should not be sent in full.
 
-Open `http://localhost:4021/ui/knowledge/dynamic-tools`.
+Open `http://localhost:4021/knowledge/dynamic-tools`.
 
 ## Register a dynamic tool index
 

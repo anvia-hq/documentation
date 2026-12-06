@@ -47,7 +47,7 @@ Studio reads the registered configuration and enables relevant surfaces automati
 
 | Registered capability | Studio can expose |
 | --- | --- |
-| One or more agents | Playground and Agents. |
+| One or more agents | Chat and Agents. |
 | One or more AgentTeam targets | Team playground with live members, messages, and attributed approvals; plus HTTP team runs. |
 | Static or dynamic tools | Tool inventory and direct invocation. |
 | Tools with `requiresApproval` | Interactive approval handling. |
@@ -59,10 +59,10 @@ Studio reads the registered configuration and enables relevant surfaces automati
 | Sandbox tools or registered sandbox inspectors | Read-only files, ports, and process inspection. |
 | Registered sandbox views | Authorized browser desktops and human-control leases. |
 
-Studio keeps every navigation item accessible so developers can discover the available inspection
-surfaces. A page whose capability is not configured shows an empty or unavailable state instead of
-disappearing from navigation. The registered targets still determine which pages contain data and
-which actions can run.
+The sidebar lists only the destinations this runtime serves. A surface whose capability is not
+registered is left out of navigation instead of showing an empty page, and the console's Home
+counters and command palette follow the same rule. Registering more targets or stores adds those
+destinations back.
 
 ## 3. Serve the console and API
 
@@ -77,17 +77,20 @@ studio.start({
 
 The same process serves:
 
-- the browser console;
+- the browser console and its command palette;
 - configuration and status endpoints;
 - session and trace storage routes;
 - agent, tool, and pipeline execution routes;
 - live session, pipeline, and trace events.
 
-The default browser entry is `/playground`. The compatibility path `/ui/playground` redirects there when the default UI routing is enabled.
+The browser console opens on `/home`. `/`, `/ui`, and `/ui/home` redirect to `/home`, and a
+compatibility path such as `/ui/playground` redirects to its root-route page, `/playground`. These
+redirects are registered even when `rootRoutes` is disabled, so they never serve the console
+themselves.
 
 ## 4. Execute the registered runtime
 
-When the Playground starts a run, Studio resolves the selected agent and model, applies session context and runtime controls, then uses the normal Anvia `generate()` or `stream()` path.
+When Chat starts a run, Studio resolves the selected agent and model, applies session context and runtime controls, then uses the normal Anvia `generate()` or `stream()` path.
 
 Studio adds development behavior around that run:
 

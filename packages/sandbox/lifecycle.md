@@ -53,7 +53,7 @@ await sandbox.stop()
 const resumed = await client.resumeSandbox({ id: sandbox.id })
 ```
 
-`stop()` preserves the container for a later `resumeSandbox()` call. `destroy()` is terminal. Persist the sandbox ID only when the application has an authorization and cleanup policy for resumable containers.
+`stop()` preserves the container for a later `resumeSandbox()` call. `resumeSandbox({ id })` starts the container only when Docker reports it as not running, so calling it on a running sandbox returns a new handle without restarting anything; a paused or dead container fails with `invalid_state`. `destroy()` is terminal. Persist the sandbox ID only when the application has an authorization and cleanup policy for resumable containers.
 
 To clean up without a live handle, such as after an application restart, list containers with `client.listSandboxes()` and remove one with `client.destroySandbox({ id, ignoreNotFound: true })`. `client.ensureImage({ image })` pulls only when `client.hasImage({ image })` is false.
 

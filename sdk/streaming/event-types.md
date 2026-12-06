@@ -4,7 +4,7 @@ Completion and agent streams share provider-generation events. Agent streams add
 
 ## Completion events
 
-`text_delta` contains incremental visible text.
+`text_delta` contains incremental visible text. It may also carry an optional `id` that groups deltas into text parts: deltas that share an id accumulate into one part, and a different id starts another. A model that sends two messages in one turn therefore streams several parts, while a provider that omits the id streams one. A present id must be a nonblank string; any other value fails provider output validation with a `CompletionProviderOutputError` whose kind is `invalid-stream-event`.
 
 `reasoning_delta` contains provider reasoning content when available. It may include an ID, content type, or signature.
 
@@ -26,7 +26,7 @@ Completion and agent streams share provider-generation events. Agent streams add
 
 `generation_start` contains the normalized provider request and model information. It can include private prompts, documents, and tool definitions, so do not expose it publicly by default.
 
-Provider-generation events such as `text_delta`, `reasoning_delta`, `tool_call_delta`, `tool_call`, `source`, and `provider_tool_call` include the agent turn number.
+Provider-generation events such as `text_delta`, `reasoning_delta`, `tool_call_delta`, `tool_call`, `source`, and `provider_tool_call` include the agent turn number. `text_delta` and `reasoning_delta` keep the provider's optional `id`, so the same part grouping applies to agent streams.
 
 `turn_end` contains the completed provider response, optional time-to-first-delta measurement, and optional `contextBreakdown`, the scaled split of the turn's input tokens by segment. The terminal `response` outcome carries the same split as `contextBreakdown` on the outcome, and `@anvia/client` forwards it on `message_end`, `turn_end`, and `run_end` frames. See [Context](/sdk/agents/context).
 

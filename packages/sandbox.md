@@ -121,15 +121,15 @@ const desktop = desktopToolkit({
 })
 ```
 
-Use `create-image --name desk --feature desktop` to build an image with the daemon and desktop programs, or start from the reference image. The desktop is not available on the local `DockerSandboxClient` runtime. See [Remote desktop](/sdk/advanced/sandbox/desktop).
+Use `create-image --name desk --feature desktop-shell` to build an image with the daemon, the desktop programs, a dock, a terminal, a file manager, and a Docker-safe Chromium launcher; `--feature desktop` builds the smaller image without the shell. You can also start from the reference image. The desktop is not available on the local `DockerSandboxClient` runtime. See [Remote desktop](/sdk/advanced/sandbox/desktop).
 
 ## Workspace lifecycle
 
-Use `{ type: 'ephemeral' }` for one task. A `{ type: 'docker-volume', name }` workspace reuses an existing Docker volume that the application owns. Always destroy sandbox handles in `finally`; use `stop()` followed by `client.resumeSandbox({ id })` only when a workflow intentionally pauses and resumes the same container.
+Use `{ type: 'ephemeral' }` for one task. A `{ type: 'docker-volume', name }` workspace reuses an existing Docker volume that the application owns. Always destroy sandbox handles in `finally`; use `stop()` followed by `client.resumeSandbox({ id })` only when a workflow intentionally pauses and resumes the same container. `resumeSandbox({ id })` starts a stopped container and leaves a running one alone.
 
 ## Compatibility
 
-The package requires Node.js 20.12 or newer and `@anvia/core` as a peer dependency. Local sandboxes also require a compatible Docker CLI and daemon. Remote sandboxes require a daemon image and a hub host. The desktop additionally needs Xvnc (or Xvfb with x11vnc), `xdotool`, `xrandr`, and ImageMagick.
+The package requires Node.js 20.12 or newer and `@anvia/core` as a peer dependency. File reads, listings, and writes reject symlinks in any path component with `invalid_path`, so a link inside the workspace cannot carry a file operation elsewhere. Local sandboxes also require a compatible Docker CLI and daemon. Remote sandboxes require a daemon image and a hub host. The desktop additionally needs Xvnc (or Xvfb with x11vnc), `xdotool`, `xrandr`, and ImageMagick.
 
 ## Next steps
 

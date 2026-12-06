@@ -49,7 +49,7 @@ Model policy is enforced by the Studio runtime; a request outside an agent's all
 ```ts
 const studio = new Studio([agent], {
   ui: {
-    path: '/playground',
+    path: '/ui',
     title: 'Support Studio',
     rootRoutes: true,
     redirectRoot: true,
@@ -58,7 +58,13 @@ const studio = new Studio([agent], {
 })
 ```
 
-`path`, `rootRoutes`, and `redirectRoot` change route presentation. `clientScript` is JavaScript source served as the Studio client module, so only provide trusted code. `protectShell` is a public option but currently does not authenticate users or protect runtime APIs.
+`path`, `rootRoutes`, and `redirectRoot` change route presentation. The console entry is `/home`:
+`redirectRoot` sends `/` there, and the configured `path` itself redirects to `/home` as well. A
+compatibility path such as `/ui/playground` redirects to its root-route page, `/playground`, so `path`
+sets the redirect and asset prefix rather than a new router base; setting it to a page path such as
+`/playground` would collide with that page. `clientScript` is JavaScript source served as the Studio
+client module, so only provide trusted code. `protectShell` is a public option but currently does not
+authenticate users or protect runtime APIs.
 
 ## Serving
 

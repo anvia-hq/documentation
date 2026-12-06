@@ -1,6 +1,33 @@
 # Releases
 
-The reviewed source release is `@anvia/sandbox` **1.5.0**. The entries below preserve notable v0 history.
+The reviewed source release is `@anvia/sandbox` **1.6.0** (2026-12-05). The entries below preserve
+notable v0 history.
+
+## Changes in 1.6.0
+
+Reviewed `1.5.1` → `1.6.0` against SDK source on 2026-12-05. Adds the `desktop-shell` image feature.
+
+- `anvia-sandbox create-image --feature desktop-shell` builds a desktop image with a dock (`plank`),
+  a dark GTK theme (`Yaru-dark` with Inter), a terminal (`lxterminal`), a file manager (`pcmanfm`),
+  `picom` as the compositor, Chromium, and a Docker-safe Chromium launcher at
+  `/usr/local/bin/anvia-chromium`. The feature string is exactly `desktop-shell`.
+- `desktop-shell` implies `desktop`, so it adds Node.js and the daemon and cannot be combined with
+  `playwright`.
+- Desktop-shell images use `tini` as the entrypoint (`ENTRYPOINT ["tini", "--"]`) so desktop programs
+  do not leave zombie processes. The `desktop` feature alone keeps an empty entrypoint.
+- The generated image context adds `shell-*` files, which `.dockerignore` keeps alongside
+  `Dockerfile`, `anvia-sandbox.json`, and the dependency manifests.
+
+## Changes in 1.5.1
+
+Reviewed `1.5.0` → `1.5.1` against SDK source on 2026-12-05. Two safety fixes.
+
+- `readFile` and `listFiles` reject symlinks in any path component, including dangling parent links,
+  the same way writes already did. `readTextFile` and `readTextFilePage` go through `readFile`, so they
+  are covered too. The error is `invalid_path` with `Sandbox path contains a symbolic link: <path>`;
+  a failed inspection is `docker_command_failed` with `Unable to inspect the sandbox path.`
+- `resumeSandbox({ id })` no longer stops and restarts an already-running container. It starts the
+  container only when Docker reports it is not running, so in-flight processes survive a resume.
 
 ## Changes in 1.5.0
 
@@ -31,10 +58,12 @@ Reviewed `1.2.1` → `1.3.2` against SDK source on 2026-11-04. The 1.3 line adde
 
 Reviewed `1.1.8` → `1.2.0` against SDK source on 2026-10-15. Natural commands in `exec_command` and `start_process` now prefer `/bin/bash -c`, falling back to `sh -c` only if Bash is unavailable. Allow policies check the selected executable; explicit argv and low-level APIs keep their behavior. See [Commands](/sdk/advanced/sandbox/commands#natural-command-lines).
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/7815383f045fa45ac64534bbfcc67fcb52b70e86/packages/tool-sandbox/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/tool-sandbox/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.6.0` | Added the `desktop-shell` image feature: a dock, theme, terminal, file manager, Chromium launcher, and a `tini` entrypoint. |
+| `1.5.1` | Guarded `readFile` and `listFiles` against symlink traversal in every path component, and stopped `resumeSandbox` from restarting an already-running container. |
 | `1.5.0` | Added `sandboxToolkit` and `desktopToolkit`, Studio discovery metadata with the `studio` option, the `pull` image policy, and local `studioSandbox` registrations with opt-in `disposeOnShutdown`. |
 | `1.4.0` | Added `SandboxError`/`isSandboxError`, Docker image and sandbox management (`hasImage`, `ensureImage`, `listSandboxes`, `destroySandbox`), `execText`, `sandboxToolRecovery`, handle-accepting tool factories with default tools, hub connection events, `waitForConnection`, `attach`, `createRelayTicketStore`, `anvia-sandbox --from`/`--version`, and stricter daemon CLI flags with tunnel environment options. |
 | `1.3.2` | Added `anvia-sandbox-daemon --check` and `--require`, desktop configuration from `ANVIA_SANDBOX_DESKTOP*` environment variables, `create-image --feature desktop`, and `studioSandbox`/`studioDesktopView` for Studio. Updated upstream runtime dependencies and the `zod` peer range. |
@@ -79,5 +108,9 @@ See the [source changelog](https://github.com/anvia-hq/anvia/blob/7815383f045fa4
 - When adopting paged reads, handle `nextStartLine` until it is `null` instead of assuming one call returns a whole file.
 - Review generated image inputs and pin custom package versions needed for reproducibility.
 - Re-test lifecycle cleanup and persistent volume retention before deploying a new version.
+- If a workflow relied on `readFile` or `listFiles` following a symlink inside the workspace, resolve
+  the real path before reading or listing; both now fail with `invalid_path`.
+- Treat `resumeSandbox()` as idempotent: it returns a new handle for a running container without
+  restarting it.
 
 Read the complete [Sandbox changelog](https://github.com/anvia-hq/anvia/blob/main/packages/tool-sandbox/CHANGELOG.md).

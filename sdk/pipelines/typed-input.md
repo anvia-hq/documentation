@@ -80,4 +80,23 @@ const pipeline = new Pipeline({
 
 The ID is required and must be non-empty. Names, descriptions, and JSON metadata appear in graph inspection and help operational tooling explain the workflow.
 
+## 5. Read the schema back
+
+A built pipeline exposes the schema it was constructed with as a readonly `inputSchema: z.ZodType`.
+Every fluent method returns a derived pipeline that carries the original schema, so chained stages and
+composed values still report the input contract of the pipeline they came from:
+
+```ts
+const pipeline = new Pipeline({ id: 'ticket-triage', inputSchema: TicketInput })
+  .step({ id: 'normalize', run: ({ input: ticket }) => ({ ...ticket, subject: ticket.subject.trim() }) })
+
+console.log(pipeline.inputSchema === TicketInput) // true
+console.log(pipeline.graph().id) // 'ticket-triage'
+```
+
+This is what tooling such as [Studio](/studio/pipelines/graph-and-inputs) uses to render input for a
+pipeline it did not build: Studio converts the schema to JSON Schema, falling back to a raw editor when
+the schema cannot be represented. The constructor rejects a non-Zod value with a `TypeError`
+(`Pipeline inputSchema must be a Zod schema.`), so a schema never fails later at run time.
+
 Next, add [pipeline steps](/sdk/pipelines/steps).

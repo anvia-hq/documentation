@@ -1,12 +1,12 @@
 {
-  "reviewedSdkRevision": "bb93ed32b623b7fb1c06f706427d7d481b82a60e",
+  "reviewedSdkRevision": "a778f7f44bef2474d13c2ee227f44301471fa5d4",
   "entries": [
     {
       "module": "@anvia/cli",
       "guide": "packages/cli/get-started.md",
       "reference": "packages/cli/api-reference.md",
-      "exportCount": 139,
-      "exportNamesHash": "486769dd4dd07d9b9d4194c6b41bf94af770b0219f11f0f687c300d12ac2a1cf"
+      "exportCount": 193,
+      "exportNamesHash": "1ca748fff99737fb29f699aa10bd4b2c364ab00b809e8e14ed948b1d64fb2f5b"
     },
     {
       "module": "@anvia/client",
@@ -40,8 +40,8 @@
       "module": "@anvia/core/agent/interactions",
       "guide": "sdk/agents/interactions.md",
       "reference": "packages/core/api-reference.md",
-      "exportCount": 15,
-      "exportNamesHash": "494333389be6bcba8ee1974cc020ffb30dd7d48934bb078db7f46b4b0c0f8fef"
+      "exportCount": 16,
+      "exportNamesHash": "a316d2ce93a196e7a266e5b666b270ffb2e2e5dc3956eb7ef32c51d1cbeab1ac"
     },
     {
       "module": "@anvia/core/speech-generation",
@@ -54,8 +54,8 @@
       "module": "@anvia/core/completion",
       "guide": "sdk/completions.md",
       "reference": "packages/core/api-reference.md",
-      "exportCount": 99,
-      "exportNamesHash": "89c20677f14a072a6a3636b8acb237fc3eac7e348b19d7ca3657305cea7c7e46"
+      "exportCount": 100,
+      "exportNamesHash": "2996d7c7eed302a4f47c5956e714851205895dc9d1e844aeecf7697d1ec205f6"
     },
     {
       "module": "@anvia/core/embeddings",
@@ -187,15 +187,15 @@
       "module": "@anvia/extensions",
       "guide": "packages/extensions/get-started.md",
       "reference": "packages/extensions/api-reference.md",
-      "exportCount": 126,
-      "exportNamesHash": "b255ace9a61329344afa6dc85280c605d611072740d93cf18de921c0c7526597"
+      "exportCount": 212,
+      "exportNamesHash": "6a93c67b043073f808463b2a3724bc6b41f81357561ea88c429734cc94bc034a"
     },
     {
       "module": "@anvia/extensions/tools",
       "guide": "packages/extensions/toolkits.md",
       "reference": "packages/extensions/api-reference.md",
-      "exportCount": 76,
-      "exportNamesHash": "cf9af1caadefed4ae2c4abf836d9f79e1198c4a7fecc5f4f1f1054db108148e3"
+      "exportCount": 162,
+      "exportNamesHash": "ed158f6bc56b304d3030ba482be74f1efea045427ad401cb7b01247bd49d6673"
     },
     {
       "module": "@anvia/extensions/tools/web-search",
@@ -425,8 +425,8 @@
       "module": "@anvia/react",
       "guide": "packages/react/get-started.md",
       "reference": "packages/react/api-reference.md",
-      "exportCount": 110,
-      "exportNamesHash": "11f0b8b03c54ccdb53d269e256831559f6f6d045da17928eaa204069b2d131f4"
+      "exportCount": 141,
+      "exportNamesHash": "c349fc3083f3c21d0955e2f49239790f1ca445d2b199680d19519448b438cf05"
     },
     {
       "module": "@anvia/react/graph-explorer",
@@ -523,8 +523,8 @@
       "module": "@anvia/studio",
       "guide": "packages/studio/get-started.md",
       "reference": "packages/studio/api-reference.md",
-      "exportCount": 177,
-      "exportNamesHash": "e48cafa19697a7048a345dbd8c33e75bcf564544972c4be35a98c568f9796503"
+      "exportCount": 179,
+      "exportNamesHash": "b142cdc5e0a8836dc3e46068ece3d392529086d747398d78eaf324f101e18d7c"
     },
     {
       "module": "@anvia/chroma",
@@ -714,6 +714,153 @@
       "reference": "packages/durable/api-reference.md",
       "exportCount": 7,
       "exportNamesHash": "55966fc206558aad3e15f25dd49f27ac20d31e97ec65a2de382763c089251ee3"
+    },
+    {
+      "module": "@anvia/core/ui",
+      "guide": "sdk/tools/generative-ui.md",
+      "reference": "packages/core/api-reference.md",
+      "exportCount": 28,
+      "exportNamesHash": "4bcfdef70ce4b3139f54d114adce692d68a09480f3bd4b7e2302d8b159c76390"
+    },
+    {
+      "module": "@anvia/react/ui",
+      "guide": "sdk/tools/generative-ui.md",
+      "reference": "packages/react/primitives-api-reference.md",
+      "exportCount": 31,
+      "exportNamesHash": "3ca202bfc18c99deadfcb4a95dc49eea501939b81cb5917bf85470c7562c7902"
+    },
+    {
+      "module": "@anvia/extensions/tools/reasoning",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 6,
+      "exportNamesHash": "4d2e3088dbad3c53b7ad0e49afe427081b1d8ae82be9d6abb27fc519fdd45d51"
+    },
+    {
+      "module": "@anvia/extensions/tools/user-feedback",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 3,
+      "exportNamesHash": "605cba3f022b029d9ffc0ee48b6a8fae64cc9cc99c036d430f56d647fac034d4"
+    },
+    {
+      "module": "@anvia/extensions/tools/sql",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 11,
+      "exportNamesHash": "74bd777d838402b557f36b1b241735186de6ccf310df549e0b4ad8e9d8a74e4b"
+    },
+    {
+      "module": "@anvia/extensions/tools/code-interpreter",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 6,
+      "exportNamesHash": "23da7290a9b4c30f1c3fc534e2595d27cbab27ab62d700cfdca750a18894ef2c"
+    },
+    {
+      "module": "@anvia/extensions/tools/email",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 8,
+      "exportNamesHash": "eb831992c93d094b56ace1c71284d5f17022e4595a0dcd989ece5738b1de9a0b"
+    },
+    {
+      "module": "@anvia/extensions/tools/web-crawl",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 16,
+      "exportNamesHash": "76bed96d0681b7babe22fec8d4246afd3df5b793f85820b439063a06e7f9cc5d"
+    },
+    {
+      "module": "@anvia/extensions/tools/tavily",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 3,
+      "exportNamesHash": "ab96992e68483f39d9b3c4d85e7508a4eb07f57f7e110116872c5059e24b7300"
+    },
+    {
+      "module": "@anvia/extensions/tools/exa",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 12,
+      "exportNamesHash": "714a284341936cfb59d94b1fbd5b35e4026c9039475449930cd0e9e0aeb28d38"
+    },
+    {
+      "module": "@anvia/extensions/tools/twelve-data",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 10,
+      "exportNamesHash": "2bddca7408ab45b03c56d521c94f70ca360b37163e37e26ea9e0be24eae5190d"
+    },
+    {
+      "module": "@anvia/extensions/tools/alpha-vantage",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 8,
+      "exportNamesHash": "884b9d15f4ef30bf3bbc06860a7e9bbf07bf304c2edea6353b75e363e7336d4c"
+    },
+    {
+      "module": "@anvia/extensions/tools/ui",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 3,
+      "exportNamesHash": "efeee80f76767ecae28199859357187ab7c7a67dc6cbd58e5557e65a6eb71759"
+    },
+    {
+      "module": "@anvia/rsi",
+      "guide": "packages/rsi.md",
+      "reference": "packages/rsi/api-reference.md",
+      "exportCount": 139,
+      "exportNamesHash": "826b326c71c14dfeb3e536471c2a3f81b2503141a19548122c20442ef17dc28c"
+    },
+    {
+      "module": "@anvia/rsi/sqlite",
+      "guide": "packages/rsi.md",
+      "reference": "packages/rsi/api-reference.md",
+      "exportCount": 3,
+      "exportNamesHash": "d1172c8d3a14cd9b1ef6c92a6be9204fc003a21371989b34e9f09e298e271df7"
+    },
+    {
+      "module": "@anvia/rsi/postgres",
+      "guide": "packages/rsi.md",
+      "reference": "packages/rsi/api-reference.md",
+      "exportCount": 13,
+      "exportNamesHash": "4e59c18b07cab4b5faacd2282da2d72be4f906334bda73ebcfc2a85ea75c1fad"
+    },
+    {
+      "module": "@anvia/rsi/drizzle",
+      "guide": "packages/rsi.md",
+      "reference": "packages/rsi/api-reference.md",
+      "exportCount": 15,
+      "exportNamesHash": "2bbcd297cd7eae90d9387121e698785094b34afffe8389c918356fb45932e2e0"
+    },
+    {
+      "module": "@anvia/rsi/prisma",
+      "guide": "packages/rsi.md",
+      "reference": "packages/rsi/api-reference.md",
+      "exportCount": 8,
+      "exportNamesHash": "b49e2257fd2c923f5a1317762849f9c61262e224a36d8844c281e1147fbe8775"
+    },
+    {
+      "module": "@anvia/rsi/protocol",
+      "guide": "packages/rsi.md",
+      "reference": "packages/rsi/api-reference.md",
+      "exportCount": 43,
+      "exportNamesHash": "15590cc82b2e4597112d87050e263f44bab2592e04a5b0802130cd83618f2cef"
+    },
+    {
+      "module": "@anvia/rsi/http",
+      "guide": "packages/rsi.md",
+      "reference": "packages/rsi/api-reference.md",
+      "exportCount": 9,
+      "exportNamesHash": "d37d7cd6f12aa6e89e1334ca8fb87dc9f4538a0fdfd9c4a1933a43e6d7fc55ed"
+    },
+    {
+      "module": "@anvia/rsi/client",
+      "guide": "packages/rsi.md",
+      "reference": "packages/rsi/api-reference.md",
+      "exportCount": 9,
+      "exportNamesHash": "a0225e0282736c99ee5cf1323f40c633d02de9ef42c187a77ca9387983d95dca"
     }
   ],
   "features": [

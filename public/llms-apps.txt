@@ -1,6 +1,6 @@
 # Anvia Full-Stack Applications
 
-> Current stable v1 implementation context for server streaming, React chat, durable chat, and messaging channels. Updated 2026-11-28; reviewed against Anvia SDK source bb93ed32 and Channels source bc762e9.
+> Current stable v1 implementation context for server streaming, React chat, durable chat, and messaging channels. Updated 2026-12-05; reviewed against Anvia SDK source a778f7f4 and Channels source bc762e9.
 
 Keep agents, provider credentials, tools, memory, retrieval, observers, continuations, and access
 control on the server. Send only the reviewed Client Protocol to the browser.

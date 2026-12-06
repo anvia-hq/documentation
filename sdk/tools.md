@@ -115,11 +115,29 @@ When approval is required, `generate()` returns `type: 'interaction'` before the
 application can approve or reject that specific interaction through
 `agent.resume(continuation, response)`.
 
+## 5. Render a component instead of text
+
+Some tools exist to show something: a chart, a table, a small form. A generative UI tool keeps the
+same boundaries — validated input, a runtime tool, a validated result — but the client renders a
+component for the tool part instead of echoing the payload as text.
+
+```ts
+import { createUITool, showChart } from '@anvia/core/ui'
+
+const chartTool = createUITool(showChart) // tool name: show_chart
+```
+
+Declare the tool once for the server and browser bundles with `defineUITool`, build the runtime
+tool with `createUITool`, and render the tool part with `createToolUIRenderer` from
+`@anvia/react/ui`. Both entry points are experimental; [generative UI](/sdk/tools/generative-ui)
+covers declarations, starter components, composed layouts, and forms that resume the run.
+
 ## Explore tools
 
 - [Define a tool](/sdk/tools/define)
 - [Validation and execution](/sdk/tools/validation-and-execution)
 - [Add tools to an agent](/sdk/tools/add-to-an-agent)
 - [Tool results](/sdk/tools/results)
+- [Generative UI](/sdk/tools/generative-ui)
 - [Middleware](/sdk/tools/middleware)
 - [Security](/sdk/tools/security)

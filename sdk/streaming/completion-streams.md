@@ -32,11 +32,28 @@ for await (const event of events) {
 
 The stream finishes with a `final` event whose `result` is the same `CompletionResult` returned by `generateCompletion()`.
 
+A `text_delta` may also carry an optional `id`. Deltas that share an id accumulate into one text part, and a different id starts a new part, so one completion can stream several parts when the model sends two messages in one turn. Group deltas by id when you render parts separately:
+
+```ts
+const parts = new Map<string, string>()
+
+for await (const event of streamCompletion({ prompt, model })) {
+  if (event.type === 'text_delta') {
+    const key = event.id ?? 'default'
+    parts.set(key, `${parts.get(key) ?? ''}${event.delta}`)
+  }
+}
+
+for (const text of parts.values()) console.log(text)
+```
+
+A provider that omits the id streams one part, so the map holds a single entry. An id must be a nonblank string; any other value fails provider output validation with a `CompletionProviderOutputError` whose kind is `invalid-stream-event`.
+
 ## 2. Handle more than text
 
 A completion stream may emit:
 
-- visible `text_delta` events;
+- visible `text_delta` events, grouped into one text part per id;
 - `reasoning_delta` events when the provider exposes reasoning content;
 - provisional `tool_call_delta` and completed `tool_call` events;
 - provider `source` and `provider_tool_call` records;
@@ -74,7 +91,7 @@ If the provider output is truncated, filtered, unparseable, or fails schema vali
 
 ## 4. Rely on terminal metadata and reasoning
 
-The terminal provider response owns completion metadata: `contextUsage`, finish reason, and `rawResponse`. When the terminal choice is empty, Anvia uses the content accumulated from the stream without replacing that metadata. A nonempty terminal choice must agree with the streamed content. Sources merge by URL and text offsets, and provider-tool calls merge by ID, so terminal duplicates replace streamed entries instead of repeating them. When retries occurred, usage includes failed attempts, but context usage and the raw response come from the successful terminal response.
+The terminal provider response owns completion metadata: `contextUsage`, finish reason, and `rawResponse`. When the terminal choice is empty, Anvia uses the content accumulated from the stream without replacing that metadata. A nonempty terminal choice must agree with the streamed content. Sources merge by URL and text offsets, and provider-tool calls merge by ID, so terminal duplicates replace streamed entries instead of repeating them. When retries occurred, usage includes failed attempts, but context usage and the raw response come from the successful terminal response. A terminal response whose text arrives split across several parts, or coalesced into one part, still matches the streamed text: each streamed part must match a terminal part, or the consecutive terminal parts that were coalesced into it, so a stream of two parts also accepts a single terminal part holding both.
 
 Reasoning that a provider supplies only in the final response is retained, including empty or encrypted reasoning from OpenAI Responses and Azure Responses streams. Final encrypted details can enrich matching streamed reasoning so it can be replayed on later turns. Conflicting text, reasoning, or tool calls still fail provider output validation.
 

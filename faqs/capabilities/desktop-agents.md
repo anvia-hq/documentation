@@ -20,7 +20,7 @@ The `authorize` callback is a development placeholder; production code must vali
 
 ## What does it require?
 
-Desktops belong to the remote runtime: a daemon inside the sandbox connects out to a `RemoteSandboxHub` in your application. The local `DockerSandboxClient` does not provide a desktop. The image needs a VNC display server, `xdotool`, `xrandr`, and ImageMagick; `anvia-sandbox create-image --feature desktop` can generate one.
+Desktops belong to the remote runtime: a daemon inside the sandbox connects out to a `RemoteSandboxHub` in your application. The local `DockerSandboxClient` does not provide a desktop. The image needs a VNC display server, `xdotool`, `xrandr`, and ImageMagick. `anvia-sandbox create-image --feature desktop` generates the minimal image; `--feature desktop-shell` adds a dock, a terminal, a file manager, a dark theme, and a Chromium launcher that already passes `--no-sandbox`, which is what most agent workflows want.
 
 ## Can a person watch or take over?
 

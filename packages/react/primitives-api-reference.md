@@ -1,8 +1,9 @@
 # Primitives API reference
 
 Primitives ship from the same package as the hooks: a convenience root, component-family subpaths,
-and a shared context entry point. They export no CSS. No public export is currently annotated as
-deprecated or experimental. The hooks and controllers are documented in the
+and a shared context entry point. They export no CSS. No export from a primitive entry point is
+annotated as deprecated or experimental; the `@anvia/react/ui` generative UI components are
+experimental and are marked as such below. The hooks and controllers are documented in the
 [hook API reference](/packages/react/api-reference).
 
 ## Root entry point
@@ -116,6 +117,7 @@ percentage.
 | Shared context types | `ApprovalContextValue`, `AttachmentContextValue`, `ChatController`, `ChatProviderProps`, `CompletionController`, `CompletionInputContextValue`, `CompletionProviderProps`, `ComposerContextValue`, `ImageContextValue`, `MessageContextValue`, `MessagePartContextValue`, `QuestionContextValue`, `QuestionPromptContextValue`, `SelectionToolbarContextValue`, `ThreadContextValue` |
 | ComposerPrimitive types | `ComposerAttachmentInput`, `ComposerAttachmentsUpdate`, `ComposerEntitiesUpdate`, `ComposerEntity`, `ComposerEntityData`, `ComposerInputEntity`, `ComposerMessageMetadata`, `ComposerQuote`, `ComposerTriggerDefinition`, `ComposerTriggerItem`, `ComposerTriggerItems`, `ComposerTriggerItemsArgs`, `ComposerTriggerState`, `ComposerTriggerStateUpdate` |
 | Primitive types | `PrimitiveProps`, `PrimitiveRef` |
+| Generative UI (`@anvia/react/ui`) | `createToolUIRenderer`, `composeToolUIRenderers`, `createComposedUIRenderer`, `ComposedUITree`, `UIChart`, `UITable`, `UIStack`, `UIGrid`, `UICard`, `UIText`, plus their props and state types, all listed under `@anvia/react/ui` below |
 
 ## `@anvia/react/chat`
 
@@ -263,6 +265,8 @@ import {
 - `Questions`, `Question`, `QuestionPrompt`, `QuestionChoice`, `QuestionTextAnswer`, and `QuestionSubmit` for structured answers.
 
 Collection parts establish the item contexts read by the corresponding hooks. This entry point also exports `ApprovalContextValue`, `QuestionContextValue`, and `QuestionPromptContextValue`.
+
+`useHumanInput()` returns `approvals`, `questions`, and `responses`, each shaped `{ all, pending }` over `ClientInteraction` entries whose `request` is the matching `AgentInteractionRequest`. `responses` holds `tool-response` requests collected by a generative UI tool. `Panel` and `Status` render and count only approvals and questions, so a pending `tool-response` is invisible to them: render it yourself from `responses`, then send `chat.respondToInteraction({ interactionId, response: { type: 'tool-response', output } })`. See [generative UI](/sdk/tools/generative-ui).
 
 ## `@anvia/react/attachment`
 
@@ -566,6 +570,257 @@ type PrimitiveRef<TElement extends ElementType> =
 ```
 
 Exports include `ChatProvider`, `CompletionProvider`, `ThreadListProvider`; every public `use...` context hook; the context and composer types listed in the root catalog; and `PrimitiveProps` and `PrimitiveRef`.
+
+## `@anvia/react/ui`
+
+```ts
+import {
+  ComposedUITree,
+  composeToolUIRenderers,
+  createComposedUIRenderer,
+  createToolUIRenderer,
+  UICard,
+  UIChart,
+  UIGrid,
+  UIStack,
+  UITable,
+  UIText,
+} from '@anvia/react/ui'
+```
+
+This entry point renders generative UI tool calls and is also re-exported from the `@anvia/react` root. It is experimental, and unlike the headless primitives its components are styled by default. The full workflow is in [generative UI](/sdk/tools/generative-ui).
+
+Value exports: `ComposedUITree`, `composeToolUIRenderers`, `createComposedUIRenderer`, `createToolUIRenderer`, `UICard`, `UIChart`, `UIGrid`, `UIStack`, `UITable`, `UIText`.
+
+Type exports: `ComposedComponentRendererMap`, `ComposedGap`, `ComposedRenderNode`, `ComposedRenderTreeInput`, `ComposedUITreeProps`, `CreateComposedUIRendererOptions`, `ToolUIRendererMap`, `ToolUIRenderFn`, `ToolUIState`, `UIToolDeclaration`, `UIToolSchema`, `UIToolSchemaOutput`, `UICardProps`, `UIChartProps`, `UIChartSeries`, `UIGridProps`, `UIStackProps`, `UITableCellValue`, `UITableColumn`, `UITableProps`, `UITextProps`.
+
+### Tool renderers
+
+```ts
+type UIToolSchema<Output = unknown> = {
+  safeParse(value: unknown): { success: true; data: Output } | { success: false; error?: unknown }
+}
+
+type UIToolSchemaOutput<Schema> = Schema extends UIToolSchema<infer Output> ? Output : unknown
+
+type UIToolDeclaration<
+  Name extends string = string,
+  InputSchema extends UIToolSchema = UIToolSchema,
+  OutputSchema extends UIToolSchema | undefined = UIToolSchema | undefined,
+> = Readonly<{
+  name: Name
+  inputSchema: InputSchema
+  outputSchema?: OutputSchema
+}>
+
+type ToolUIRenderFn = (part: UIToolMessagePart) => ReactNode
+
+type ToolUIRendererMap<Declarations extends readonly UIToolDeclaration[]> = {
+  [Name in Declarations[number]['name']]: (
+    state: ToolUIState<
+      UIToolSchemaOutput<Extract<Declarations[number], { name: Name }>['inputSchema']>,
+      Extract<Declarations[number], { name: Name }>['outputSchema'] extends UIToolSchema
+        ? UIToolSchemaOutput<Extract<Declarations[number], { name: Name }>['outputSchema']>
+        : JsonValue
+    >,
+  ) => ReactNode
+}
+
+function createToolUIRenderer<const Declarations extends readonly UIToolDeclaration[]>(
+  declarations: Declarations,
+  renderers: ToolUIRendererMap<Declarations>,
+): ToolUIRenderFn
+
+function composeToolUIRenderers(...renderers: readonly ToolUIRenderFn[]): ToolUIRenderFn
+```
+
+`UIToolSchema` is structural, so the package does not depend on `zod`; a `defineUITool` declaration satisfies `UIToolDeclaration`. `UIToolMessagePart` and `UIError` come from `@anvia/client`, and `JsonValue` from `@anvia/core/completion`.
+
+`createToolUIRenderer` validates `part.input` with `inputSchema.safeParse` and, when the declaration has one, `part.output` with `outputSchema.safeParse`, then passes a discriminated state to the matching renderer:
+
+```ts
+type ToolUIState<Input = unknown, Output = JsonValue> =
+  | {
+      status: 'streaming'
+      input: string
+      part: Extract<UIToolMessagePart, { state: 'input-streaming' }>
+    }
+  | {
+      status: 'ready'
+      input: Input
+      part: Extract<UIToolMessagePart, { state: 'input-available' }>
+    }
+  | {
+      status: 'complete'
+      input: Input
+      output: Output
+      part: Extract<UIToolMessagePart, { state: 'output-available' }>
+    }
+  | {
+      status: 'error'
+      input: Input | undefined
+      rawInput: JsonValue
+      error: UIError
+      part: Extract<UIToolMessagePart, { state: 'error' }>
+    }
+  | {
+      status: 'invalid'
+      phase: 'input'
+      rawInput: JsonValue
+      error: UIError
+      part: Extract<UIToolMessagePart, { state: 'input-available' | 'output-available' }>
+    }
+  | {
+      status: 'invalid'
+      phase: 'output'
+      input: Input
+      rawOutput: JsonValue
+      error: UIError
+      part: Extract<UIToolMessagePart, { state: 'output-available' }>
+    }
+```
+
+A duplicate declaration or a declaration with no renderer throws a `TypeError` at creation. At render time a part whose tool name is not declared returns `null`, so the caller can fall back to its own tool display. `composeToolUIRenderers` returns the first non-null result of its renderers.
+
+### Composed renderers
+
+```ts
+type ComposedGap = 'sm' | 'md' | 'lg'
+
+type ComposedRenderNode =
+  | {
+      id: string
+      kind: 'stack'
+      direction?: 'vertical' | 'horizontal'
+      gap?: ComposedGap
+      childIds: readonly string[]
+    }
+  | {
+      id: string
+      kind: 'grid'
+      columns?: 1 | 2 | 3 | 4
+      gap?: ComposedGap
+      childIds: readonly string[]
+    }
+  | {
+      id: string
+      kind: 'card'
+      title?: string
+      subtitle?: string
+      childIds: readonly string[]
+    }
+  | {
+      id: string
+      kind: 'text'
+      text: string
+      variant?: 'body' | 'heading' | 'muted'
+    }
+  | {
+      id: string
+      kind: string
+      props: unknown
+    }
+
+type ComposedRenderTreeInput = {
+  rootId: string
+  nodes: readonly ComposedRenderNode[]
+}
+
+type ComposedComponentRendererMap<Components extends readonly UIToolDeclaration[]> = {
+  [Name in Components[number]['name']]: (
+    props: UIToolSchemaOutput<Extract<Components[number], { name: Name }>['inputSchema']>,
+  ) => ReactNode
+}
+
+type ComposedUITreeProps = {
+  tree: ComposedRenderTreeInput
+  components: Record<string, (props: unknown) => ReactNode>
+  maxDepth?: number
+}
+
+type CreateComposedUIRendererOptions = {
+  loading?: () => ReactNode
+  error?: (message: string) => ReactNode
+  maxDepth?: number
+}
+
+function ComposedUITree(props: ComposedUITreeProps): ReactElement
+
+function createComposedUIRenderer<const Components extends readonly UIToolDeclaration[]>(
+  declaration: UIToolDeclaration<string, UIToolSchema<ComposedRenderTreeInput>, undefined>,
+  components: Components,
+  renderers: ComposedComponentRendererMap<Components>,
+  options?: CreateComposedUIRendererOptions,
+): ToolUIRenderFn
+```
+
+`createComposedUIRenderer` returns `null` for any other tool name, renders `options.loading()` (or an empty `data-ui-component="compose-loading"` element) while input streams, and reports a failed call or an unparsable tree through `options.error(message)` (or a `role="alert"` element). A payload that parses is rendered with `ComposedUITree`, which renders nothing for a node deeper than `maxDepth` (6 by default) or for a node it cannot resolve. Component nodes are unwrapped into the renderers passed in `components`; a duplicate or missing component renderer throws at creation. `options.maxDepth` is forwarded to `ComposedUITree` and is unbounded when omitted, because the composed tool's own schema already enforces depth and node count; pass it only when the renderer needs a stricter bound.
+
+### Components and attributes
+
+```ts
+type UIChartSeries = {
+  label: string
+  values: readonly number[]
+}
+
+type UIChartProps = {
+  kind: 'line' | 'bar'
+  title: string
+  labels?: readonly string[]
+  series: readonly UIChartSeries[]
+  className?: string
+  style?: CSSProperties
+}
+
+type UITableColumn = {
+  key: string
+  label: string
+}
+
+type UITableCellValue = string | number | boolean | null | undefined
+
+type UITableProps = {
+  title?: string
+  columns: readonly UITableColumn[]
+  rows: readonly Record<string, UITableCellValue>[]
+  className?: string
+  style?: CSSProperties
+}
+
+type UIStackProps = {
+  direction?: 'vertical' | 'horizontal'
+  gap?: ComposedGap
+  children?: ReactNode
+  className?: string
+  style?: CSSProperties
+}
+
+type UIGridProps = {
+  columns?: 1 | 2 | 3 | 4
+  gap?: ComposedGap
+  children?: ReactNode
+  className?: string
+  style?: CSSProperties
+}
+
+type UICardProps = {
+  title?: string
+  subtitle?: string
+  children?: ReactNode
+  className?: string
+  style?: CSSProperties
+}
+
+type UITextProps = {
+  text: string
+  variant?: 'body' | 'heading' | 'muted'
+  className?: string
+  style?: CSSProperties
+}
+```
+
+Each component sets inline defaults and stable attributes so an application can restyle it without replacing it. `data-ui-component` is `chart`, `table`, `stack`, `grid`, `card`, or `text`. Slots add `data-ui-slot`: `title`, `legend`, `legend-item`, and `legend-swatch` in a chart, `card-header`, `card-title`, `card-subtitle`, and `card-body` in a card. Layout parts add `data-direction`, `data-columns`, or `data-variant`, and chart series colors read `--anvia-chart-1` through `--anvia-chart-5` with fallbacks. `className` and `style` are applied last, so they win. See [components and theming](/packages/react/components-and-theming).
 
 ## Styling contract
 

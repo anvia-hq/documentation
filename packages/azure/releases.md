@@ -1,7 +1,11 @@
 # Releases
 
-Reviewed source release: `1.0.0`. `@anvia/azure` graduated to v1 alongside the runtime packages; its release
+Reviewed source release: `1.0.1`. `@anvia/azure` graduated to v1 alongside the runtime packages; its release
 history starts at `0.1.x`.
+
+## Changes in 1.0.1
+
+Reviewed `1.0.0` → `1.0.1` against SDK source on 2026-12-05. Dependency-only: depends on `@anvia/openai` 1.4.2, which tags Responses `text_delta` events with their output item and content index so text from separate messages stays in separate streamed parts. Azure's own adapter code is unchanged.
 
 ## Changes in 0.1.12
 
@@ -25,12 +29,13 @@ See the [0.1.3 source changelog](https://github.com/anvia-hq/anvia/blob/2322fcd9
 
 Reviewed `0.1.0` → `0.1.1` against SDK source on 2026-10-15. Aligned the OpenAI dependency with the Decisions-capable release. Azure continues to expose its documented Responses completion adapter; this dependency update does not add an Azure decision factory.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/2322fcd9b00e4cb82166c7aca319454ee97abe4e/packages/provider-azure/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/provider-azure/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 ## Recent changes
 
 | Version | Type | Summary |
 | --- | --- | --- |
+| `1.0.1` | Patch | Follows `@anvia/openai` 1.4.2, which tags Responses `text_delta` events with their output item and content index; no Azure adapter changes. |
 | `0.1.12` | Patch | Followed the `@anvia/openai` 1.4.1 provider refactor and guards against non-object provider responses. |
 | `0.1.3` | Patch | Require HTTPS for non-loopback `endpoint` and `baseUrl` values; retain HTTP support for loopback development hosts. |
 | `0.1.0` | Minor | Added `AzureOpenAIClient` for Azure OpenAI and Foundry v1 endpoints with API-key or Microsoft Entra token authentication, injected SDK clients, and Azure provider identities. Moved Azure Responses function-name recovery and the opt-in Azure integration test into the package, and added explicit message types to Azure Responses requests for Foundry project endpoints. Built on `@anvia/openai` `1.2.0`. |
