@@ -1,9 +1,10 @@
 # Releases
 
-Reviewed source release: `1.2.1`. The entries below preserve notable v0 history.
+Reviewed source release: `1.2.2`. The entries below preserve notable v0 history.
 
 Notable package releases include:
 
+- `1.2.2` raised the `drizzle-orm` peer floor to `>=0.45.4 <1.0.0`.
 - `1.1.3` declared compatible workspace peer ranges so additive internal dependency releases do not force major releases of dependents.
 - `1.1.2` refreshed runtime dependencies alongside the Core 1.1.2 update.
 - `1.1.1` refreshed runtime dependencies alongside the Core 1.1.1 update.
@@ -15,6 +16,12 @@ Notable package releases include:
 - `0.1.0` introduced the Drizzle store and PostgreSQL table exports.
 
 Read the complete [source changelog](https://github.com/anvia-hq/anvia/blob/main/packages/memory-drizzle/CHANGELOG.md) before regenerating schema or upgrading peer dependencies.
+
+## Changes in 1.2.2
+
+Reviewed `1.2.1` → `1.2.2` against SDK source on 2026-12-12. Raises the `drizzle-orm` peer floor to `>=0.45.4 <1.0.0`. The adapter's public API, generated schema exports, and store behavior are unchanged.
+
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/memory-drizzle/CHANGELOG.md) for individual release entries.
 
 ## Changes in 1.2.1
 

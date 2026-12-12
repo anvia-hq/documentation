@@ -1,6 +1,10 @@
 # Releases
 
-The reviewed source release is `@anvia/mcp` **1.2.8**.
+The reviewed source release is `@anvia/mcp` **1.2.9**.
+
+## Changes in 1.2.9
+
+Reviewed `1.2.8` → `1.2.9` against SDK source on 2026-12-12. Part of the SDK-wide dependency refresh of upstream runtime dependencies within their current major versions. MCP moves `@modelcontextprotocol/client` to `^2.5.0` and `undici` to `^8.14.1`. No Anvia API changed.
 
 ## Changes in 1.2.8
 
@@ -14,6 +18,7 @@ See the [source changelog](https://github.com/anvia-hq/anvia/blob/2322fcd9b00e4c
 
 | Version | Summary |
 | --- | --- |
+| `1.2.9` | Dependency refresh: `@modelcontextprotocol/client` to `^2.5.0` and `undici` to `^8.14.1`. No Anvia API changes. |
 | `1.2.3` | Refreshed the package README. |
 | `1.2.2` | Updated `@modelcontextprotocol/client` to `^2.1.0` and `undici` to `^8.11.2`. |
 | `1.2.1` | Updated `undici` to `^8.11.0`. |

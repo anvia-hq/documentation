@@ -1,6 +1,14 @@
 # Releases
 
-Reviewed source release: `1.1.7`. The entries below preserve notable v0 history.
+Reviewed source release: `1.2.1`. The entries below preserve notable v0 history.
+
+## Changes in 1.2.1
+
+Reviewed `1.2.0` → `1.2.1` against SDK source on 2026-12-12. Refreshes upstream runtime dependencies within their current major versions, including `@lancedb/lancedb` 0.42. No Anvia API changed.
+
+## Changes in 1.2.0
+
+Reviewed `1.1.7` → `1.2.0` against SDK source on 2026-12-12. Part of the RAG developer-experience release: bundled vector stores gain `delete({ documentIds })`, and their adapter clients gain `[Symbol.asyncDispose]()`. See [vector stores](/sdk/knowledges/vector-stores).
 
 Reviewed against SDK source on 2026-11-04. LanceDB continues to apply the Core filter matcher after retrieval; the richer operators need no adapter release because they run in the shared matcher. See [search and filters](/packages/lancedb/search-and-filters).
 
