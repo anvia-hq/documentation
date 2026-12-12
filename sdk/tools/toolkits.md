@@ -101,10 +101,13 @@ Keep approval on side-effecting tools, and enforce permissions in the handler re
 These first-party factories return toolkits and accept the same `ToolkitOptions`:
 
 - [`@anvia/extensions`](/packages/extensions/toolkits): web search, web fetch, web crawl, Tavily,
-  Exa, Twelve Data, and Alpha Vantage network toolkits; filesystem, shell, git, and HTTP toolkits;
-  todo, scratchpad, date and time, math, reasoning, user-feedback, SQL, code-interpreter, email, and
-  UI toolkits; plus `withToolCache`, `withToolTimeout`, `withToolRetry`, `withToolRateLimit`, and
-  `withToolSummary` wrappers. `@anvia/extensions` is pre-1.0 (reviewed release 0.6.0).
+  Exa, Twelve Data, Alpha Vantage, arXiv, Wikipedia, YouTube, and weather network toolkits;
+  filesystem, shell, git, and HTTP toolkits; todo, scratchpad, date and time, math, reasoning,
+  user-feedback, SQL, code-interpreter, code-mode, email, and UI toolkits; plus `withToolCache`,
+  `withToolTimeout`, `withToolRetry`, `withToolRateLimit`, and `withToolSummary` wrappers.
+  `codeMode` is the one toolkit without a fixed tool set: it exposes a single `execute_code` tool
+  that calls the tools and MCP servers you bind to it. `@anvia/extensions` is pre-1.0 (reviewed
+  release 0.8.0).
 - [`@anvia/sandbox`](/sdk/advanced/sandbox): `sandboxToolkit()` and `desktopToolkit()` for
   container and desktop sandboxes.
 
