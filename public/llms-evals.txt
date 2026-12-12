@@ -289,7 +289,7 @@ model-judged cases to estimate variance.
 - OIDC/SSO: https://docs.anvia.dev/lens/workspace/oidc
 - MCP access: https://docs.anvia.dev/lens/workspace/mcp-access
 - System Health: https://docs.anvia.dev/lens/self-hosting/system-health
-- Evaluation runs: https://docs.anvia.dev/lens/evaluations/runs
+- Experiments (evaluation runs in the Lens v0.23.0 UI): https://docs.anvia.dev/lens/evaluations/runs
 - Results: https://docs.anvia.dev/lens/evaluations/results
 - Managed datasets: https://docs.anvia.dev/lens/evaluations/datasets
 - Quality gates: https://docs.anvia.dev/lens/evaluations/quality-gates

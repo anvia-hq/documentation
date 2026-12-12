@@ -109,10 +109,10 @@ See [Compatibility and versioning](https://docs.anvia.dev/packages/compatibility
 - [Install and set up Lens](https://docs.anvia.dev/lens/install-and-setup): Connect an application to Lens.
 - [Your first trace](https://docs.anvia.dev/lens/your-first-trace): Capture and inspect runtime telemetry.
 - [Configure Lens tracing](https://docs.anvia.dev/lens/connect/anvia/configure-tracing): Create one Lens tracing instance at startup from environment variables or explicit options.
-- [Lens evaluations](https://docs.anvia.dev/lens/evaluations): Runs, results, datasets, comparison, and quality gates.
+- [Lens evaluations](https://docs.anvia.dev/lens/evaluations): Experiments (evaluation runs), results, datasets, comparison, and quality gates.
 - [Evaluation metrics](https://docs.anvia.dev/lens/evaluations/metrics): Every `@anvia/core/evals` metric, score keys, judge settings, and invalid results.
 - [Lens evidence policies](https://docs.anvia.dev/lens/evaluations/quality-gates/configure#require-valid-evidence-per-metric): Per-metric valid-case minimums and invalid/unknown budgets.
-- [Lens observability](https://docs.anvia.dev/lens/observability): Traces, sessions, users, costs, and alerts.
+- [Lens observability](https://docs.anvia.dev/lens/observability): Overview, Insights, traces, threads (session conversations), users, costs, and alerts. Lens UI screenshots were refreshed from clean v0.23.0 source on 2026-12-12; deployment and server-contract reviews remain independently dated.
 - [Lens self-hosting](https://docs.anvia.dev/lens/self-hosting/architecture): Self-hosted architecture and operational guidance.
 - [Lens prompt management](https://docs.anvia.dev/lens/prompts): Immutable prompt versions and mutable deployment labels.
 - [Lens workspace](https://docs.anvia.dev/lens/workspace): Workspace-wide member access; projects are not human-access isolation boundaries.

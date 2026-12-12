@@ -1,10 +1,10 @@
-# Sessions
+# Threads and sessions
 
 A session groups traces that belong to one conversation or multi-step workflow. Use it when a single trace explains one request, but the customer experience depends on several requests in sequence.
 
-Lens only groups traces that carry the same non-empty `sessionId`. It does not infer a session from timing, user identity, or similar prompt text.
+The Lens v0.23.0 navigation calls this view **Threads**; the telemetry field remains `sessionId`. Lens only groups traces that carry the same non-empty `sessionId`. It does not infer a session from timing, user identity, or similar prompt text.
 
-![Lens session detail showing related traces and aggregate metrics](/images/lens/session-detail.png)
+![Lens thread detail showing conversation turns and aggregate session metrics](/images/lens/session-detail.png)
 
 ## Instrument a session
 
@@ -27,7 +27,7 @@ Prefer stable internal identifiers over email addresses, names, or prompt-derive
 
 ## Find the affected interaction
 
-Open **Sessions** and select a time range. Search matches the session ID or user ID. The filter panel can narrow the list by:
+Open **Threads** and select a time range. Search matches the session ID or user ID. The filter panel can narrow the list by:
 
 - status and user;
 - environment, service, model, and tag;
@@ -84,7 +84,7 @@ Identifiers, timing, status, tokens, and cost remain useful without payloads. En
 
 The application is generating a new `sessionId` for each turn. Persist the conversation identifier and reuse it until that conversation ends.
 
-### Traces exist but the Sessions page is empty
+### Traces exist but the Threads page is empty
 
 Those traces do not contain a non-empty `sessionId`, or they fall outside the selected range. Add trace context and send a new request; Lens does not retroactively infer sessions.
 

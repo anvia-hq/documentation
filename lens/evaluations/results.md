@@ -11,7 +11,7 @@ Run: support-policy-regression
 └── unsupported-refund × policy-quality → pass
 ```
 
-The Runs page summarizes the execution. Results gives each line above its own searchable row.
+The **Experiments** page summarizes evaluation suite execution. Results gives each line above its own searchable row.
 
 ![Lens evaluation results explorer with a result detail drawer](/images/lens/evaluation-results.png)
 

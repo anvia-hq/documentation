@@ -2,11 +2,15 @@
 
 Trace details keeps the operation structure, timing, and captured data together. Use it to move from a failed, slow, or expensive trace to the exact span that explains the result.
 
-![Lens trace detail with the span tree and selected span inspector](/images/lens/trace-detail.png)
+![Lens trace detail with the trajectory navigator and selected span inspector](/images/lens/trace-detail.png)
 
 ## Read the trace summary
 
 The header identifies the trace by name and ID and summarizes its status, start time, duration, span count, token usage, and cost. These values describe the whole trace; select a span for operation-level values.
+
+## Follow the trajectory
+
+**Trajectory** is the default view in Lens v0.23.0. It presents captured input, ordered tool and generation steps, and the final output. Select a step to inspect its span on the right. Use **Tree** when you need the exported hierarchy rather than the execution sequence.
 
 ## Navigate the span tree
 
@@ -35,7 +39,7 @@ The detail URL preserves selected `span` and `view`, so share it to point a coll
 
 The inspector reports the selected span's status and observation type, then shows available duration, token, cost, model, service, span ID, and parent ID values. Payload sections expose captured input, output, metadata, and error information.
 
-Use the formatted view for conversational message content and raw JSON when exact serialization matters. Payloads can be absent because capture was disabled, redacted, omitted upstream, or removed by retention; identifiers and timing remain useful in those cases.
+Use **Structure** for readable captured values and **Raw** when exact serialization matters. Payloads can be absent because capture was disabled, redacted, omitted upstream, or removed by retention; identifiers and timing remain useful in those cases.
 
 On narrow screens, tree, timeline, graph, and data become separate tabs. Selecting a span moves to its data tab without changing the underlying trace.
 

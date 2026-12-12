@@ -97,7 +97,7 @@ try {
 }
 ```
 
-Open **Evaluations → Runs** and search for the printed run ID. The run should contain two cases, one metric result per case, and trace coverage for both agent calls.
+Open **Evaluations → Experiments** and search for the printed run ID. The run should contain two cases, one metric result per case, and trace coverage for both agent calls.
 
 ## Understand trace correlation
 
