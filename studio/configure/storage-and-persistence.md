@@ -19,6 +19,8 @@ This default is useful for quick experiments. It is a poor fit when restarting S
 
 ## Persist state with SQLite
 
+The adapter selects its driver from the runtime: `bun:sqlite` under Bun 1.3.14 or newer, `node:sqlite` under Node.js releases that ship it unflagged. No configuration selects between them.
+
 Create one SQLite store and wire it to each capability:
 
 ```ts

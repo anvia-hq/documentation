@@ -50,7 +50,7 @@ Three properties matter more than the wiring:
 
 ## Prerequisites
 
-- Node.js 24 or newer — the memory and interaction stores use `node:sqlite`.
+- Node.js 24 or newer for the runnable application and Channels dependencies. The memory and interaction stores use `node:sqlite` here; the SDK stores also support `bun:sqlite` in Bun applications.
 - pnpm 11 or newer.
 - A running Lens deployment with a project ingestion key pair. See
   [Install and setup](/lens/install-and-setup).

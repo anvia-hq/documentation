@@ -108,7 +108,7 @@ When `package.json` exists, `init` installs whichever of `@anvia/core` and the b
 `@anvia/memory-*` package is missing, as regular dependencies, with the detected package manager:
 the `packageManager` field first, then the nearest `pnpm-lock.yaml`, `bun.lock`/`bun.lockb`,
 `yarn.lock`, or `package-lock.json` up the directory tree, then `npm_config_user_agent`, falling back
-to `pnpm`. It does not install `drizzle-orm`, `@prisma/client`, `@prisma/orm-postgres`, or the
+to `bun`. It does not install `drizzle-orm`, `@prisma/client`, `@prisma/orm-postgres`, or the
 `prisma` CLI; those appear as next steps. Pass `--no-install` to manage packages yourself.
 
 ### Schema generation

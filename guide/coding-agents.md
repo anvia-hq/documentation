@@ -13,6 +13,8 @@ the coding agents you select:
 pnpm dlx @anvia/cli skills init --claude --cursor --codex
 ```
 
+With Bun installed, use `bunx @anvia/cli skills init --claude --cursor --codex` instead.
+
 | Flag | What it adds |
 | --- | --- |
 | `--claude` | A self-contained copy in `.claude/skills/<name>/` for Claude Code |

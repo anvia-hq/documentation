@@ -20,6 +20,8 @@ Use the adapter that matches the database layer the application already operates
 pnpm dlx @anvia/cli memory init
 ```
 
+With Bun installed, `bunx @anvia/cli memory init` runs the same command.
+
 Edit the generated helper to add the scope keys described below. See [CLI session memory](/packages/cli/memory) for every option and the files it changes.
 
 ## 2. Create the store

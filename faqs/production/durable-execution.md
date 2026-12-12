@@ -14,7 +14,7 @@ Use `@anvia/durable` when an agent run must survive a restart and continue from 
 
 It stores each submission, model response, tool result, approval, and progress event in SQLite, Postgres, Drizzle, or Prisma. On restart, `resume()` replays committed results instead of calling the model or tool again. It also provides model retry with backoff, deduplication by session and request ID, approvals and questions, timers and external signals for custom tasks, and task graphs. Several workers can share runs from one Postgres, Drizzle, or Prisma database, and a `DurableClient` can submit and control runs without executing them.
 
-`@anvia/durable` is experimental (`0.18.0`). Database records may change between releases, a SQLite database has one runtime owner, and SQLite requires Node.js 22.16 or newer.
+`@anvia/durable` is experimental (`1.1.0`). Database records may change between releases, a SQLite database has one runtime owner, and SQLite requires Bun 1.3.14 or newer (`bun:sqlite`) or Node.js 22.16 or newer (`node:sqlite`).
 
 ## What does it not cover?
 

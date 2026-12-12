@@ -6,7 +6,7 @@ reconstructs the agent loop from those committed results instead of starting ove
 
 ::: warning Experimental
 `@anvia/durable` is experimental. A SQLite database supports **one runtime owner** on one host and requires
-**Node.js 22.16 or newer**. Postgres, Drizzle, and Prisma databases support either one owner or several shared
+**Bun 1.3.14 or newer or Node.js 22.16 or newer**. Postgres, Drizzle, and Prisma databases support either one owner or several shared
 workers; a store-only client can submit work and a read-only observer can inspect it. Database records may
 change between releases.
 :::
@@ -99,7 +99,7 @@ indexes. See [durable capabilities](/packages/durable/capabilities) for each mar
 
 The [`@anvia/durable` package guide](/packages/durable) lists every entry point, and the
 [API reference](/packages/durable/api-reference) lists signatures. Coding agents can load the bundled
-`anvia-durable` skill with `pnpm dlx @anvia/cli skills init` (see [CLI](/packages/cli)).
+`anvia-durable` skill with `pnpm dlx @anvia/cli skills init` or `bunx @anvia/cli skills init` (see [CLI](/packages/cli)).
 
 ## Goals and live controls
 

@@ -18,13 +18,15 @@ for the exact scope.
 pnpm add @anvia/durable @anvia/core zod
 ```
 
-Add a provider package such as `@anvia/openai` for the model. SQLite storage uses Node's built-in
-`node:sqlite`, so that backend requires **Node.js 22.16 or newer**. Durable requires core's agent execution
+Add a provider package such as `@anvia/openai` for the model. SQLite storage runs on Bun's built-in
+`bun:sqlite` or Node's built-in `node:sqlite`. The package selects the driver from the runtime with no
+configuration (`bun:sqlite` under Bun, `node:sqlite` on Node.js), so that backend requires **Bun 1.3.14
+or newer or Node.js 22.16 or newer**. Durable requires core's agent execution
 protocol version **5** and declares `@anvia/core` `>=1.19.1 <2`; older core versions are rejected when a
 runtime opens.
 
 To expose durable runs over HTTP, add `@anvia/server` (`@anvia/server/durable`) and `@anvia/client`
-(`@anvia/client/durable`). Reviewed Client 1.9.0 and Server 1.5.0 accept Durable `>=0.8.0 <1.0.0`. Steering
+(`@anvia/client/durable`). Reviewed Client 1.11.0 and Server 1.5.1 accept Durable `>=0.8.0 <2.0.0`. Steering
 requires Durable 0.8+, HTTP task agent binding requires 0.6+, and tracing requires 0.11+ (0.12+ for an
 observability session override). Remote memory-write reconciliation requires 0.14+; shared workers and the store-only client require 0.18+.
 
@@ -87,12 +89,12 @@ submit → queued request + event (atomic) → model/tool checkpoints → outcom
 | Import | Purpose |
 | --- | --- |
 | `@anvia/durable` | Runtime, worker, client, observer, handles, tasks, goals, errors, and types. |
-| `@anvia/durable/sqlite` | `SqliteDurableStore`. Kept separate so the root never imports `node:sqlite`. |
+| `@anvia/durable/sqlite` | `SqliteDurableStore` over `bun:sqlite` or `node:sqlite`. Kept separate so the root never loads a SQLite driver. |
 | `@anvia/durable/postgres` | `PostgresDurableStore` over a `pg` pool or connection string. |
 | `@anvia/durable/drizzle` | `DrizzleDurableStore`, schema exports, and its generator. |
 | `@anvia/durable/prisma` | `PrismaDurableStore`, schema exports, and its generator. |
 | `@anvia/durable/protocol` | Browser-safe validators and types used by the HTTP client. |
-| `@anvia/durable/maintenance` | Offline `backupSqlite` and `restoreSqlite` for SQLite. |
+| `@anvia/durable/maintenance` | Offline `backupSqlite` and `restoreSqlite` for SQLite, on either runtime. |
 
 ## Continue
 

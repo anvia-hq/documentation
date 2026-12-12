@@ -10,7 +10,7 @@ failures and feedback into evidence, proposes a bounded `HarnessPatch`, gates it
 revision serves traffic.
 
 ::: warning Pre-1.0
-The reviewed source release is `@anvia/rsi` **0.3.0**. The package is **pre-1.0** and outside the stable v1
+The reviewed source release is `@anvia/rsi` **0.4.0**. The package is **pre-1.0** and outside the stable v1
 boundary: option names, stored records, and defaults may change in minor releases. Pin an exact version in
 production and review upgrades deliberately. See [Releases](/packages/rsi/releases).
 :::
@@ -22,15 +22,17 @@ pnpm add @anvia/rsi @anvia/core zod
 ```
 
 Add a provider package such as `@anvia/openai` for the model the agent and the Coach use. The package is
-ESM-only and declares Node.js **>=22.16.0**; `@anvia/rsi/sqlite` uses Node's built-in `node:sqlite`.
+ESM-only and declares Node.js **>=22.16.0**. `@anvia/rsi/sqlite` uses Bun's built-in `bun:sqlite` on Bun or
+Node's built-in `node:sqlite` on Node.js, selected from the runtime with no configuration, so that subpath
+requires Bun 1.3.14 or newer or Node.js 22.16 or newer.
 
 | Peer | Range | Notes |
 | --- | --- | --- |
-| `@anvia/core` | Matching release (`workspace:^` in-repo; `1.27.0` reviewed) | Agents, observability, redaction, and `@anvia/core/evals`. |
+| `@anvia/core` | Matching release (`workspace:^` in-repo; `1.27.1` reviewed) | Agents, observability, redaction, and `@anvia/core/evals`. |
 | `zod` | `^4.6.7` | Harness, custom-surface, and Coach proposal schemas. |
 | `pg` | `^8.23.1` | Optional; required only by `@anvia/rsi/postgres`. |
-| `drizzle-orm` | `>=0.45.3 <1.0.0` | Optional; required only by `@anvia/rsi/drizzle`. |
-| `@prisma/client` | `>=7.10.0 <8.0.0` | Optional; required only by `@anvia/rsi/prisma`. |
+| `drizzle-orm` | `>=0.45.4 <1.0.0` | Optional; required only by `@anvia/rsi/drizzle`. |
+| `@prisma/client` | `>=7.10.1 <8.0.0` | Optional; required only by `@anvia/rsi/prisma`. |
 
 ## The loop
 
@@ -62,7 +64,7 @@ generate / stream          record runs, signals, feedback
 | Import | Purpose |
 | --- | --- |
 | `@anvia/rsi` | `defineEvolvableAgent`, `createRsi`, `createRsiAdmin`, stores, helpers, defaults, errors, and types. |
-| `@anvia/rsi/sqlite` | `SqliteRsiStore` over `node:sqlite`, kept separate so the root never imports `node:sqlite`. |
+| `@anvia/rsi/sqlite` | `SqliteRsiStore` over `bun:sqlite` or `node:sqlite`, kept separate so the root never loads a SQLite driver. |
 | `@anvia/rsi/postgres` | `PostgresRsiStore` over a `pg` pool or connection string, plus idempotent DDL. |
 | `@anvia/rsi/drizzle` | `DrizzleRsiStore` plus the `anviaRsiTables` schema you generate and migrate. |
 | `@anvia/rsi/prisma` | `PrismaRsiStore` plus the `prismaRsiSchema` models you migrate. |

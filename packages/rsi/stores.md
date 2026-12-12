@@ -22,11 +22,11 @@ import { createSqliteRsiStore } from '@anvia/rsi/sqlite'
 const store = createSqliteRsiStore({ path: './anvia-rsi.sqlite' })
 ```
 
-`path` is required and must not be blank; `:memory:` works for tests. The store opens `node:sqlite`, sets
+`path` is required and must not be blank; `:memory:` works for tests. The store opens `bun:sqlite` on Bun or `node:sqlite` on Node.js, chosen from the runtime with no configuration, sets
 `busy_timeout = 5000`, `journal_mode = WAL`, and `synchronous = FULL`, then creates or upgrades its tables at
 schema version **2** inside a transaction. Both `new SqliteRsiStore({ path })` and
-`createSqliteRsiStore({ path })` are supported. `node:sqlite` requires Node.js 22.16 or newer, which is why the
-subpath exists: the root never imports it.
+`createSqliteRsiStore({ path })` are supported. The SQLite runtime requires Bun 1.3.14 or newer or Node.js 22.16 or newer, which is why the
+subpath exists: the root never loads a SQLite driver.
 
 SQLite suits a single-host deployment where the refinement loop and the agent run in the same service. There is
 no read-only mode and no cross-process coordination beyond the database's own locking; a distributed lock held
