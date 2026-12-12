@@ -59,6 +59,14 @@ The lower cards help decide where to drill down:
 
 Model and service rows link to filtered traces. Tool health is a directional signal; open [Traces](/lens/observability/traces) and inspect the relevant observation trees when you need tool arguments, results, or error details.
 
+## Use Insights to prioritize investigation
+
+Lens v0.23.0 adds **Insights** beside Overview. Choose **24h**, **7d**, or **30d** to inspect detected evaluation regressions, tool loops, silent tool errors, token spikes, and error clusters. Filter by severity or pattern, then open a sample trace or the linked evaluation results to check the evidence.
+
+![Lens Insights showing detected patterns, sample traces, and investigation links](/images/lens/insights.png)
+
+The cards show affected and scanned trace counts, a description, and a suggested investigation. These are heuristic signals, not proof of causation or automatic fixes. **Investigate with AI (MCP)** helps hand the investigation to an assistant; workspace MCP access still has its own permissions and setup. See [MCP access](/lens/workspace/mcp-access).
+
 ## Refresh live activity
 
 Use the live control to refresh immediately or choose an automatic interval. Fast refresh is useful while verifying a new integration. For careful reading, choose Off to stop scheduled polling. This does not freeze relative time bounds: reloads and later requests resolve the range again.
@@ -71,9 +79,9 @@ Lens can calculate trace, span, duration, error, and token metrics without captu
 
 | To populate | Supply |
 | --- | --- |
-| Sessions | A stable `sessionId` on related traces. |
+| Threads (sessions) | A stable `sessionId` on related traces. |
 | Users | A stable `userId` on each relevant trace. |
 | Environment or release investigation | Explicit environment and immutable release values. |
 | Cost | Provider-reported cost or configured model pricing with token counts. |
 
-Add these values at the request boundary described in [Trace context](/lens/connect/anvia/trace-context). Use [Sessions](/lens/observability/sessions) for one conversation, [Users](/lens/observability/users) for activity across conversations, and [Costs](/lens/observability/costs) when model pricing needs correction.
+Add these values at the request boundary described in [Trace context](/lens/connect/anvia/trace-context). Use [Threads and sessions](/lens/observability/sessions) for one conversation, [Users](/lens/observability/users) for activity across conversations, and [Costs](/lens/observability/costs) when model pricing needs correction.

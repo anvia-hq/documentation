@@ -8,7 +8,9 @@ Use Lens when a log line can tell you that a request failed, but cannot explain 
 
 Lens server guides were fully reviewed on **2026-11-23** against [v0.20.0 source](https://github.com/anvia-hq/lens/tree/b06101f36392d4b1bab5a1b69a53d29e67fc22f5). The deployment and startup guidance was then checked against [v0.20.1 source](https://github.com/anvia-hq/lens/tree/2dc16cc7e1cf32e3b3bde365c7164bb704212a4c) (`2dc16cc7e1cf32e3b3bde365c7164bb704212a4c`). The [v0.20.1 release](https://github.com/anvia-hq/lens/releases/tag/v0.20.1), its successful release workflow, and both `0.20.1` image tags were verified separately; publication is not proof of your deployment’s health. Evaluation guidance was rechecked on **2026-11-28** against [v0.22.1 source](https://github.com/anvia-hq/lens/releases/tag/v0.22.1), which stores per-trial evaluation results; the remaining server guides have not been re-reviewed against v0.21 or v0.22.
 
-The SDK has an independent [reviewed baseline](/packages/compatibility-and-versioning): `@anvia/lens` source 1.3.2 at SDK revision `386b66ba`. The published 1.2.5 artifact was also checked for prompt APIs. A server review does not refresh the SDK inventory or establish compatibility with every package version.
+The screenshots and navigation guidance were refreshed on **2026-12-12** by building and running the clean Lens **v0.23.0** source at `340be9ca29aec5f0276b09905e43806d4c8a0719`. The captures use isolated databases and synthetic demo data at **2560 × 1440**, not production telemetry. The sidebar now labels session conversations **Threads** and evaluation suite executions **Experiments**; **Runs** under Observability is a separate runtime view. This UI review does not claim that every older server guide or deployment instruction was revalidated, or that v0.23.0 images were published.
+
+The SDK has an independent [reviewed baseline](/packages/compatibility-and-versioning): `@anvia/lens` source 1.3.3 at SDK revision `06582535`. The published 1.2.5 artifact was also checked for prompt APIs. A server review does not refresh the SDK inventory or establish compatibility with every package version.
 
 ## What Lens helps you answer
 

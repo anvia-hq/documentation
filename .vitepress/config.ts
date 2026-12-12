@@ -754,7 +754,7 @@ export default defineConfig({
                 { text: 'Trace reviews', link: '/lens/observability/traces/reviews' }
               ]
             },
-            { text: 'Sessions', link: '/lens/observability/sessions' },
+            { text: 'Threads and sessions', link: '/lens/observability/sessions' },
             { text: 'Users', link: '/lens/observability/users' },
             { text: 'Costs', link: '/lens/observability/costs' },
             {
@@ -845,7 +845,7 @@ export default defineConfig({
               ]
             },
             { text: 'Run evaluations', link: '/lens/evaluations/run-evaluations' },
-            { text: 'Evaluation runs', link: '/lens/evaluations/runs' },
+            { text: 'Experiments', link: '/lens/evaluations/runs' },
             { text: 'Results', link: '/lens/evaluations/results' },
             {
               text: 'Datasets',

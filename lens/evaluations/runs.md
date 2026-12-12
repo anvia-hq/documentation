@@ -1,8 +1,8 @@
 # Evaluation runs
 
-The Runs explorer shows one row for every evaluation suite execution. Use it to answer whether a suite finished, how much evidence it produced, and where its failures occurred.
+The **Experiments** explorer shows one row for every evaluation suite execution (an evaluation run). Use it to answer whether a suite finished, how much evidence it produced, and where its failures occurred.
 
-Open **Evaluations → Runs** after executing a suite. Search by run ID, suite, or release, then open a row for case-level evidence.
+Open **Evaluations → Experiments** after executing a suite. The **Runs** item under Observability is a separate runtime view. Search by run ID, suite, or release, then open a row for case-level evidence.
 
 ![Lens evaluation run detail with metrics and case results](/images/lens/evaluation-run.png)
 
