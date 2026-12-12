@@ -1,6 +1,6 @@
 # Responses and Chat
 
-`OpenAIClient` can create completion models backed by OpenAI's Responses API or Chat Completions API. The selection belongs to the model factory. `api` is optional and defaults to `'chat'`; pass `api: 'responses'` when the workflow needs the Responses surface.
+The callable `openai(modelId)` and `createOpenAI()(modelId)` default to Responses. Use `.chat(modelId)` or `.responses(modelId)` to choose explicitly. `OpenAIClient` can also create either model: its `completionModel({ modelId, api })` method keeps the original default of `'chat'`.
 
 ## Select the API per model
 

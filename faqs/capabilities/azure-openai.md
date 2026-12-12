@@ -4,23 +4,15 @@ Yes. `@anvia/azure` connects Anvia agents to Azure OpenAI and Azure AI Foundry e
 
 ```ts
 import { Agent } from '@anvia/core'
-import { AzureOpenAIClient } from '@anvia/azure'
-
-const client = new AzureOpenAIClient({
-  endpoint: process.env.AZURE_OPENAI_ENDPOINT!,
-  apiKey: process.env.AZURE_OPENAI_API_KEY!,
-})
+import { azure } from '@anvia/azure'
 
 const agent = new Agent({
   id: 'assistant',
-  model: client.completionModel({
-    modelId: process.env.AZURE_OPENAI_DEPLOYMENT!,
-    api: 'responses',
-  }),
+  model: azure(process.env.AZURE_OPENAI_DEPLOYMENT!),
 })
 ```
 
-`modelId` is your Azure deployment name. `endpoint` is the resource origin; use `baseUrl` instead for a full API URL, including a Foundry project endpoint. Chat Completions is the default API.
+The model ID is your Azure deployment name. The default `azure` provider reads `AZURE_OPENAI_ENDPOINT` (or `AZURE_OPENAI_BASE_URL`) and `AZURE_OPENAI_API_KEY`. It defaults to Responses; use `azure.chat(deployment)` for Chat Completions. For explicit configuration, use `createAzureOpenAI({ endpoint, apiKey })`, with `endpoint` as the resource origin or `baseUrl` as a full API URL. `AzureOpenAIClient.completionModel()` remains supported and defaults to Chat Completions.
 
 ## What does it support?
 
@@ -28,8 +20,8 @@ The client supports completion (Chat Completions or Responses), embeddings, imag
 
 ## Is it stable?
 
-`@anvia/azure` is pre-1.0 (`0.1.12`), while Core is a stable v1 package. Pin its version and review its [releases](/packages/azure/releases) before upgrading. It does not read credentials from environment variables, enumerate Azure deployments, or provide Azure Speech adapters.
+`@anvia/azure` is on the stable v1 line (reviewed source `1.1.0`). Pin its version and review its [releases](/packages/azure/releases) before upgrading. The default provider reads credentials from environment variables; the client class requires explicit configuration. The package does not enumerate Azure deployments or provide Azure Speech adapters.
 
 See the [Azure provider guide](/sdk/providers/azure), [configuration](/packages/azure/configuration), and [migration from `@anvia/openai`](/packages/azure/migration).
 
-Reviewed against Anvia SDK `7aa42c0a` on 2026-11-24.
+Reviewed against Anvia SDK `06582535` on 2026-12-12.

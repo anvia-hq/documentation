@@ -4,8 +4,8 @@
 
 | Capability | Support |
 | --- | --- |
-| Responses completion and streaming | Yes (`api: 'responses'`) |
-| Chat Completions and streaming | Yes (default) |
+| Responses completion and streaming | Yes (`azure(modelId)`, `api: 'responses'`) |
+| Chat Completions and streaming | Yes (`azure.chat(modelId)`, the default for `AzureOpenAIClient.completionModel()`) |
 | Local Anvia tools and tool choice | Yes |
 | Structured output | Where the deployment supports it |
 | Reasoning content | Where the deployment supports it |
@@ -13,10 +13,11 @@
 | Image generation, speech, transcription | Where the deployment supports them |
 | Model listing | Endpoint model list, as `azure-openai` |
 | API-key authentication | Yes |
-| Microsoft Entra token provider | Yes |
+| Microsoft Entra token provider | Yes, through `createAzureOpenAI` or `AzureOpenAIClient` |
 | Injected OpenAI SDK client | Yes |
 | Azure v1 endpoints (`/openai/v1/`) | Yes |
 | Foundry project endpoints | Yes, through `baseUrl` |
+| Decisions | Not included |
 
 Which APIs, tools, media options, and listing results work depends on your Azure endpoint and deployment. `listModels()` calls the endpoint's model listing API; it does not enumerate Azure Resource Manager deployments.
 
@@ -40,4 +41,4 @@ Completed tool calls remain validated by the shared parser. Final-only or encryp
 
 ## Not included
 
-The package does not implement AI SDK-style Azure file-ID prefix inference, hosted-tool helpers, Azure Speech or MAI adapters, deployment management, or automatic credential discovery from environment variables.
+The package does not implement AI SDK-style Azure file-ID prefix inference, hosted-tool helpers, Azure Speech or MAI adapters, deployment management, or a decision model factory. Only the default `azure` provider reads environment variables (`AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_BASE_URL`, and `AZURE_OPENAI_API_KEY`); `AzureOpenAIClient` reads none.

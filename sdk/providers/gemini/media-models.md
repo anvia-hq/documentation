@@ -2,11 +2,11 @@
 
 Image understanding belongs to a completion model. Image creation and audio transcription use separate model factories.
 
-## 1. Choose an image factory
+## 1. Choose an image API
 
-`imageGenerationModel({ api: 'generateContent', modelId })` uses Gemini `generateContent`.
+`gemini.image(modelId)` uses Gemini `generateContent` unless the model ID starts with `imagen-` or `models/imagen-`, in which case it uses Imagen `generateImages`. Pass `{ api: 'generateContent' }` or `{ api: 'generateImages' }` to choose explicitly.
 
-`imageGenerationModel({ api: 'generateImages', modelId })` uses Imagen `generateImages`.
+On `GeminiClient`, `imageGenerationModel({ api: 'generateContent', modelId })` uses Gemini `generateContent` and `imageGenerationModel({ api: 'generateImages', modelId })` uses Imagen `generateImages`.
 
 Both satisfy Anvia's `ImageGenerationModel`, but send different Google request shapes.
 
@@ -15,19 +15,9 @@ Both satisfy Anvia's `ImageGenerationModel`, but send different Google request s
 ```ts
 import { writeFile } from 'node:fs/promises'
 import { generateImage } from '@anvia/core/image-generation'
-import {
-  GEMINI_2_5_FLASH_IMAGE,
-  GeminiClient,
-} from '@anvia/gemini'
+import { GEMINI_2_5_FLASH_IMAGE, gemini } from '@anvia/gemini'
 
-const gemini = new GeminiClient({
-  apiKey: process.env.GEMINI_API_KEY!,
-})
-
-const imageModel = gemini.imageGenerationModel({
-    api: 'generateContent',
-    modelId: GEMINI_2_5_FLASH_IMAGE,
-})
+const imageModel = gemini.image(GEMINI_2_5_FLASH_IMAGE)
 
 const result = await generateImage({
     prompt: 'A minimal diagram of an agent calling two tools',
@@ -56,10 +46,7 @@ The adapter merges your `config` keys in and then writes its generated fields, s
 import { generateImage } from '@anvia/core/image-generation'
 import { IMAGEN_4_GENERATE } from '@anvia/gemini'
 
-const imagen = gemini.imageGenerationModel({
-  api: 'generateImages',
-  modelId: IMAGEN_4_GENERATE,
-})
+const imagen = gemini.image(IMAGEN_4_GENERATE, { api: 'generateImages' })
 
 const result = await generateImage({
     prompt: 'A clean editorial illustration of a retrieval pipeline',
@@ -84,9 +71,7 @@ Verify option names and supported aspect ratios (expressed through `width` and `
 import { readFile } from 'node:fs/promises'
 import { transcribe } from '@anvia/core/transcription'
 
-const transcriptionModel = gemini.transcriptionModel({
-    modelId: 'gemini-3.6-flash'
-})
+const transcriptionModel = gemini.transcription('gemini-3.6-flash')
 
 const transcript = await transcribe({
     audio: {

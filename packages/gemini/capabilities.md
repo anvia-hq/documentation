@@ -2,14 +2,16 @@
 
 `@anvia/gemini` supports both Gemini Developer API and Vertex AI through `@google/genai`.
 
-| Capability | Factory | Notes |
-| --- | --- | --- |
-| Completion | `completionModel()` | Streaming, tools, tool choice, image and document input, structured output, and reasoning. |
-| Embeddings | `embeddingModel()` | Task type, title, dimensions, and batching. |
-| Native Gemini images | `imageGenerationModel({ api: 'generateContent', modelId })` | Uses `generateContent` and inline image parts. |
-| Imagen images | `imageGenerationModel({ api: 'generateImages', modelId })` | Uses `generateImages`. |
-| Transcription | `transcriptionModel()` | Sends inline audio through `generateContent`. |
-| Model listing | `listModels()` | Normalizes Gemini model inventory. |
+| Capability | Callable provider | Class factory | Notes |
+| --- | --- | --- | --- |
+| Completion | `gemini(modelId)` | `completionModel()` | Streaming, tools, tool choice, image and document input, structured output, and reasoning. |
+| Embeddings | `gemini.embedding(modelId)` | `embeddingModel()` | Task type, title, dimensions, and batching. |
+| Native Gemini images | `gemini.image(modelId)` | `imageGenerationModel({ api: 'generateContent', modelId })` | Uses `generateContent` and inline image parts. |
+| Imagen images | `gemini.image(modelId)` | `imageGenerationModel({ api: 'generateImages', modelId })` | Uses `generateImages`. |
+| Transcription | `gemini.transcription(modelId)` | `transcriptionModel()` | Sends inline audio through `generateContent`. |
+| Model listing | `gemini.listModels()` | `listModels()` | Normalizes Gemini model inventory. |
+
+The callable methods exist on the default `gemini` provider and on providers created with `createGemini`. The class factories exist on `GeminiClient`.
 
 ## Completion
 

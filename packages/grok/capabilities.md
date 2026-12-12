@@ -4,8 +4,8 @@
 
 | Capability | Support |
 | --- | --- |
-| Responses completion and streaming | Yes (`api: 'responses'`) |
-| Chat Completions and streaming | Yes |
+| Responses completion and streaming | Yes. The default for `grok(...)`; select with `api: 'responses'` on `GrokClient` |
+| Chat Completions and streaming | Yes. The default for `GrokClient.completionModel()`; select with `grok.chat(...)` |
 | Local Anvia tools | Yes |
 | xAI provider tools | Responses only |
 | Image generation | Yes |
@@ -17,7 +17,7 @@
 
 ## Completion adapters
 
-Every completion model accepts `api: 'responses' | 'chat'`, defaulting to `'chat'` (Chat Completions). The handle created with `api: 'responses'` delegates normalized Responses behavior to the OpenAI adapter and adds Grok provider-tool and source normalization. The `api: 'chat'` handle delegates Chat Completions behavior but does not accept provider-executed tools; select Responses explicitly (`api: 'responses'`) when a workflow needs Grok provider tools.
+Every completion model is bound to one of two APIs, Responses or Chat Completions, and the default depends on how the model is created. Models from the callable provider (`grok(...)`, `createGrok()(...)`, `grok.responses(...)`) use the Responses API unless the options set `api: 'chat'`. Models from `GrokClient.completionModel(...)` default to Chat Completions. The handle created for Responses delegates normalized Responses behavior to the OpenAI adapter and adds Grok provider-tool and source normalization. The Chat Completions handle does not accept provider-executed tools; use the Responses API when a workflow needs Grok provider tools.
 
 Known Grok IDs expose context limits. Provider-specific request fields can pass through completion `providerOptions`.
 

@@ -31,18 +31,16 @@ Available provider guides cover:
 ## 2. Create models at a server boundary
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const openai = new OpenAIClient({
+const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-export const supportModel =
-  openai.completionModel({
-      modelId: 'gpt-5.6-sol',
-      api: "responses"
-  })
+export const supportModel = openai('gpt-5.6-sol')
 ```
+
+Calling the provider selects the Responses API; `openai.chat(modelId)` selects Chat Completions. Keep the `OpenAIClient` class when you prefer `completionModel({ modelId, api })`.
 
 The returned object satisfies Anvia's `CompletionModel`. Inject it into the runtime:
 
@@ -59,20 +57,15 @@ export const supportAgent = new Agent({
 })
 ```
 
-Keep provider clients, API keys, endpoints, and custom headers in server or worker code. Browsers should call application-owned routes.
+Keep provider factories, API keys, endpoints, and custom headers in server or worker code. Browsers should call application-owned routes.
 
 ## 3. Choose a capability before a brand
 
-A provider client may expose several independent contracts:
+A provider can expose several independent contracts:
 
 ```ts
-const chat = openai.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: 'responses',
-})
-const embeddings = openai.embeddingModel({
-    modelId: 'text-embedding-3-small'
-})
+const chat = openai.chat('gpt-5.6-sol')
+const embeddings = openai.embedding('text-embedding-3-small')
 ```
 
 A completion model cannot be used for embeddings merely because both come from one provider. It is normal to use different providers for conversation, retrieval, OCR, transcription, and evaluation.

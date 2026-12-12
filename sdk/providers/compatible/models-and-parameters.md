@@ -7,20 +7,34 @@ Model IDs and provider-specific parameters are part of the deployment contract. 
 Pass the exact identifier expected by the compatible endpoint:
 
 ```ts
-const model = compatible.completionModel({
-    modelId: 'provider/model-name',
-    api: 'chat',
+const model = provider('provider/model-name')
+```
+
+Model IDs are free-form strings. Use the exact identifier the endpoint expects, including gateway aliases, namespaced IDs, local names such as `qwen3:32b`, and newer releases. TypeScript accepting the string does not prove that the remote endpoint knows it.
+
+No context limit or reasoning control is applied by default. Declare them for the selected model:
+
+```ts
+const reasoningModel = provider.chat('qwen3:32b', {
+    contextLimits: { contextWindow: 64_000, maxOutputTokens: 8_192 },
+    controls: {
+        reasoningEffort: {
+            type: 'select',
+            label: 'Reasoning effort',
+            options: ['low', 'high'],
+        },
+    },
 })
 ```
 
-The model-name type recognizes known OpenAI IDs while allowing custom strings for gateway aliases, namespaced IDs, local models, and newer releases. TypeScript accepting the string does not prove that the remote endpoint knows it.
+To restrict model IDs to a reviewed set, pass the union as the generic, for example `createOpenAICompatible<'qwen3:32b' | 'llama4'>({ name, baseUrl })`.
 
 ## Treat listing as inventory
 
-When the endpoint implements `/models`, `listModels()` returns a normalized list:
+When the endpoint implements `/models`, `listModels()` returns a normalized list. A listing failure is a `ModelListingError` labeled with the provider `name`:
 
 ```ts
-const inventory = await compatible.listModels()
+const inventory = await provider.listModels()
 
 for (const available of inventory.data) {
   console.log(available.id)
@@ -75,6 +89,7 @@ Treat endpoint, adapter, and model as one unit:
 
 ```ts
 type CompatibleDeployment = {
+  name: string
   baseUrl: string
   api: 'chat' | 'responses'
   model: string

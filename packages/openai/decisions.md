@@ -1,11 +1,11 @@
 # OpenAI decisions
 
-`OpenAIClient.decisionModel()` supplies the provider-neutral `@anvia/core/decision` contract.
-Use it for bounded classification, independent labels, rubric scores, and probability checks.
-It calls the Decisions endpoint rather than completion or structured-output APIs.
+`openai.decision(modelId)` and `OpenAIClient.decisionModel()` supply the provider-neutral
+`@anvia/core/decision` contract. Use it for bounded classification, independent labels, rubric scores,
+and probability checks. It calls the Decisions endpoint rather than completion or structured-output APIs.
 
 ```ts anvia-check openai-decision-example
-import { OpenAIClient, GPT_6_LUNA } from '@anvia/openai'
+import { GPT_6_LUNA, OpenAIClient } from '@anvia/openai'
 import { choice, decide } from '@anvia/core/decision'
 
 export async function routeTicket(client: OpenAIClient, message: string) {
@@ -27,10 +27,13 @@ export async function routeTicket(client: OpenAIClient, message: string) {
 }
 ```
 
-Create the client with server-side credentials or inject an initialized OpenAI SDK client. The
-adapter ships with `openai@^7.45.0` as a dependency, so that is the effective floor. `GPT_6_LUNA` is the known decision-model constant;
-`OpenAIDecisionModelId` also accepts extensible string IDs. A type or constant does not guarantee
-model access for your account or a compatible endpoint.
+`openai.decision(GPT_6_LUNA)` returns the same handle from the default provider, which reads
+`OPENAI_API_KEY` when the model is created. Use `createOpenAI(options).decision(modelId)` for explicit
+credentials or an injected OpenAI SDK client, or the class form above when the application constructs
+and injects the client. The adapter ships with `openai@^7.72.0` as a dependency, so that is the
+effective floor. `GPT_6_LUNA` is the known decision-model constant; `OpenAIDecisionModelId` also
+accepts extensible string IDs. A type or constant does not guarantee model access for your account or
+a compatible endpoint.
 
 ## Mapping and limits
 

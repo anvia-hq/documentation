@@ -5,13 +5,9 @@ Choose a model when creating each adapter, then keep portable behavior on Anvia'
 ## Select models explicitly
 
 ```ts
-const completionModel = gemini.completionModel({
-    modelId: 'gemini-3.6-flash'
-})
+const completionModel = gemini('gemini-3.6-flash')
 
-const embeddingModel = gemini.embeddingModel({
-    modelId: 'gemini-embedding-001'
-})
+const embeddingModel = gemini.embedding('gemini-embedding-001')
 ```
 
 Known Gemini model IDs are included for editor autocomplete, while custom strings remain valid. This lets applications use newly released or deployment-specific model IDs without waiting for a package release.

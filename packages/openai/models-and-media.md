@@ -16,7 +16,7 @@ const openai = new OpenAIClient({ apiKey })
 
 const completion = openai.completionModel({
     modelId: 'gpt-5.6-sol',
-    api: "responses"
+    api: 'responses'
 })
 const embeddings = openai.embeddingModel({
     modelId: 'text-embedding-3-small'
@@ -31,6 +31,8 @@ const transcription = openai.transcriptionModel({
     modelId: WHISPER_1
 })
 ```
+
+The callable provider returns the same handles: `openai(modelId)`, `openai.embedding(modelId)`, `openai.image(modelId)`, `openai.speech(modelId)`, and `openai.transcription(modelId)`.
 
 Known model-name types provide autocomplete while `ModelId` still permits a custom string. A name being accepted by TypeScript does not prove that the configured endpoint serves it.
 

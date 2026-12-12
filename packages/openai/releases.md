@@ -1,6 +1,14 @@
 # Releases
 
-Reviewed source release: `1.4.2`. The entries below summarize the 1.x line and preserve notable v0 history.
+Reviewed source release: `1.5.0`. The entries below summarize the 1.x line and preserve notable v0 history.
+
+## Changes in 1.5.0
+
+Reviewed `1.4.3` → `1.5.0` against SDK source on 2026-12-12. Added callable provider factories while keeping `OpenAIClient` and the `openai` namespace exports. `openai(modelId)` is the default provider backed by `OPENAI_API_KEY` and optional `OPENAI_BASE_URL`; `createOpenAI(options)` takes explicit credentials or an injected OpenAI SDK client; `createOpenAICompatible(options)` targets OpenRouter, Ollama, LM Studio, and similar endpoints with a telemetry `name`, optional API key, free-form model IDs, and per-model or default capability overrides. `openai(...)` and `createOpenAI()(...)` default to the Responses API, while `OpenAIClient.completionModel()` and `createOpenAICompatible()` still default to Chat Completions. `OpenAIClient` also accepts a custom `fetch`. See [Get started](/packages/openai/get-started), [Compatible endpoints](/packages/openai/compatible-endpoints), and the [API reference](/packages/openai/api-reference).
+
+## Changes in 1.4.3
+
+Reviewed `1.4.2` → `1.4.3` against SDK source on 2026-12-12. Dependency-only: the `openai` SDK range moves to `^7.62.0` → `^7.72.0`. No adapter code changed.
 
 ## Changes in 1.4.2
 
@@ -20,12 +28,14 @@ Reviewed `1.3.1` → `1.3.7` against SDK source on 2026-11-04. Accepted repeated
 
 Reviewed `1.2.0` → `1.3.0` against SDK source on 2026-10-15. Added `OpenAIClient.decisionModel()`, `GPT_6_LUNA`, decision model types, native choice/score/check mappings, composed multi-label checks, and typed refusal handling. Requires OpenAI SDK 7.30.0 or newer. See [OpenAI decisions](/packages/openai/decisions).
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/provider-openai/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/provider-openai/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 ## Recent changes
 
 | Version | Type | Summary |
 | --- | --- | --- |
+| `1.5.0` | Minor | Added callable provider factories `openai`, `createOpenAI`, and `createOpenAICompatible`, defaulting the OpenAI providers to the Responses API, with `OpenAIClient` and namespace exports preserved and a custom `fetch` accepted by `OpenAIClient`. |
+| `1.4.3` | Patch | Updated upstream runtime dependencies within their current majors, including the OpenAI SDK to `^7.72.0`. |
 | `1.4.2` | Patch | Tagged Responses API `text_delta` events with their output item and content index so text from separate messages in one response stays in separate parts. |
 | `1.4.1` | Patch | Moved shared provider utilities to the internal `@anvia/core/internal/provider` subpath, split monolithic completion and decision modules, and guards against non-object provider responses in the embedding, image, and transcription adapters. |
 | `1.3.7` | Patch | Fixed continuation after a provider switch by replaying only provider-valid history; omitted foreign reasoning, thought signatures, and tool-call IDs where the target provider rejects them. |

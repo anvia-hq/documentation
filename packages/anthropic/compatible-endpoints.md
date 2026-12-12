@@ -1,17 +1,19 @@
 # Compatible endpoints
 
-Use `baseUrl` when a service exposes an Anthropic-compatible Messages API:
+Pass `baseUrl` to `createAnthropic` when a service exposes an Anthropic-compatible Messages API:
 
 ```ts
-const client = new AnthropicClient({
+import { createAnthropic } from '@anvia/anthropic'
+
+const provider = createAnthropic({
   apiKey: process.env.PROVIDER_API_KEY!,
   baseUrl: 'https://provider.example.com',
 })
 
-const model = client.completionModel({
-    modelId: 'provider/model-name'
-})
+const model = provider('provider/model-name')
 ```
+
+`ANTHROPIC_BASE_URL` points the default `anthropic` provider at the same kind of endpoint. `AnthropicClient({ apiKey, baseUrl })` followed by `completionModel({ modelId })` remains the class-based alternative.
 
 ## What compatibility must include
 
@@ -29,7 +31,7 @@ The adapter cannot repair an endpoint that only resembles the Messages API. Test
 
 ## Model listing is separate
 
-`AnthropicClient.listModels()` calls the configured client’s Models API. A compatible service may implement Messages but omit Models. Treat a listing failure separately from completion availability.
+`listModels()` on a provider created with `createAnthropic`, on `anthropic.listModels()`, and on `AnthropicClient` calls the configured client’s Models API. A compatible service may implement Messages but omit Models. Treat a listing failure separately from completion availability.
 
 ## Migration testing
 

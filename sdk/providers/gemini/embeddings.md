@@ -1,19 +1,14 @@
 # Embeddings
 
-Use `embeddingModel(...)` to create vectors for retrieval, semantic similarity, classification, clustering, and related workloads.
+Use `gemini.embedding(...)` to create vectors for retrieval, semantic similarity, classification, clustering, and related workloads. `embeddingModel(...)` on `GeminiClient` returns the same model.
 
 ```ts
-import { GeminiClient } from '@anvia/gemini'
+import { gemini } from '@anvia/gemini'
 
-const gemini = new GeminiClient({
-  apiKey: process.env.GEMINI_API_KEY!,
-})
-
-export const documentEmbeddings = gemini.embeddingModel({
-    modelId: 'gemini-embedding-001',
-    taskType: 'RETRIEVAL_DOCUMENT',
-    dimensions: 768,
-    maxBatchSize: 100
+export const documentEmbeddings = gemini.embedding('gemini-embedding-001', {
+  taskType: 'RETRIEVAL_DOCUMENT',
+  dimensions: 768,
+  maxBatchSize: 100
 })
 ```
 
@@ -37,16 +32,14 @@ The adapter preserves input order and returns one `{ document, vector }` result 
 For retrieval, configure separate model objects for indexed documents and search queries:
 
 ```ts
-const documentEmbeddings = gemini.embeddingModel({
-    modelId: 'gemini-embedding-001',
-    taskType: 'RETRIEVAL_DOCUMENT',
-    dimensions: 768
+const documentEmbeddings = gemini.embedding('gemini-embedding-001', {
+  taskType: 'RETRIEVAL_DOCUMENT',
+  dimensions: 768
 })
 
-const queryEmbeddings = gemini.embeddingModel({
-    modelId: 'gemini-embedding-001',
-    taskType: 'RETRIEVAL_QUERY',
-    dimensions: 768
+const queryEmbeddings = gemini.embedding('gemini-embedding-001', {
+  taskType: 'RETRIEVAL_QUERY',
+  dimensions: 768
 })
 ```
 

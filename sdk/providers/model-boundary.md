@@ -1,10 +1,10 @@
 # Model boundary
 
-Keep provider selection at one narrow application boundary. Clients create models; models satisfy Anvia capability contracts; workflows receive models as dependencies.
+Keep provider selection at one narrow application boundary. Provider factories create models; models satisfy Anvia capability contracts; workflows receive models as dependencies.
 
 ## 1. Assign clear ownership
 
-The provider client owns credentials, base URL, SDK transport, and vendor authentication.
+The provider factory owns credentials, base URL, SDK transport, and vendor authentication. The `create<Provider>()` functions take configuration explicitly; the default providers (`openai`, `anthropic`, `gemini`, `grok`, `mistral`, `azure`) read the provider's environment variables on first use.
 
 The model object owns one runtime capability and its provider request mapping.
 
@@ -18,8 +18,8 @@ Do not let prompts select credentials or hide provider switching inside model in
 
 ```ts
 import type { CompletionModel } from '@anvia/core'
-import { AnthropicClient } from '@anvia/anthropic'
-import { OpenAIClient } from '@anvia/openai'
+import { createAnthropic } from '@anvia/anthropic'
+import { createOpenAI } from '@anvia/openai'
 
 export type ModelTarget = 'openai' | 'anthropic'
 
@@ -27,27 +27,22 @@ export function createSupportModel(
   target: ModelTarget,
 ): CompletionModel {
   if (target === 'anthropic') {
-    const client = new AnthropicClient({
+    const anthropic = createAnthropic({
       apiKey: process.env.ANTHROPIC_API_KEY!,
     })
 
-    return client.completionModel({
-        modelId: 'claude-sonnet-5'
-    })
+    return anthropic('claude-sonnet-5')
   }
 
-  const client = new OpenAIClient({
+  const openai = createOpenAI({
     apiKey: process.env.OPENAI_API_KEY!,
   })
 
-  return client.completionModel({
-      modelId: 'gpt-5.6-sol',
-      api: "responses"
-  })
+  return openai('gpt-5.6-sol')
 }
 ```
 
-Callers that need only completion behavior should depend on `CompletionModel`, not a concrete provider class.
+Callers that need only completion behavior should depend on `CompletionModel`, not a concrete provider class. The `OpenAIClient` and `AnthropicClient` classes remain available when you need `completionModel({ modelId, api })` or an injected SDK client.
 
 The factories also accept `contextLimits`, an explicit `{ contextWindow, maxInputTokens, maxOutputTokens }` override resolved against each provider's built-in per-model limits table. The OpenAI, Anthropic, Gemini, and Grok factories also accept `controls`, which replaces the model-derived controls.
 

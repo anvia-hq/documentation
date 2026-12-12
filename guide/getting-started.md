@@ -18,10 +18,10 @@ export OPENAI_API_KEY=...
 
 ## 2. Create the model
 
-Provider clients are explicit dependencies. They receive credentials from your configuration layer and create models that satisfy Anvia's provider-neutral completion contract.
+Each provider package ships a callable provider. It receives credentials from your configuration layer and creates models that satisfy Anvia's provider-neutral completion contract.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const apiKey = process.env.OPENAI_API_KEY
 
@@ -29,14 +29,13 @@ if (!apiKey) {
   throw new Error('OPENAI_API_KEY is required')
 }
 
-const client = new OpenAIClient({ apiKey })
-const model = client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+const openai = createOpenAI({ apiKey })
+const model = openai('gpt-5.6-sol')
 ```
 
-Changing providers later only changes this construction step. The agent can continue depending on the same model interface.
+Calling the provider selects the Responses API. Use `openai.chat(modelId)` for Chat Completions. The package also exports a default `openai` provider that reads `OPENAI_API_KEY` and optional `OPENAI_BASE_URL` from the environment, so applications that manage configuration through environment variables can call `openai(modelId)` directly.
+
+Changing providers later only changes this construction step, because every provider package exports the same style of callable provider (`anthropic`, `gemini`, `grok`, `mistral`, `azure`). The agent can continue depending on the same model interface.
 
 ## 3. Verify one completion
 

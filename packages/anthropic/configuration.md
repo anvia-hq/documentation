@@ -1,11 +1,24 @@
 # Configuration
 
-Choose the client that matches the serving platform.
+Start with the default `anthropic` provider and environment variables. Use `createAnthropic`, `createAnthropicVertex`, or the `AnthropicClient` and `AnthropicVertexClient` classes when the application should supply credentials and transport explicitly.
+
+## Environment variables
+
+| Variable | Used by | Purpose |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | `anthropic`, `createAnthropic` | Required when `apiKey` and `client` are not supplied. |
+| `ANTHROPIC_BASE_URL` | `anthropic`, `createAnthropic` | Optional. Targets Anthropic or a compatible Messages endpoint. |
+
+Both values are trimmed, and a blank value counts as unset. `anthropic` reads them each time a model is created or `listModels()` runs and reuses its client while they are unchanged. `createAnthropic()` reads them once, when it is called. `AnthropicClient` reads neither.
 
 ## Anthropic API
 
 ```ts
-const anthropic = new AnthropicClient({
+import { anthropic, createAnthropic } from '@anvia/anthropic'
+
+const model = anthropic('claude-sonnet-5')
+
+const provider = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
   baseUrl: 'https://api.anthropic.com',
 })
@@ -13,22 +26,25 @@ const anthropic = new AnthropicClient({
 
 | Option | Purpose |
 | --- | --- |
-| `apiKey` | Required when `client` is absent. |
-| `baseUrl` | Targets Anthropic or a compatible Messages endpoint. |
-| `client` | Reuses an initialized official `Anthropic` SDK client. |
+| `apiKey` | Optional for `createAnthropic`, which falls back to `ANTHROPIC_API_KEY`. Required by `AnthropicClient` when `client` is absent. |
+| `baseUrl` | Optional for `createAnthropic`, which falls back to `ANTHROPIC_BASE_URL`. Targets Anthropic or a compatible Messages endpoint. |
+| `client` | Reuses an initialized official `Anthropic` SDK client. Cannot be combined with `apiKey` or `baseUrl`. |
 
 Inject an official client when custom timeouts, retries, transports, or headers should be configured at the SDK layer:
 
 ```ts
 import Anthropic from '@anthropic-ai/sdk'
+import { createAnthropic } from '@anvia/anthropic'
 
 const native = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
   timeout: 60_000,
 })
 
-const anthropic = new AnthropicClient({ client: native })
+const provider = createAnthropic({ client: native })
 ```
+
+The class-based form takes the same three options: `new AnthropicClient({ apiKey, baseUrl })` or `new AnthropicClient({ client: native })`, followed by `client.completionModel({ modelId })`.
 
 ## Completion options
 
@@ -42,10 +58,10 @@ A non-streaming `completion()` whose resolved `max_tokens` exceeds the threshold
 
 ## Vertex AI
 
-`AnthropicVertexClientOptions` extends the official Vertex SDK `ClientOptions`. It supports project, region, Google authentication, access tokens, and transport configuration. See [Vertex AI](/packages/anthropic/vertex-ai) for examples and deployment boundaries.
+`createAnthropicVertex` and `AnthropicVertexClient` take the same `AnthropicVertexClientOptions`, which extends the official Vertex SDK `ClientOptions`. It supports project, region, Google authentication, access tokens, and transport configuration. The options object is optional for `createAnthropicVertex` and required by the class. See [Vertex AI](/packages/anthropic/vertex-ai) for examples and deployment boundaries.
 
 ## Runtime and production
 
-The package is ESM, includes declarations, and should use a version compatible with its declared `@anvia/core` dependency range. It depends on the official Anthropic and Anthropic Vertex SDKs. Keep both clients server-side.
+The package is ESM, includes declarations, and should use a version compatible with its declared `@anvia/core` dependency range. It depends on the official Anthropic and Anthropic Vertex SDKs. Keep both the providers and the clients server-side.
 
 Set explicit model IDs in deployment configuration. Provider aliases can change behavior without a code change; dated IDs give more reproducible runs when the provider supports them.

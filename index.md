@@ -7,10 +7,9 @@ deployment.
 
 ```ts
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { openai } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
-const model = client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' })
+const model = openai('gpt-5.6-sol')
 
 const agent = new Agent({
   id: 'support',
@@ -21,6 +20,9 @@ const agent = new Agent({
 const response = await agent.generate({ prompt: 'How do I reset my password?' })
 if (response.type === 'response') console.log(response.output)
 ```
+
+The default `openai` provider reads `OPENAI_API_KEY` from the environment and uses the Responses API.
+Pass credentials explicitly with `createOpenAI({ apiKey })` when your application manages configuration itself.
 
 ## Start here
 

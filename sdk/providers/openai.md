@@ -1,30 +1,34 @@
 # OpenAI
 
-`@anvia/openai` turns OpenAI APIs into Anvia model contracts. Create the provider client once at the server boundary, choose the model capability the workflow needs, and pass that model into agents, completions, retrieval, or media pipelines.
+`@anvia/openai` turns OpenAI APIs into Anvia model contracts. Create the provider once at the server boundary, choose the model capability the workflow needs, and pass that model into agents, completions, retrieval, or media pipelines.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { openai } from '@anvia/openai'
 
-export const openai = new OpenAIClient({
-  apiKey: process.env.OPENAI_API_KEY!,
-})
+export const supportModel = openai('gpt-5.6-sol')
 ```
+
+The default `openai` provider reads `OPENAI_API_KEY` and the optional `OPENAI_BASE_URL` when the first model is created. `createOpenAI(options)` passes credentials or an injected OpenAI SDK client explicitly, and `OpenAIClient` remains supported as the class-based form. See [Setup](/sdk/providers/openai/setup).
 
 ## Choose a model
 
-Use `completionModel()` for agents, direct completions, tools, and structured output.
+Call the provider with a model ID, or use `openai.chat()` or `openai.responses()`, for agents, direct completions, tools, and structured output.
 
-Use `embeddingModel()` for retrieval and semantic search.
+Use `openai.embedding(modelId)` for retrieval and semantic search.
 
-Use `decisionModel()` for [typed decisions](/packages/openai/decisions), including classification, scoring, and probability checks.
+Use `openai.decision(modelId)` for [typed decisions](/packages/openai/decisions), including classification, scoring, and probability checks.
 
-Use `imageGenerationModel()`, `speechGenerationModel()`, and `transcriptionModel()` for their separate [media contracts](/sdk/providers/openai/media).
+Use `openai.image(modelId)`, `openai.speech(modelId)`, and `openai.transcription(modelId)` for their separate [media contracts](/sdk/providers/openai/media).
 
-Use `listModels()` for administrative [model inventory](/sdk/providers/openai/model-listing).
+Use `openai.listModels()` for administrative [model inventory](/sdk/providers/openai/model-listing).
 
-OpenAI completion models accept `api: 'responses' | 'chat'` on `completionModel({ modelId, api })`. `api` is optional and defaults to `'chat'` (Chat Completions); pass `'responses'` for the Responses API. `baseUrl` changes only the endpoint — it does not select the API. The differences are covered in [Responses and Chat](/sdk/providers/openai/responses-and-chat).
+`openai('gpt-5.6-sol')` uses the Responses API. Pass `api: 'chat'`, or call `openai.chat(modelId)`, for Chat Completions. The `OpenAIClient` factories take the same model IDs and expose the media factories as methods; its `completionModel({ modelId, api })` defaults to `'chat'`. `OPENAI_BASE_URL` or a `baseUrl` changes only the endpoint, not the API. The differences are covered in [Responses and Chat](/sdk/providers/openai/responses-and-chat).
 
 `gpt-6-astra` is in the known model list with context limits and `reasoningEffort` controls restricted to its documented set (`low`, `medium`, `high`, `xhigh`, `max`).
+
+## Compatible endpoints
+
+For OpenRouter, Ollama, LM Studio, DeepSeek, Groq, vLLM, and other services that implement the OpenAI API, use `createOpenAICompatible({ name, baseUrl, apiKey? })` from the same package. It defaults to Chat Completions, accepts keyless endpoints, and labels telemetry with `name`. See the [Compatible APIs guide](/sdk/providers/compatible).
 
 ## Continue a conversation across providers
 
@@ -40,7 +44,7 @@ Keep those boundaries visible in code. A provider model should be an injected de
 
 ## Start here
 
-1. [Install and configure the client](/sdk/providers/openai/setup).
+1. [Install and configure the provider](/sdk/providers/openai/setup).
 2. [Create a completion model](/sdk/providers/openai/completions) for an agent or direct request.
 3. Compare [Responses and Chat](/sdk/providers/openai/responses-and-chat).
 4. Add only the additional capability models the workflow uses.

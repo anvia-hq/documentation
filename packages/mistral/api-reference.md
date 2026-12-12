@@ -2,6 +2,42 @@
 
 Import every public symbol from `@anvia/mistral`. The package has no public subpath exports.
 
+## Callable provider
+
+The root exports `mistral`, `createMistral`, `MistralProvider`, `MistralProviderOptions`, `MistralDefaultProvider`, and the per-model option types.
+
+```ts
+import type { Mistral } from '@mistralai/mistralai'
+import type {
+  MistralCompletionModelHandle,
+  MistralCompletionModelId,
+  MistralCompletionModelOptions,
+  MistralEmbeddingModelHandle,
+  MistralEmbeddingModelId,
+  MistralEmbeddingModelOptions,
+  MistralOcrModelHandle,
+  MistralOcrModelId,
+} from '@anvia/mistral'
+import type { ModelList } from '@anvia/core/model-listing'
+
+type MistralProviderOptions =
+  | { apiKey?: string; baseUrl?: string; client?: never }
+  | { client: Mistral; apiKey?: never; baseUrl?: never }
+type MistralProviderCompletionModelOptions = Omit<MistralCompletionModelOptions, 'modelId'>
+type MistralProviderEmbeddingModelOptions = Omit<MistralEmbeddingModelOptions, 'modelId'>
+
+interface MistralProvider {
+  (modelId: MistralCompletionModelId, options?: MistralProviderCompletionModelOptions): MistralCompletionModelHandle
+  embedding(modelId: MistralEmbeddingModelId, options?: MistralProviderEmbeddingModelOptions): MistralEmbeddingModelHandle
+  ocr(modelId?: MistralOcrModelId): MistralOcrModelHandle
+  listModels(options?: { abortSignal?: AbortSignal }): Promise<ModelList>
+}
+
+declare function createMistral(options?: MistralProviderOptions): MistralProvider
+```
+
+`createMistral()` reads omitted credentials and endpoint from `MISTRAL_API_KEY` and `MISTRAL_BASE_URL` at construction. An injected SDK client cannot be combined with managed options. The default `mistral` reads those variables lazily and caches the underlying client until they change. Completion and embedding IDs are required; `.ocr()` defaults to `MISTRAL_OCR_LATEST`.
+
 ## Client and model factories
 
 ```ts
@@ -31,7 +67,7 @@ type MistralEmbeddingModelOptions = {
 type MistralOcrModelOptions = { modelId: MistralOcrModelId }
 ```
 
-All constructors and factories require one options object. Managed credentials and an injected Mistral SDK client are mutually exclusive. Model IDs are explicit; there are no factory defaults.
+The class constructor and class model factories require one options object. Managed credentials and an injected Mistral SDK client are mutually exclusive. Class model IDs are explicit.
 
 The completion and embedding factories return the Core `StreamingCompletionModel` and `EmbeddingModel` contracts. OCR returns a handle exposing `provider`, `modelId`, and `ocr()`.
 
@@ -59,4 +95,4 @@ function fromMistralChatStreamChunk(chunk: unknown): CompletionModelStreamEvent[
 
 Completion, embedding, and OCR IDs use exported `ModelId<Known...ModelId>` types. Known IDs provide autocomplete while other strings remain valid. `MISTRAL_OCR_LATEST` is also exported.
 
-The `mistral` namespace re-exports the same client, helpers, constants, and public types. It has no state of its own.
+The callable `mistral` export also preserves the same client, helpers, constants, and public types as namespace members. `MistralDefaultProvider` describes that combined callable and namespace surface.

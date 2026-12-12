@@ -1,8 +1,47 @@
 # Configuration
 
-Configure `AzureOpenAIClient` once, then create capability-specific model objects. Pass credentials and the endpoint explicitly; the adapter does not read environment variables for you.
+Configure one provider at the server boundary, then create capability-specific model objects. The callable provider is the default form; `AzureOpenAIClient` accepts the same endpoint and credential options.
+
+## Callable provider options
+
+`azure(modelId, options?)` reads its connection settings from the environment the first time a model is created, and rebuilds its client when either variable changes:
+
+| Variable | Purpose |
+| --- | --- |
+| `AZURE_OPENAI_ENDPOINT` | Resource origin. Used first. |
+| `AZURE_OPENAI_BASE_URL` | Full API URL. Used only when `AZURE_OPENAI_ENDPOINT` is unset. |
+| `AZURE_OPENAI_API_KEY` | Required. Throws when missing. |
+
+The default provider cannot take a Microsoft Entra token provider. Use `createAzureOpenAI` for that.
+
+`createAzureOpenAI(options)` creates a separate callable provider and validates its options when called:
+
+| Option | Purpose |
+| --- | --- |
+| `endpoint` | Azure resource origin, such as `https://example.openai.azure.com`. The client appends `/openai/v1/`. |
+| `baseUrl` | Full API URL or gateway, including Foundry project endpoints. Exactly one of `endpoint` or `baseUrl`; falls back to the environment variables above when both are omitted. |
+| `apiKey` | Azure API key. Falls back to `AZURE_OPENAI_API_KEY` when omitted. |
+| `azureADTokenProvider` | Asynchronous function returning a Microsoft Entra bearer token. Exactly one of `apiKey` or `azureADTokenProvider`. |
+| `headers` | Default SDK headers for the managed client. |
+| `fetch` | Custom `fetch` for the managed client. |
+| `client` | Reuses an initialized official OpenAI SDK client. Cannot be combined with any option above. |
+
+```ts
+import { createAzureOpenAI } from '@anvia/azure'
+
+const azure = createAzureOpenAI({
+  endpoint: process.env.AZURE_OPENAI_ENDPOINT!,
+  apiKey: process.env.AZURE_OPENAI_API_KEY!,
+})
+
+const model = azure('my-chat-deployment')
+```
+
+`createAzureOpenAI` throws when both or neither of `endpoint` and `baseUrl` is given, or when both `apiKey` and `azureADTokenProvider` are given (`createAzureOpenAI requires exactly one of ...`). When neither option of a pair is given, the environment supplies it: the endpoint variables above, then `AZURE_OPENAI_API_KEY`. An injected `client` combined with a managed option throws `createAzureOpenAI cannot combine client with <option>.`
 
 ## Client options
+
+`AzureOpenAIClient` takes the same options, requires `endpoint` or `baseUrl` and `apiKey` or `azureADTokenProvider` explicitly, and does not read environment variables:
 
 | Option | Purpose |
 | --- | --- |
@@ -31,7 +70,9 @@ The managed client uses the Azure v1 API, so no `api-version` query parameter is
 ## Resource endpoint with an API key
 
 ```ts
-const client = new AzureOpenAIClient({
+import { createAzureOpenAI } from '@anvia/azure'
+
+const azure = createAzureOpenAI({
   endpoint: 'https://example.openai.azure.com',
   apiKey: process.env.AZURE_OPENAI_API_KEY!,
 })
@@ -40,7 +81,7 @@ const client = new AzureOpenAIClient({
 Azure OpenAI resource domains and `services.ai.azure.com` resource domains can both be used. For a complete API URL or a gateway, use `baseUrl`:
 
 ```ts
-const client = new AzureOpenAIClient({
+const foundry = createAzureOpenAI({
   baseUrl: 'https://example.services.ai.azure.com/openai/v1/',
   apiKey: process.env.AZURE_OPENAI_API_KEY!,
 })
@@ -52,8 +93,9 @@ Pass an asynchronous token provider instead of `apiKey`. Install `@azure/identit
 
 ```ts
 import { DefaultAzureCredential, getBearerTokenProvider } from '@azure/identity'
+import { createAzureOpenAI } from '@anvia/azure'
 
-const client = new AzureOpenAIClient({
+const azure = createAzureOpenAI({
   endpoint: process.env.AZURE_OPENAI_ENDPOINT!,
   azureADTokenProvider: getBearerTokenProvider(
     new DefaultAzureCredential(),
@@ -69,7 +111,7 @@ The token provider is called for each request and owns token caching and refresh
 Use the full project URL and the project token scope:
 
 ```ts
-const projectClient = new AzureOpenAIClient({
+const projectAzure = createAzureOpenAI({
   baseUrl: 'https://example.services.ai.azure.com/api/projects/demo/openai/v1/',
   azureADTokenProvider: getBearerTokenProvider(
     new DefaultAzureCredential(),
@@ -82,23 +124,23 @@ Select the scope required by the endpoint you call.
 
 ## Deployments and models
 
+The callable provider and the client class return the same handles. The examples use `createAzureOpenAI`; replace `azure` with an `AzureOpenAIClient` instance to use the class factories:
+
 ```ts
-const chat = client.completionModel({ modelId: 'my-chat-deployment' })
-const responses = client.completionModel({ modelId: 'my-chat-deployment', api: 'responses' })
-const embeddings = client.embeddingModel({ modelId: 'my-embedding-deployment' })
-const images = client.imageGenerationModel({ modelId: 'my-image-deployment' })
-const speech = client.speechGenerationModel({ modelId: 'my-speech-deployment' })
-const transcription = client.transcriptionModel({ modelId: 'my-transcription-deployment' })
+const responses = azure('my-chat-deployment')
+const chat = azure.chat('my-chat-deployment')
+const embeddings = azure.embedding('my-embedding-deployment')
+const images = azure.image('my-image-deployment')
+const speech = azure.speech('my-speech-deployment')
+const transcription = azure.transcription('my-transcription-deployment')
 ```
 
-Use deployment names as `modelId`. `api` is optional and defaults to Chat Completions.
+Use deployment names as `modelId`. `azure(...)` defaults to the Responses API; `AzureOpenAIClient.completionModel()` defaults to Chat Completions.
 
 Known OpenAI model names retain their inferred reasoning controls and context limits. For a custom deployment name, declare them yourself and match them to the deployed model:
 
 ```ts
-const model = client.completionModel({
-  modelId: 'production-reasoning',
-  api: 'responses',
+const model = azure('production-reasoning', {
   contextLimits: { contextWindow: 128_000, maxOutputTokens: 16_000 },
   controls: {
     reasoningEffort: {
@@ -114,12 +156,13 @@ For DALL-E deployments with a custom name, pass `providerOptions: { response_for
 
 ## Injected SDK clients and versioned endpoints
 
-For older Azure APIs that require `api-version`, inject the OpenAI SDK's Azure client:
+For older Azure APIs that require `api-version`, inject the OpenAI SDK's Azure client. The option names differ intentionally: Anvia uses `baseUrl`, while the OpenAI SDK uses `baseURL`.
 
 ```ts
 import { AzureOpenAI } from 'openai'
+import { createAzureOpenAI } from '@anvia/azure'
 
-const client = new AzureOpenAIClient({
+const azure = createAzureOpenAI({
   client: new AzureOpenAI({
     baseURL: `${process.env.AZURE_OPENAI_ENDPOINT!}/openai`,
     apiKey: process.env.AZURE_OPENAI_API_KEY!,
@@ -128,7 +171,7 @@ const client = new AzureOpenAIClient({
 })
 ```
 
-Install `openai` separately when importing the SDK directly, and choose an API version supported by the operations you use. An injected client owns endpoint, authentication, headers, transport, and retries; combining `client` with managed configuration is rejected with `AzureOpenAIClient cannot combine client with <option>.`
+Pass the same `client` to `new AzureOpenAIClient({ client })` for the class form. Install `openai` separately when importing the SDK directly, and choose an API version supported by the operations you use. An injected client owns endpoint, authentication, headers, transport, and retries; combining `client` with managed configuration is rejected with `createAzureOpenAI cannot combine client with <option>.` or `AzureOpenAIClient cannot combine client with <option>.`
 
 ## Live test
 

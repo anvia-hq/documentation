@@ -13,14 +13,14 @@
 | Reasoning content and usage | Normalized when returned |
 | Normalized `temperature` | Rejected with a capability error (1.4.2+) |
 | Forced tool choice (`toolChoice: 'required'` or a named tool) | Rejected with a capability error for `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-1`/`5-2`, and `claude-mythos-5-1`/`5-2` (1.4.3+); other models accept it |
-| Model listing | Anthropic API client only |
-| Vertex AI | Dedicated `AnthropicVertexClient` |
+| Model listing | Anthropic API only, through `anthropic.listModels()` and `AnthropicClient` |
+| Vertex AI | `createAnthropicVertex` and `AnthropicVertexClient` |
 | Embeddings | Not implemented |
 | Image/audio generation or transcription | Not implemented |
 
 ## Completion behavior
 
-The completion handles returned by `AnthropicClient` and `AnthropicVertexClient` map Anvia history, documents, tools, tool choice, multimodal message parts, usage, and streaming events to Anthropic Messages.
+The completion handles returned by `anthropic(...)`, `createAnthropic(...)`, `createAnthropicVertex(...)`, `AnthropicClient`, and `AnthropicVertexClient` map Anvia history, documents, tools, tool choice, multimodal message parts, usage, and streaming events to Anthropic Messages.
 Document input is limited to image and PDF files; other file media types are rejected. Image and file parts are supported in user messages and tool results but rejected in assistant history.
 
 Known Claude IDs expose model-aware context information. Custom model strings remain accepted for compatible services, but no context metadata is inferred for unknown IDs.
@@ -39,4 +39,4 @@ The package does not adapt Anthropic administration, batches, files, prompt cach
 
 ## Failure behavior
 
-SDK and provider errors propagate from completion calls and streams. The adapter rejects malformed response shapes rather than manufacturing missing content. Model-listing errors from `AnthropicClient` are wrapped in `ModelListingError`; Vertex does not offer model listing through this client.
+SDK and provider errors propagate from completion calls and streams. The adapter rejects malformed response shapes rather than manufacturing missing content. Model-listing errors from `anthropic.listModels()` and `AnthropicClient` are wrapped in `ModelListingError`; the Vertex provider and client do not offer model listing.

@@ -3,11 +3,11 @@
 xAI provider tools run on xAI infrastructure. They are configurations, not local `execute` functions.
 
 ```ts
-import { tools as grokTools } from '@anvia/grok'
+import { grok, tools as grokTools } from '@anvia/grok'
 
 const agent = new Agent({
   id: 'researcher',
-  model: grok.completionModel({ modelId: 'grok-4.5', api: 'responses' }),
+  model: grok('grok-4.5'),
   tools: [localDatabaseTool, grokTools.webSearch({ allowedDomains: ['x.ai'] }), grokTools.xSearch({ allowedHandles: ['xai'] }), grokTools.codeInterpreter()],
 })
 ```
@@ -54,7 +54,7 @@ request trace summary.
 
 ## Operational controls
 
-- Provider tools require the Responses adapter.
+- Provider tools require the Responses API, which `grok(...)` uses by default. With `GrokClient`, pass `api: 'responses'` to `completionModel()`.
 - Restrict search sources and MCP tools to what the use case needs.
 - Authorize remote resources independently of model selection.
 - Bound `max_turns` and request cancellation.
