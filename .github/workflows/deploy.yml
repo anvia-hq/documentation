@@ -124,15 +124,22 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
       - name: Install SDK validation dependencies
         working-directory: anvia-source
-        run: pnpm install --frozen-lockfile
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: bun install --frozen-lockfile
 
       - name: Build Core and OTel for SDK workspace imports
         working-directory: anvia-source
         run: |
-          pnpm --filter @anvia/core build
-          pnpm --filter @anvia/otel build
+          bun --filter @anvia/core build
+          bun --filter @anvia/otel build
 
       - name: Check SDK exports, snippets, and offline runtime examples
         run: pnpm sdk:check

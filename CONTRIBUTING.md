@@ -73,9 +73,15 @@ State what Anvia provides and what remains application-owned. Authentication, au
 
 ## SDK validation
 
-Keep an Anvia source checkout beside this repository, or set `ANVIA_REPO` to its absolute path. Install that checkout's dependencies, then run:
+Keep an Anvia source checkout beside this repository, or set `ANVIA_REPO` to its absolute path. That repository is a Bun workspace: install its dependencies with Bun 1.4.4 and build Core and OTel before running the checks:
 
 ```sh
+# Run inside the Anvia source checkout.
+bun install --frozen-lockfile
+bun --filter @anvia/core build
+bun --filter @anvia/otel build
+
+# Run from this repository.
 pnpm sdk:check
 # For a checkout in another location:
 ANVIA_REPO=/path/to/anvia pnpm sdk:check

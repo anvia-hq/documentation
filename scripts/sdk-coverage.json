@@ -1,5 +1,5 @@
 {
-  "reviewedSdkRevision": "a778f7f44bef2474d13c2ee227f44301471fa5d4",
+  "reviewedSdkRevision": "065825350d1eacc0d03aa6c8c87f34c2786d3252",
   "entries": [
     {
       "module": "@anvia/cli",
@@ -187,15 +187,15 @@
       "module": "@anvia/extensions",
       "guide": "packages/extensions/get-started.md",
       "reference": "packages/extensions/api-reference.md",
-      "exportCount": 212,
-      "exportNamesHash": "6a93c67b043073f808463b2a3724bc6b41f81357561ea88c429734cc94bc034a"
+      "exportCount": 254,
+      "exportNamesHash": "002fb3337f4b08664d2a291d21bf48d610e76f84387d048933c35a81e736f521"
     },
     {
       "module": "@anvia/extensions/tools",
       "guide": "packages/extensions/toolkits.md",
       "reference": "packages/extensions/api-reference.md",
-      "exportCount": 162,
-      "exportNamesHash": "ed158f6bc56b304d3030ba482be74f1efea045427ad401cb7b01247bd49d6673"
+      "exportCount": 204,
+      "exportNamesHash": "72db4127e530d4193ed05734f7d14b8bd3c586b2d3c19ecc5173fbbc6119a560"
     },
     {
       "module": "@anvia/extensions/tools/web-search",
@@ -390,36 +390,36 @@
       "module": "@anvia/anthropic",
       "guide": "packages/anthropic/get-started.md",
       "reference": "packages/anthropic/api-reference.md",
-      "exportCount": 20,
-      "exportNamesHash": "a45aaf9481839f9972ba9ab7061a8b6abb20cbfa03a8b12f0cc0e22ac87ac59f"
+      "exportCount": 27,
+      "exportNamesHash": "698ac427b3158487f236aed6c1944cf40af4011f0197a798b4111024987af6ce"
     },
     {
       "module": "@anvia/gemini",
       "guide": "packages/gemini/get-started.md",
       "reference": "packages/gemini/api-reference.md",
-      "exportCount": 31,
-      "exportNamesHash": "dbbaebc417f051ee304e5f4a2ea4d93f4b3f2a648601cd43a87eb8900c5fdba4"
+      "exportCount": 38,
+      "exportNamesHash": "0b7c93a973ac230f38c308b1d0e33f88bca1aea94359a75d0fd72eded630b63e"
     },
     {
       "module": "@anvia/grok",
       "guide": "packages/grok/get-started.md",
       "reference": "packages/grok/api-reference.md",
-      "exportCount": 40,
-      "exportNamesHash": "3e1d61c4a463e49f5f287a3bb8976bc65b95cece382505f8b77446845f35e670"
+      "exportCount": 46,
+      "exportNamesHash": "850ec224add086cb50d29efe5b29dbc95f3f1a3bc459540a095e557b4e252f2c"
     },
     {
       "module": "@anvia/mistral",
       "guide": "packages/mistral/get-started.md",
       "reference": "packages/mistral/api-reference.md",
-      "exportCount": 25,
-      "exportNamesHash": "e91d6e4a2dea95b5932b7434773a2cee8cc32ff3a1844e74e7b5abefd729f7cc"
+      "exportCount": 31,
+      "exportNamesHash": "793d2a75930d6031822402768eda13329c86e930825fc5625a080fdfda61dbb4"
     },
     {
       "module": "@anvia/openai",
       "guide": "packages/openai/get-started.md",
       "reference": "packages/openai/api-reference.md",
-      "exportCount": 45,
-      "exportNamesHash": "ae8ba857be1de33f1db9bf980bd37d9e9489b2ee918c73edc67f0639c00dfa92"
+      "exportCount": 57,
+      "exportNamesHash": "9f588b1f2c7f13f4043f8439b39c83cf8a04d7cd889875f30bbae5ac38432db1"
     },
     {
       "module": "@anvia/react",
@@ -586,8 +586,8 @@
       "module": "@anvia/azure",
       "guide": "sdk/providers/azure/setup.md",
       "reference": "packages/azure/api-reference.md",
-      "exportCount": 14,
-      "exportNamesHash": "f0040995a585bcdd2bca11d83e0ccb938f9f715c6047b7ab4d4e09ba36aa736a"
+      "exportCount": 21,
+      "exportNamesHash": "03898fcaae8f2fcc060c99a9ceea7c9950e7405479cc7fc089595b2749d3880c"
     },
     {
       "module": "@anvia/client/durable",
@@ -805,6 +805,48 @@
       "reference": "packages/extensions/api-reference.md",
       "exportCount": 3,
       "exportNamesHash": "efeee80f76767ecae28199859357187ab7c7a67dc6cbd58e5557e65a6eb71759"
+    },
+    {
+      "module": "@anvia/extensions/tools/arxiv",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 5,
+      "exportNamesHash": "0ca4c7f7baf51173c7eaa1383c24891c687c8c72fc33bbd13313c88f215e4337"
+    },
+    {
+      "module": "@anvia/extensions/tools/wikipedia",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 3,
+      "exportNamesHash": "c54fb62d3cc42d982e50abf9327c464832e99d9ed9d55471983a74430326cc7a"
+    },
+    {
+      "module": "@anvia/extensions/tools/youtube",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 10,
+      "exportNamesHash": "5954e7d440350f097c6df7ff03cd3d2448642d2825be26ab6e6aae44081c30e8"
+    },
+    {
+      "module": "@anvia/extensions/tools/weather",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 8,
+      "exportNamesHash": "69ceae0729c957e31c1a65291ebf6acb2fe9d3a0d6083635abe8ae31936e6591"
+    },
+    {
+      "module": "@anvia/extensions/tools/code-mode",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 16,
+      "exportNamesHash": "9fac6515405186a9dff6a5191dc8a39fc0a5f9f68a574b23533d8aa23f7a1495"
+    },
+    {
+      "module": "@anvia/extensions/tools/code-mode/quickjs",
+      "guide": "packages/extensions/toolkits.md",
+      "reference": "packages/extensions/api-reference.md",
+      "exportCount": 2,
+      "exportNamesHash": "675dac39d00d00f25c408d6c3bb567b57ef709f8bad6cab8461496f4a8c79b3f"
     },
     {
       "module": "@anvia/rsi",
