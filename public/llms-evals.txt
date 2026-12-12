@@ -1,6 +1,6 @@
 # Anvia Evaluations and Observability
 
-> Current stable v1 context for tracing, runtime scoring, evaluation suites, datasets, and release gates. Reviewed 2026-11-28 against Anvia SDK `386b66ba` (`@anvia/core` 1.25.1, `@anvia/lens` 1.3.2) and Lens server v0.22.1.
+> Current stable v1 context for tracing, runtime scoring, evaluation suites, datasets, and release gates. Reviewed 2026-12-12 against Anvia SDK `06582535` (`@anvia/core` 1.27.1, `@anvia/lens` 1.3.3) and Lens server v0.22.1.
 
 Use unit and integration tests for deterministic code. Use evaluations for model behavior whose
 wording or reasoning can vary. Observability explains runtime activity; it is not application state.

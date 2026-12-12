@@ -1,6 +1,14 @@
 # Releases
 
-Reviewed source release: `1.2.1`. The entries below preserve notable v0 history.
+Reviewed source release: `1.3.1`. The entries below preserve notable v0 history.
+
+## Changes in 1.3.1
+
+Reviewed `1.3.0` → `1.3.1` against SDK source on 2026-12-12. Refreshes upstream runtime dependencies within their current major versions, including `redis` 6.4. No Anvia API changed.
+
+## Changes in 1.3.0
+
+Reviewed `1.2.1` → `1.3.0` against SDK source on 2026-12-12. Part of the RAG developer-experience release: bundled vector stores gain `delete({ documentIds })`, and their adapter clients gain `[Symbol.asyncDispose]()`. See [vector stores](/sdk/knowledges/vector-stores).
 
 Reviewed `1.1.5` → `1.2.0` against SDK source on 2026-11-04. Added `ne`, `in` over tag fields, `gte`/`lte` over numeric fields, and n-ary `and`/`or`; undeclared fields and incompatible range/tag combinations are rejected. See [search and filters](/packages/redis/search-and-filters).
 

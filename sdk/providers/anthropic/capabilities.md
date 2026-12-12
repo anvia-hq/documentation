@@ -1,6 +1,6 @@
 # Anthropic capabilities
 
-The completion handle returned by `completionModel({ modelId })` maps normalized messages, tools, media, and streams to the Anthropic Messages API.
+The completion handle returned by `anthropic(modelId)` or `completionModel({ modelId })` maps normalized messages, tools, media, and streams to the Anthropic Messages API.
 
 It declares text completion, streaming, tools, tool choice, image input, file-document input, multimodal tool results, and reasoning content. It does not declare Core output schemas or provider-executed tools.
 

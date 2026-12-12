@@ -1,7 +1,7 @@
 # Anvia Agents, Tools, and MCP
 
-> Current stable v1 implementation context for coding agents. Updated 2026-11-28; reviewed against
-> Anvia SDK `bb93ed32` (`@anvia/core` 1.25.1, `@anvia/extensions` 0.3.0, `@anvia/cli` 1.6.0).
+> Current stable v1 implementation context for coding agents. Updated 2026-12-12; reviewed against
+> Anvia SDK `06582535` (`@anvia/core` 1.27.1, `@anvia/extensions` 0.8.0, `@anvia/cli` 1.9.0).
 
 Anvia is a provider-neutral TypeScript runtime. The host application owns authentication,
 authorization, tenant scope, business services, persistence policy, deployment, and the response
@@ -15,10 +15,10 @@ pnpm add @anvia/core @anvia/openai zod
 
 ```ts
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
-const model = client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' })
+const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
+const model = openai('gpt-5.6-sol')
 
 const agent = new Agent({
   id: 'support',
@@ -39,7 +39,7 @@ are not part of the v1 public surface.
 
 ## Models
 
-Create models from a provider client with `client.completionModel({ modelId, ... })`. Factories accept
+Create models from a provider factory with `provider(modelId, options?)`. Every provider package exports one: `createOpenAI()`, `createAnthropic()`, `createGemini()`, `createGrok()`, `createMistral()`, and `createAzureOpenAI()`, each alongside a named default provider that reads the matching environment variables (`openai`, `anthropic`, `gemini`, `grok`, `mistral`, `azure`). Calling a provider defaults to the Responses API where the vendor has one (`openai`, `grok`, `azure`); use `.chat(modelId)` for Chat Completions. The `<Provider>Client` classes remain available for `completionModel({ modelId, api })`. For third-party OpenAI-compatible servers, `createOpenAICompatible({ name, baseUrl, apiKey? })` returns a callable provider defaulting to Chat Completions. Factories accept
 `contextLimits` (`{ contextWindow, maxInputTokens, maxOutputTokens }`) to override the built-in limits
 table, which custom or newly released model IDs need for context accounting. Reasoning-capable models
 advertise typed controls on `model.controls`; pass values per call, for example
@@ -108,8 +108,9 @@ handlers run in order per event, and a throw fails the run and skips later handl
 
 ## Ready-made extensions (pre-1.0)
 
-`@anvia/extensions` 0.6.0 ships toolkits, wrappers, guardrails, middleware, and hooks on subpaths.
-Most subpaths use Node built-ins (Node 20.3+). It is outside the stable v1 boundary.
+`@anvia/extensions` 0.8.0 ships toolkits, wrappers, guardrails, middleware, and hooks on subpaths.
+Recent toolkits cover arXiv papers, Wikipedia, YouTube metadata, weather and geocoding, and a Code Mode
+that runs TypeScript over MCP servers and tools in an isolated executor. Most subpaths use Node built-ins (Node 20.3+). It is outside the stable v1 boundary.
 
 ```ts
 import { Agent } from '@anvia/core'

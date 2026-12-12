@@ -2,20 +2,20 @@
 
 Treat the Anthropic adapter as the model boundary. The application still owns credentials, model policy, authorization, retries, observability, and user-facing error handling.
 
-## Create clients at a stable boundary
+## Create providers at a stable boundary
 
-Create one client per runtime boundary or request scope. Avoid constructing a new SDK client inside every prompt, and avoid exporting a mutable client that carries user-specific state.
+Create one provider per runtime boundary or request scope, or use the default `anthropic` provider, which builds its client on first use and reuses it while `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL` are unchanged. Avoid constructing a new provider inside every prompt, and avoid exporting a mutable client that carries user-specific state.
 
 ```ts
-import { AnthropicClient } from '@anvia/anthropic'
+import { createAnthropic } from '@anvia/anthropic'
 
-const anthropic = new AnthropicClient({
+const provider = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
 })
 
-export const supportModel = anthropic.completionModel({
-    modelId: process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-5'
-})
+export const supportModel = provider(
+    process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-5'
+)
 ```
 
 Validate required environment variables at startup. Keep model selection in configuration so a rollout or rollback does not require rewriting agents.

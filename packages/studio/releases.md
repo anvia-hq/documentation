@@ -1,7 +1,15 @@
 # Releases
 
-The reviewed source release is `@anvia/studio` **1.9.0**. The entries below summarize recent v1
+The reviewed source release is `@anvia/studio` **1.10.0**. The entries below summarize recent v1
 changes and preserve notable v0 Studio milestones.
+
+## Changes in 1.10.0
+
+Reviewed `1.9.1` → `1.10.0` against SDK source on 2026-12-12. SQLite storage now also runs on Bun. The built-in SQLite store behind `createSqliteSessionStore()` picks `bun:sqlite` when it runs under Bun and `node:sqlite` on Node.js, with no configuration, and no option is Bun-specific. It needs Bun 1.3.14 or newer, or on Node.js a release that provides `node:sqlite` without a flag (22.13 or newer on the 22 line, 23.4 or newer on the 23 line, or 24). Store options, the `anvia_studio_*` tables, and the store contracts are unchanged. The SDK's Bun compatibility suite covers the SQLite session store. This release also updates `@anvia/react` to 1.5.1, `@anvia/client` to 1.11.0, and `@anvia/server` to 1.5.1. See [Configuration](/packages/studio/configuration#stores).
+
+## Changes in 1.9.1
+
+Reviewed `1.9.0` → `1.9.1` against SDK source on 2026-12-12. Part of the SDK-wide dependency refresh of upstream runtime dependencies within their current major versions. Studio picks up patch releases of Radix, Tiptap, `marked`, `tailwind-merge`, `@fontsource-variable/*`, and TanStack Router, and moves to `@anvia/react` 1.5.1, `@anvia/client` 1.11.0, `@anvia/graph` 1.3.0, and `@anvia/server` 1.5.1. No Anvia API changed.
 
 ## Changes in 1.9.0
 
@@ -44,10 +52,12 @@ Reviewed `1.3.24` → `1.5.1` against SDK source on 2026-11-23. Bounds JSON requ
 
 Reviewed `1.3.14` → `1.3.24` against SDK source on 2026-11-04. Added Host/Origin validation with `allowedHosts` (1.3.19), remote sandbox desktop views and asynchronous view control (1.3.22), the suspended-run guard in Playground (1.3.21), and provider-switch filtering for remembered model controls (1.3.24). Dependency releases also align Client, Server, React, React UI, and Graph.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/tool-studio/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/tool-studio/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.10.0` | Added Bun support to SQLite storage: `bun:sqlite` is selected automatically under Bun and `node:sqlite` on Node.js. Needs Bun 1.3.14 or newer or a Node.js release with unflagged `node:sqlite`. No store API or schema changes; updated React, Client, and Server. |
+| `1.9.1` | Dependency refresh of UI dependencies; updated React, Client, Graph, and Server. No Anvia API changes. |
 | `1.9.0` | Rendered generative-UI tool responses in the transcript with a **Rendered**/**Raw** toggle, using the `@anvia/extensions/tools/ui` toolkit and Core's `@anvia/core/ui` primitives; updated React, Client, Graph, and Server. |
 | `1.8.0` | Rebuilt Sandboxes as a workbench with a files pane, richer previews, and a processes/logs/ports dock; named view panels by their own label; reported a sandbox without a connected daemon as HTTP 503 instead of an internal error; moved run failures into the transcript. |
 | `1.7.0` | Redesigned the console: Home at `/home` as the landing route, a grouped collapsible sidebar limited to served features, a Cmd/Ctrl+K command palette, a Chat toolbar, richer response metrics, and separate transcript entries for separate text parts. Rendered typed pipeline input from `inputSchema` and persisted a record per pipeline stage. |

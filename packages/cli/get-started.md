@@ -1,23 +1,27 @@
 # Get started
 
-Use Node.js **20.18.1 or newer** and run commands against the intended project directory.
+Use Bun 1.3.14 or newer or Node.js **20.18.1 or newer**, and run commands against the intended project
+directory.
 
 ## Run the CLI
 
-Run the published CLI without installing it, or add it to the project as a development dependency:
+Run the published CLI without installing it, or add it to the project as a development dependency. Both
+package managers work:
 
 ```sh
 pnpm dlx @anvia/cli --help
+bunx @anvia/cli --help
 pnpm add -D @anvia/cli
+bun add -d @anvia/cli
 ```
 
-The guides use `anvia` as shorthand for either form. For example:
+The guides use `anvia` as shorthand for any of these forms. For example:
 
 ```sh
 pnpm dlx @anvia/cli skills init --cwd /path/to/my-project --codex
 ```
 
-These guides describe CLI `1.8.1`; check `anvia --version` for the release you have installed. If
+These guides describe CLI `1.9.0`; check `anvia --version` for the release you have installed. If
 `sandbox` is unknown, you are running a release older than `1.7.0`; if `memory` is unknown, older than
 `1.6.0`. If `ui` or `--apply` is unknown, you are running a release older than `1.4.0`; see
 [Troubleshooting](/packages/cli/troubleshooting#grouped-commands-or-apply-are-unknown).

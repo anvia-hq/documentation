@@ -1,8 +1,12 @@
 # Releases
 
-The reviewed source release is `@anvia/react` **1.5.0**. The entries below preserve notable v0
+The reviewed source release is `@anvia/react` **1.5.1**. The entries below preserve notable v0
 protocol milestones and the primitive history the package inherited when `@anvia/react-ui` was
 merged into it.
+
+## Changes in 1.5.1
+
+Reviewed `1.5.0` → `1.5.1` against SDK source on 2026-12-12. Refreshes upstream runtime dependencies within their current major versions, including patch releases of Radix, Tiptap, `marked`, `tailwind-merge`, `@fontsource-variable/*`, and TanStack Router. No React API changed.
 
 ## Changes in 1.5.0
 
@@ -59,10 +63,11 @@ Reviewed `1.1.4` → `1.1.5` against SDK source on 2026-11-04. Preserved detaile
 
 Reviewed `1.1.3` → `1.1.4` against SDK source on 2026-10-15. Refreshed package READMEs with current overviews, quickstarts, and links to the detailed guides. Review the source changelog for any dependency changes included in your upgrade.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/react/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/react/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.5.1` | Refreshed upstream runtime dependencies within their current major versions. No React API changed. |
 | `1.5.0` | Added experimental generative UI: `@anvia/react/ui` tool renderers (`createToolUIRenderer`, `composeToolUIRenderers`, `createComposedUIRenderer`), styled `UIChart`, `UITable`, `UIStack`, `UIGrid`, `UICard`, `UIText`, and `ComposedUITree`, plus `useHumanInput().responses` for `tool-response` interactions. |
 | `1.4.0` | `ChatProvider` accepts `transport` and `useChat` options as an alternative to `controller`; `useChat` exposes `contextBreakdown` and `ContextMeterPrimitive` passes `breakdown` to its render prop. |
 | `1.3.0` | Merged the headless primitives from `@anvia/react-ui` into this package with no API change, marked the package side-effect free, and moved the CLI registry and Studio onto `@anvia/react`. |

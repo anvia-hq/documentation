@@ -2,20 +2,20 @@
 
 Treat the Gemini adapter as the model boundary. The application still owns credentials, project selection, model policy, authorization, retries, observability, media handling, and user-facing errors.
 
-## Create clients at a stable boundary
+## Create providers at a stable boundary
 
-Create one client per runtime boundary or request scope rather than rebuilding the Google SDK inside every prompt:
+Create one provider per runtime boundary or request scope, or use the default `gemini` provider, which builds its client on first use and reuses it while the API key is unchanged. Avoid rebuilding the Google SDK inside every prompt:
 
 ```ts
-import { GeminiClient } from '@anvia/gemini'
+import { createGemini } from '@anvia/gemini'
 
-const gemini = new GeminiClient({
+const provider = createGemini({
   apiKey: process.env.GEMINI_API_KEY!,
 })
 
-export const supportModel = gemini.completionModel({
-    modelId: process.env.GEMINI_MODEL ?? 'gemini-3.6-flash'
-})
+export const supportModel = provider(
+    process.env.GEMINI_MODEL ?? 'gemini-3.6-flash'
+)
 ```
 
 Validate required environment values at startup. Keep model selection in reviewed configuration so a rollout or rollback does not require rewriting agents.

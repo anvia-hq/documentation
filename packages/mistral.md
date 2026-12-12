@@ -5,7 +5,7 @@ Mistral’s provider adapter supplies completion, embeddings, OCR, and model lis
 | | |
 | --- | --- |
 | Support | First-party |
-| Version | `1.3.1` |
+| Version | `1.4.0` |
 | Runtime | ESM, server-side JavaScript |
 | Peer | Matching `@anvia/core` stable release |
 
@@ -17,19 +17,15 @@ pnpm add @anvia/mistral @anvia/core
 
 ## Create a completion model
 
+Set `MISTRAL_API_KEY` in the server environment, then call the default `mistral` provider with a model ID:
+
 ```ts
 import { Agent } from '@anvia/core'
-import { MistralClient } from '@anvia/mistral'
-
-const mistral = new MistralClient({
-  apiKey: process.env.MISTRAL_API_KEY!,
-})
+import { mistral } from '@anvia/mistral'
 
 const agent = new Agent({
   id: 'assistant',
-  model: mistral.completionModel({
-      modelId: 'mistral-large-latest'
-  }),
+  model: mistral('mistral-large-latest'),
 })
 
 const result = await agent.generate({
@@ -41,14 +37,16 @@ if (result.type === 'response') {
 }
 ```
 
+`mistral(modelId, options?)` reads `MISTRAL_API_KEY` and the optional `MISTRAL_BASE_URL` when a model is first created. Use `createMistral({ apiKey, baseUrl })` for explicit configuration, or keep the `MistralClient` class when you prefer `completionModel({ modelId })`.
+
 ## Capabilities
 
-| Capability | Factory | Required selection |
+| Capability | Callable provider | Client class |
 | --- | --- | --- |
-| Streaming completion | `completionModel({ modelId })` | Completion model ID |
-| Dense embeddings | `embeddingModel({ modelId })` | Embedding model ID |
-| OCR | `ocrModel({ modelId })` | OCR model ID |
-| Model inventory | `listModels()` | Provider model list |
+| Streaming completion | `mistral(modelId)` | `completionModel({ modelId })` |
+| Dense embeddings | `mistral.embedding(modelId, options?)` | `embeddingModel({ modelId })` |
+| OCR | `mistral.ocr(modelId?)` | `ocrModel({ modelId })` |
+| Model inventory | `mistral.listModels()` | `listModels()` |
 
 Completion supports text, streaming, tools, tool choice, and structured output. Chat image input, chat document input, transcription, audio generation, and image generation are not currently model factories in this package.
 
@@ -57,7 +55,7 @@ Completion supports text, streaming, tools, tool choice, and structured output. 
 ### Extract a remote document with OCR
 
 ```ts
-const ocr = mistral.ocrModel({ modelId: 'mistral-ocr-latest' })
+const ocr = mistral.ocr('mistral-ocr-latest')
 
 const result = await ocr.ocr({
   source: {
@@ -77,8 +75,7 @@ Byte sources are uploaded before OCR and expose upload metadata in `uploadedFile
 ### Batch embeddings
 
 ```ts
-const embeddings = mistral.embeddingModel({
-    modelId: 'mistral-embed',
+const embeddings = mistral.embedding('mistral-embed', {
     maxBatchSize: 32
 })
 

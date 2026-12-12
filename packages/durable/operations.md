@@ -1,7 +1,7 @@
 # Operations
 
 `@anvia/durable` remains experimental. Pick a topology and keep it: a SQLite deployment is one supervised
-Node.js process (22.16 or newer) on one host with a dedicated local file; a Postgres, Drizzle, or Prisma
+process (Bun 1.3.14 or newer, or Node.js 22.16 or newer) on one host with a dedicated local file; a Postgres, Drizzle, or Prisma
 deployment is one owning runtime **or** a set of shared workers plus optional store-only clients and observers.
 Do not run an owner and workers together, do not share a SQLite file over a network filesystem, and do not run
 a restored copy alongside the original deployment.
@@ -104,8 +104,8 @@ await restoreSqlite('./backup-2026-11-23.sqlite', './restored.sqlite')
 
 Both functions return a `DurableBackupInfo` of `{ createdAt, schemaVersion }` and are offline maintenance
 operations that accept schema 3 through 12 databases. `backupSqlite` acquires the database's exclusive
-ownership, uses SQLite's backup API (including committed WAL state), integrity-checks the copy, seals it with
-metadata, and publishes a new file with mode 0600. Existing destination files, symlinks, and SQLite sidecars
+ownership, copies the database (the `node:sqlite` backup API on Node.js, including committed WAL state; `VACUUM INTO` on Bun), integrity-checks the copy, seals it with
+metadata, and publishes a new file with mode 0600. Both runtimes produce the same sealed archive. Existing destination files, symlinks, and SQLite sidecars
 are rejected and nothing is replaced. A sealed archive cannot be opened as a runtime. `restoreSqlite` validates
 the archive and creates a new unsealed database without modifying the archive or a live file. If directory
 sync fails after publication the call reports an error but the destination may exist, so inspect it.

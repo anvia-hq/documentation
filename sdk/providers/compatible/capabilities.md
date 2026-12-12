@@ -5,15 +5,22 @@ An OpenAI-compatible endpoint is compatible only for the request paths it implem
 ## Inspect the adapter declaration
 
 ```ts
-const model = compatible.completionModel({
-    modelId: modelId,
-    api: 'chat'
-})
+const model = provider('provider/model-name')
 
 console.log(model.provider)
 console.log(model.modelId)
 console.log(model.capabilities)
 ```
+
+The Chat adapter declares streaming, tools, tool choice, image input, output schemas, and reasoning, but not document input or provider-executed tools. The adapter declaration is a starting point, not a probe: a compatible provider applies no known-model metadata, so declare what the endpoint really supports with `capabilities`. Pass it per model, or as a default in `createOpenAICompatible({ capabilities })`:
+
+```ts
+const strictModel = provider('small-model', {
+  capabilities: { outputSchema: false, tools: false },
+})
+```
+
+An overridden capability is enforced. A request that needs a capability the model does not declare fails before the endpoint is called.
 
 A startup guard can reject an impossible local configuration:
 
@@ -47,15 +54,17 @@ Some compatible Chat servers return reasoning through `reasoning` or `reasoning_
 
 ## Treat other model factories separately
 
-`OpenAIClient` also creates embedding, image-generation, speech-generation, and transcription models, and it exposes `listModels()`:
+A compatible provider also creates embedding models and lists models:
 
 ```ts
-const embeddings = compatible.embeddingModel({
-    modelId: 'provider-embedding-id'
+const embeddings = provider.embedding('provider-embedding-id', {
+    dimensions: 768
 })
 ```
 
-This client surface does not promise that a compatible endpoint implements every corresponding route. Completion support does not prove embeddings support; Responses support does not prove image, audio, or transcription support; and `/models` does not describe accepted request shapes.
+It has no image, speech, transcription, or decision methods. `OpenAIClient` with `baseUrl` does expose `imageGenerationModel()`, `speechGenerationModel()`, and `transcriptionModel()`.
+
+This surface does not promise that a compatible endpoint implements every corresponding route. Completion support does not prove embeddings support; Responses support does not prove image, audio, or transcription support; and `/models` does not describe accepted request shapes.
 
 Keep an application-owned registry of endpoint-and-model combinations that have passed their live capability tests. Do not derive it only from model names or compatibility claims.
 

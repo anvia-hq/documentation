@@ -1,6 +1,6 @@
 # `@anvia/extensions` API reference
 
-Exports of `@anvia/extensions` **0.6.0**, grouped by subpath. Toolkit factories return core's
+Exports of `@anvia/extensions` **0.8.0**, grouped by subpath. Toolkit factories return core's
 `Toolkit`, and every toolkit options type extends core `ToolkitOptions<ToolName>`
 (`include`, `exclude`, `prefix`, `requiresApproval`, `timeoutMs`, `instructions`). See
 [Toolkits](/packages/extensions/toolkits) and
@@ -11,7 +11,7 @@ Exports of `@anvia/extensions` **0.6.0**, grouped by subpath. Toolkit factories 
 | Entry point | Contents |
 | --- | --- |
 | `@anvia/extensions` | Re-exports `./guardrails`, `./hooks`, `./middlewares`, and `./tools` |
-| `@anvia/extensions/tools` | Re-exports every `./tools/*` subpath plus the tool wrappers |
+| `@anvia/extensions/tools` | Re-exports every `./tools/*` subpath except `./tools/code-mode/quickjs`, plus the tool wrappers |
 | `@anvia/extensions/tools/fs` | Filesystem toolkit |
 | `@anvia/extensions/tools/shell` | Shell toolkit |
 | `@anvia/extensions/tools/git` | Git toolkit |
@@ -21,16 +21,22 @@ Exports of `@anvia/extensions` **0.6.0**, grouped by subpath. Toolkit factories 
 | `@anvia/extensions/tools/todo` | Task-list toolkit |
 | `@anvia/extensions/tools/scratchpad` | Notes toolkit |
 | `@anvia/extensions/tools/datetime` | Date and time toolkit |
+| `@anvia/extensions/tools/weather` | Weather toolkit |
 | `@anvia/extensions/tools/math` | Calculator toolkit |
 | `@anvia/extensions/tools/web-crawl` | Web crawl toolkit and Firecrawl and Jina providers |
 | `@anvia/extensions/tools/tavily` | Tavily API toolkit |
 | `@anvia/extensions/tools/exa` | Exa API toolkit |
 | `@anvia/extensions/tools/twelve-data` | Twelve Data toolkit and client |
 | `@anvia/extensions/tools/alpha-vantage` | Alpha Vantage toolkit and client |
+| `@anvia/extensions/tools/arxiv` | arXiv toolkit |
+| `@anvia/extensions/tools/wikipedia` | Wikipedia toolkit |
+| `@anvia/extensions/tools/youtube` | YouTube toolkit and client types |
 | `@anvia/extensions/tools/reasoning` | Reasoning toolkit |
 | `@anvia/extensions/tools/user-feedback` | User question toolkit |
 | `@anvia/extensions/tools/sql` | SQL toolkit and read-only guards |
 | `@anvia/extensions/tools/code-interpreter` | Sandboxed code toolkit |
+| `@anvia/extensions/tools/code-mode` | Code Mode toolkit and executor contract |
+| `@anvia/extensions/tools/code-mode/quickjs` | QuickJS WebAssembly executor for Code Mode |
 | `@anvia/extensions/tools/email` | Email toolkit and Resend provider |
 | `@anvia/extensions/tools/ui` | Chart and table toolkit |
 | `@anvia/extensions/guardrails` | Guardrail policies |
@@ -511,6 +517,201 @@ type AlphaVantageCsvTable = { columns: string[]; rows: Record<string, string>[] 
 Tool names are the Alpha Vantage function names in lower case, such as `time_series_daily`,
 `global_quote`, and `symbol_search`.
 
+### `@anvia/extensions/tools/arxiv`
+
+```ts
+function arxiv(options?: ArxivOptions): Toolkit
+type ArxivToolName = 'arxiv_search' | 'arxiv_paper'
+type ArxivOptions = ToolkitOptions<ArxivToolName> & {
+  baseUrl?: string
+  maxResults?: number
+  maxResultsLimit?: number
+  maxAbstractChars?: number
+  maxBytes?: number
+  userAgent?: string
+  fetch?: typeof globalThis.fetch
+}
+type ArxivEntry = {
+  id: string
+  version: string | null
+  title: string
+  abstract: string
+  authors: string[]
+  published: string
+  updated: string
+  categories: string[]
+  primaryCategory: string | null
+  absUrl: string
+  pdfUrl: string | null
+  comment: string | null
+  journalRef: string | null
+  doi: string | null
+}
+type ArxivFeed = { totalResults: number | null; entries: ArxivEntry[] }
+```
+
+`arxiv_search` takes `query`, `maxResults?`, `sortBy?` (`'relevance'`, `'lastUpdatedDate'`, or
+`'submittedDate'`), and `start?`, and returns `{ query, returned, entries }`. `arxiv_paper` takes
+`id` and returns one `ArxivEntry`. Both are read-only and need no API key.
+
+### `@anvia/extensions/tools/wikipedia`
+
+```ts
+function wikipedia(options?: WikipediaOptions): Toolkit
+type WikipediaToolName = 'wikipedia_search' | 'wikipedia_page'
+type WikipediaOptions = ToolkitOptions<WikipediaToolName> & {
+  language?: string
+  baseUrl?: string
+  maxResults?: number
+  maxResultsLimit?: number
+  maxChars?: number
+  maxBytes?: number
+  userAgent?: string
+  fetch?: typeof globalThis.fetch
+}
+```
+
+`wikipedia_search` takes `query` and `limit?`. `wikipedia_page` takes `title`, `intro?`, and
+`maxChars?`. Both are read-only and need no API key.
+
+### `@anvia/extensions/tools/youtube`
+
+```ts
+function youtube(options: YoutubeOptions): Toolkit
+type YoutubeToolName = 'youtube_search' | 'youtube_video' | 'youtube_channel_videos'
+type YoutubeOptions = ToolkitOptions<YoutubeToolName> & {
+  apiKey: string
+  baseUrl?: string
+  maxResults?: number
+  maxResultsLimit?: number
+  maxChars?: number
+  maxBytes?: number
+  fetch?: typeof globalThis.fetch
+}
+type YoutubeSearchResult = {
+  videoId: string
+  title: string
+  url: string
+  channelId: string | null
+  channelTitle: string | null
+  publishedAt: string | null
+  description: string | null
+}
+type YoutubeVideo = {
+  videoId: string
+  title: string
+  url: string
+  description: string | null
+  channelId: string | null
+  channelTitle: string | null
+  publishedAt: string | null
+  tags: string[]
+  duration: string | null
+  durationSeconds: number | null
+  definition: string | null
+  captionsAvailable: boolean | null
+  liveBroadcastContent: string | null
+  viewCount: number | null
+  likeCount: number | null
+  commentCount: number | null
+}
+type YoutubeResource = 'search' | 'videos' | 'channels' | 'playlistItems'
+type YoutubeParamValue = string | number | undefined
+type YoutubeRequestOptions = { abortSignal?: AbortSignal | undefined }
+type YoutubeClient = {
+  request(
+    resource: YoutubeResource,
+    params: Record<string, YoutubeParamValue>,
+    options?: YoutubeRequestOptions,
+  ): Promise<Record<string, unknown>>
+}
+type YoutubeClientOptions = {
+  apiKey: string
+  baseUrl?: string
+  fetch?: typeof globalThis.fetch
+  timeoutMs?: number
+  maxBytes?: number
+}
+
+function normalizeVideoId(raw: string): string
+function parseIsoDurationSeconds(raw: string): number | null
+```
+
+`YoutubeClient`, `YoutubeClientOptions`, `YoutubeParamValue`, `YoutubeRequestOptions`, and
+`YoutubeResource` describe the client the toolkit uses internally. The subpath does not export the
+function that creates a client, so your code cannot call it directly.
+`normalizeVideoId` accepts a bare 11-character id or a `youtube.com`, `youtu.be`, `/shorts/`,
+`/embed/`, or `/live/` URL and throws a `TypeError` for anything else.
+`parseIsoDurationSeconds` converts an ISO 8601 duration such as `PT1H2M3S` to seconds and returns
+`null` for a value it cannot read. `youtube_search` takes `query`, `maxResults?`, `order?`
+(`'relevance'`, `'date'`, `'viewCount'`, or `'rating'`), and `channelId?`. `youtube_video` takes
+`video` and returns a `YoutubeVideo`. `youtube_channel_videos` takes `channel` (channel id,
+`@handle`, or channel URL) and `maxResults?`, and returns the channel, its uploads playlist id,
+and a list of `YoutubeSearchResult`. All three are read-only.
+
+### `@anvia/extensions/tools/weather`
+
+```ts
+function weather(options?: WeatherOptions): Toolkit
+type WeatherToolName = 'weather_geocode' | 'weather_current' | 'weather_forecast'
+type WeatherUnits = 'metric' | 'imperial'
+type WeatherOptions = ToolkitOptions<WeatherToolName> & {
+  baseUrl?: string
+  geocodingBaseUrl?: string
+  units?: WeatherUnits
+  days?: number
+  maxChars?: number
+  maxBytes?: number
+  fetch?: typeof globalThis.fetch
+}
+type WeatherPlace = {
+  name: string
+  country: string | null
+  countryCode: string | null
+  admin1: string | null
+  latitude: number
+  longitude: number
+  timezone: string | null
+  population: number | null
+}
+type WeatherCurrent = {
+  time: string | null
+  weather: string
+  weatherCode: number | null
+  temperature: number | null
+  apparentTemperature: number | null
+  humidity: number | null
+  precipitation: number | null
+  cloudCover: number | null
+  pressure: number | null
+  windSpeed: number | null
+  windDirection: number | null
+  windGusts: number | null
+  isDay: boolean | null
+}
+type WeatherDay = {
+  date: string
+  weather: string
+  weatherCode: number | null
+  temperatureMax: number | null
+  temperatureMin: number | null
+  precipitationSum: number | null
+  precipitationProbabilityMax: number | null
+  windSpeedMax: number | null
+  sunrise: string | null
+  sunset: string | null
+}
+
+function describeWeatherCode(code: number | null): string
+```
+
+`weather_geocode` takes `name`, `count?` (1 to 100), and `language?`, and returns
+`{ name, returned, places }`. `weather_current` and `weather_forecast` take either `location` or
+both `latitude` and `longitude`, plus `units?`; `weather_forecast` also takes `days?` (1 to 16).
+Both return the coordinates, the resolved `location` (or `null` for coordinates), the time zone,
+the `units` labels, and then `current` or `days`. `describeWeatherCode` maps a WMO weather code to
+a short description. All three tools are read-only and need no API key.
+
 ### `@anvia/extensions/tools/reasoning`
 
 ```ts
@@ -628,6 +829,105 @@ type CodeInterpreterOptions = ToolkitOptions<CodeInterpreterToolName> & {
 const DEFAULT_CODE_LANGUAGES: Record<string, CodeLanguage>
 ```
 
+### `@anvia/extensions/tools/code-mode`
+
+```ts
+function codeMode(options: CodeModeOptions): Toolkit
+type CodeModeToolName = 'search_tools' | 'execute_code'
+type CodeModeDiscoveryMode = 'auto' | 'inline' | 'search'
+type CodeModeApprovalPolicy = 'reject' | 'exclude' | 'require_execution_approval'
+type CodeModeLogLevel = 'log' | 'info' | 'warn' | 'error'
+type CodeModeLogEntry = Readonly<{ level: CodeModeLogLevel; message: string }>
+type CodeModeBinding = Readonly<{
+  id: string
+  root: 'mcp' | 'tools'
+  namespace?: string | undefined
+  methodName: string
+  toolName: string
+  serverName?: string | undefined
+  description: string
+  parameters: JsonObject
+  signature: string
+}>
+type CodeModeExecutionRequest = Readonly<{
+  code: string
+  bindings: readonly CodeModeBinding[]
+  invokeTool(bindingId: string, args: unknown): Promise<unknown>
+  timeoutMs: number
+  maxLogs: number
+  maxLogChars: number
+  abortSignal?: AbortSignal | undefined
+}>
+type CodeModeExecutionResult =
+  | Readonly<{
+      ok: true
+      value: unknown
+      logs: readonly CodeModeLogEntry[]
+      durationMs: number
+    }>
+  | Readonly<{
+      ok: false
+      error: string
+      timedOut?: boolean | undefined
+      logs: readonly CodeModeLogEntry[]
+      durationMs: number
+    }>
+interface CodeModeExecutor {
+  execute(request: CodeModeExecutionRequest): Promise<CodeModeExecutionResult>
+}
+type CodeModeToolCallEvent = Readonly<{
+  bindingId: string
+  toolName: string
+  serverName?: string | undefined
+  durationMs: number
+  ok: boolean
+  error?: string | undefined
+}>
+type CodeModeOptions = ToolkitOptions<CodeModeToolName> & {
+  executor: CodeModeExecutor
+  servers?: readonly McpServer[] | undefined
+  tools?: readonly (AnyTool | Toolkit)[] | undefined
+  discovery?: CodeModeDiscoveryMode | undefined
+  inlineThreshold?: number | undefined
+  searchTopK?: number | undefined
+  approvalPolicy?: CodeModeApprovalPolicy | undefined
+  maxCodeChars?: number | undefined
+  maxToolCalls?: number | undefined
+  timeoutMs?: number | undefined
+  maxOutputChars?: number | undefined
+  maxLogs?: number | undefined
+  maxLogChars?: number | undefined
+  onToolCall?: ((event: CodeModeToolCallEvent) => void | Promise<void>) | undefined
+}
+
+function toJsIdentifier(raw: string): string
+function jsonSchemaToTsType(schema: unknown, depth?: number): string
+function formatToolSignature(methodName: string, parameters: JsonObject, description: string): string
+function renderDeclarations(bindings: readonly CodeModeBinding[]): string
+```
+
+`JsonObject`, `McpServer`, `AnyTool`, and `Toolkit` are core types. `codeMode` registers
+`execute_code` and, in search mode, `search_tools`. `CodeModeExecutor` is the contract the
+executor you inject must satisfy; the package does not export one from this subpath. The four
+trailing functions are the helpers that turn tool names into JavaScript identifiers and JSON
+schemas into the TypeScript declarations the model sees.
+
+### `@anvia/extensions/tools/code-mode/quickjs`
+
+```ts
+function quickJsExecutor(options?: QuickJsExecutorOptions): CodeModeExecutor
+type QuickJsExecutorOptions = Readonly<{
+  memoryLimitBytes?: number | undefined
+  maxStackSizeBytes?: number | undefined
+  isolatePerExecution?: boolean | undefined
+  module?: QuickJSWASMModule | undefined
+}>
+```
+
+`QuickJSWASMModule` is the module type from `quickjs-emscripten`, an optional peer dependency
+(`^0.32.0`). `CodeModeExecutor` comes from `@anvia/extensions/tools/code-mode`. The executor is
+available only from this subpath; the `./tools` barrel does not re-export it.
+
 ### `@anvia/extensions/tools/email`
 
 ```ts
@@ -680,7 +980,7 @@ return a tool-response interaction that Studio renders in the transcript.
 
 ### `@anvia/extensions/tools`
 
-Re-exports all toolkit subpaths above, plus:
+Re-exports all toolkit subpaths above except `code-mode/quickjs`, plus:
 
 ```ts
 function withToolCache<T extends AnyTool | Toolkit>(target: T, options: ToolCacheOptions): T

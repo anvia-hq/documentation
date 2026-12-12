@@ -3,15 +3,26 @@
 ## Completion models
 
 ```ts
-const responses = new GrokClient({ apiKey })
-    .completionModel({
-    modelId: 'grok-4.5',
-    api: 'responses',
+const responses = grok.responses('grok-4.5')
+
+const chat = grok.chat('grok-4.5')
+```
+
+`grok('grok-4.5')` is equivalent to `grok.responses('grok-4.5')`. With the class-based client, pass the API explicitly:
+
+```ts
+import { GrokClient } from '@anvia/grok'
+
+const client = new GrokClient({ apiKey })
+
+const responses = client.completionModel({
+  modelId: 'grok-4.5',
+  api: 'responses',
 })
 
-const chat = new GrokClient({ apiKey }).completionModel({
-    modelId: 'grok-4.5',
-    api: 'chat',
+const chat = client.completionModel({
+  modelId: 'grok-4.5',
+  api: 'chat',
 })
 ```
 
@@ -22,7 +33,7 @@ Choose Responses for provider tools and native source normalization. Choose Chat
 ## Image generation
 
 ```ts
-const result = await grok.imageGenerationModel({ modelId: 'grok-imagine-image-quality' }).imageGeneration({
+const result = await grok.image('grok-imagine-image-quality').imageGeneration({
   prompt: 'A robot reviewing a pull request in a glass office',
   width: 1024,
   height: 1024,
@@ -36,7 +47,7 @@ Provider base64 images are decoded directly. URL images are fetched and returned
 ## Text-to-speech
 
 ```ts
-const speech = await grok.speechGenerationModel().speechGeneration({
+const speech = await grok.speech().speechGeneration({
   text: 'The run is complete.',
   voice: 'eve',
   speed: 1,
@@ -52,7 +63,7 @@ Speed must be exactly `1`. Additional parameters must be an object.
 ## Transcription
 
 ```ts
-const result = await grok.transcriptionModel().transcription({
+const result = await grok.transcription().transcription({
   data: speech.audio.data,
   filename: 'speech.mp3',
   language: 'en',
@@ -63,4 +74,4 @@ The adapter uploads multipart bytes to the STT endpoint and retains provider JSO
 
 ## Model listing
 
-`listModels()` normalizes inventory but does not classify each model into completion or media types. Keep capability-specific allowlists in application configuration.
+`grok.listModels()` (or `listModels()` on `GrokClient`) normalizes inventory but does not classify each model into completion or media types. Keep capability-specific allowlists in application configuration.

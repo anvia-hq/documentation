@@ -17,46 +17,39 @@ experiments—not unbounded fallback after a side effect.
 ## Model factory and agent
 
 ```ts
-import { AnthropicClient } from '@anvia/anthropic'
+import { createAnthropic } from '@anvia/anthropic'
 import { Agent } from '@anvia/core/agent'
 import type { StreamingCompletionModel } from '@anvia/core/completion'
-import { GeminiClient } from '@anvia/gemini'
-import { GrokClient } from '@anvia/grok'
-import { MistralClient } from '@anvia/mistral'
-import { OpenAIClient } from '@anvia/openai'
+import { createGemini } from '@anvia/gemini'
+import { createGrok } from '@anvia/grok'
+import { createMistral } from '@anvia/mistral'
+import { createOpenAI } from '@anvia/openai'
 
 function completionModel(provider: string): StreamingCompletionModel {
   if (provider === 'anthropic') {
-    return new AnthropicClient({ apiKey: process.env.ANTHROPIC_API_KEY! })
-        .completionModel({
-        modelId: process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-5'
-    })
+    return createAnthropic({ apiKey: process.env.ANTHROPIC_API_KEY! })(
+      process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-5'
+    )
   }
   if (provider === 'gemini') {
-    return new GeminiClient({ apiKey: process.env.GEMINI_API_KEY! })
-        .completionModel({
-        modelId: process.env.GEMINI_MODEL ?? 'gemini-3.6-flash'
-    })
+    return createGemini({ apiKey: process.env.GEMINI_API_KEY! })(
+      process.env.GEMINI_MODEL ?? 'gemini-3.6-flash'
+    )
   }
   if (provider === 'grok') {
-    return new GrokClient({ apiKey: process.env.XAI_API_KEY! })
-        .completionModel({
-        modelId: process.env.GROK_MODEL ?? 'grok-4.5',
-        api: 'responses'
-    })
+    return createGrok({ apiKey: process.env.XAI_API_KEY! })(
+      process.env.GROK_MODEL ?? 'grok-4.5'
+    )
   }
   if (provider === 'mistral') {
-    return new MistralClient({ apiKey: process.env.MISTRAL_API_KEY! })
-        .completionModel({
-        modelId: process.env.MISTRAL_MODEL ?? 'mistral-large-latest'
-    })
+    return createMistral({ apiKey: process.env.MISTRAL_API_KEY! })(
+      process.env.MISTRAL_MODEL ?? 'mistral-large-latest'
+    )
   }
   if (provider === 'openai') {
-    return new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
-        .completionModel({
-        modelId: process.env.OPENAI_MODEL ?? 'gpt-5.6-luna',
-        api: "responses"
-    })
+    return createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })(
+      process.env.OPENAI_MODEL ?? 'gpt-5.6-luna'
+    )
   }
   throw new Error(`Unsupported provider: ${provider}`)
 }
@@ -80,8 +73,9 @@ if (result.type === 'response') {
 ## Run and expected behavior
 
 Set `ANVIA_PROVIDER` and its matching key, then run the file with `pnpm tsx`. The same agent code
-uses the selected adapter. Model IDs are examples from the current cookbook; confirm availability
-for your account.
+uses the selected provider factory; `openai` and `grok` default to the Responses API, and the other
+factories make the provider's own completion call. Model IDs are examples from the current cookbook;
+confirm availability for your account.
 
 ## Boundaries
 

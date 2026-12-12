@@ -218,7 +218,7 @@ type RsiRuntime<Output = string> = {
 
 ## `@anvia/rsi/sqlite`
 
-- `SqliteRsiStore` — `RsiStore` over `node:sqlite`.
+- `SqliteRsiStore`: `RsiStore` over `bun:sqlite` on Bun or `node:sqlite` on Node.js, selected from the runtime.
 - `createSqliteRsiStore(options)` — `{ path }`.
 - `SqliteRsiStoreOptions` — `{ path: string }`.
 

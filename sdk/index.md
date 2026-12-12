@@ -79,7 +79,7 @@ pnpm add @anvia/core @anvia/openai
 
 ```ts
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const apiKey = process.env.OPENAI_API_KEY
 
@@ -87,14 +87,11 @@ if (!apiKey) {
   throw new Error('OPENAI_API_KEY is required')
 }
 
-const client = new OpenAIClient({ apiKey })
+const openai = createOpenAI({ apiKey })
 
 const agent = new Agent({
   id: 'assistant',
-  model: client.completionModel({
-      modelId: 'gpt-5.6-sol',
-      api: "responses"
-  }),
+  model: openai('gpt-5.6-sol'),
   instructions: 'Answer clearly and concisely.',
 })
 
@@ -107,7 +104,7 @@ if (response.type === 'response') {
 }
 ```
 
-Provider clients receive configuration explicitly. They do not load environment variables on their own.
+Calling a provider returns a model that uses the Responses API; `openai.chat(modelId)` selects Chat Completions. Pass configuration explicitly with `createOpenAI()`, or use the package's default `openai` provider, which reads `OPENAI_API_KEY` and optional `OPENAI_BASE_URL` from the environment.
 
 ## Learn in order
 

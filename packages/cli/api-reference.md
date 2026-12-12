@@ -13,7 +13,7 @@ you import it, and read [Changes from 1.5.x](#changes-from-1-5-x) before upgradi
 
 ## Commands
 
-Use `anvia` as shorthand for `pnpm dlx @anvia/cli` or an installed `@anvia/cli` binary. The command
+Use `anvia` as shorthand for `pnpm dlx @anvia/cli`, `bunx @anvia/cli`, or an installed `@anvia/cli` binary. The command
 groups are `memory`, `sandbox`, `ui`, and `skills`; task guides are [Memory setup](/packages/cli/memory),
 [Components](/packages/cli/components), and [Agent Skills](/packages/cli/agent-skills).
 
@@ -432,7 +432,7 @@ parsing, which is how `sandbox create-image` hands its flags to `@anvia/sandbox`
 | Export | Signature and behavior |
 | --- | --- |
 | `detectProjectContext` | `(cwd?: string) => ProjectContext`. Reads `package.json` and project files: `cwd`, `packageManager`, `hasPackageJson`, `packageName`, `framework` (`next`, `vite`, or `unknown`), `hasTypeScript`, `installedAnviaPackages`, and `dependencies`. |
-| `detectPackageManager` | `(cwd: string, manifest?) => PackageManager`. Uses the `packageManager` field, then lockfiles found walking upward, then `npm_config_user_agent`, then defaults to `pnpm`. |
+| `detectPackageManager` | `(cwd: string, manifest?) => PackageManager`. Uses the `packageManager` field, then lockfiles found walking upward, then `npm_config_user_agent`, then defaults to `bun`. |
 | `packageInstallCommand` | `(pm, packages, { dev? }) => CommandInvocation`. Builds `npm install`, `pnpm add`, `yarn add`, or `bun add`, with the dev flag when requested. |
 | `packageExecCommand` | `(pm, bin, args) => CommandInvocation`. Builds `npx`, `pnpm dlx`, `yarn dlx`, or `bunx`. |
 | `installPackages` | `(cwd, pm, packages, { dev?, quiet? }) => void`. **Runs** the install command synchronously; does nothing for an empty list. |

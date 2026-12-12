@@ -5,13 +5,9 @@ Choose the model when creating the completion adapter, then keep common generati
 ## Select a model explicitly
 
 ```ts
-const model = anthropic.completionModel({
-    modelId: 'claude-sonnet-5'
-})
+const model = anthropic('claude-sonnet-5')
 
-const deepAgentModel = anthropic.completionModel({
-    modelId: 'claude-opus-5'
-})
+const deepAgentModel = anthropic('claude-opus-5')
 ```
 
 Use Claude Sonnet 5 for the default balance of speed and intelligence. Evaluate Claude Opus 5 for long-running agents and complex coding or enterprise work where its additional capability justifies the latency and cost.
@@ -32,7 +28,7 @@ for (const model of inventory.data) {
 
 Use model listing for an admin inventory or selection UI. A listed ID does not prove that it supports tools, media, reasoning, or the context limits required by the workflow.
 
-`AnthropicVertexClient` does not have `listModels()` because Vertex AI does not expose Anthropic's Models API.
+`createAnthropicVertex` and `AnthropicVertexClient` do not have `listModels()` because Vertex AI does not expose Anthropic's Models API.
 
 ## Cache a stable prefix
 

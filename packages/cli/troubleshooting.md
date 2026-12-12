@@ -10,7 +10,7 @@ fails instead of being ignored. See [Releases](/packages/cli/releases#changes-in
 ## `memory` or `sandbox` is unknown
 
 The `memory` commands were added in CLI `1.6.0` and the `sandbox` commands in `1.7.0`. Check
-`anvia --version` and upgrade with `pnpm dlx @anvia/cli@latest` if the group is missing.
+`anvia --version` and upgrade with `pnpm dlx @anvia/cli@latest` or `bunx @anvia/cli@latest` if the group is missing.
 
 ## `sandbox check` fails
 
@@ -37,8 +37,8 @@ Cancelling a prompt exits with code `130`.
 ## Grouped commands or `--apply` are unknown
 
 You are running a CLI release older than `1.4.0`, which introduced the grouped UI commands and
-`--apply`. Run the latest release with `pnpm dlx @anvia/cli@latest`, or upgrade a pinned
-development dependency. On an older release, use the
+`--apply`. Run the latest release with `pnpm dlx @anvia/cli@latest` or `bunx @anvia/cli@latest`, or upgrade a
+pinned development dependency. On an older release, use the
 [root commands](/packages/cli/releases#upgrading-from-cli-1-3-0-or-earlier).
 
 ## React version cannot be found
@@ -122,8 +122,8 @@ the transport. See the [working component example](/packages/cli/components#conn
 
 ## A command fails
 
-Check Node.js is at least `20.18.1`, `--cwd` points to the intended project, and `--dir` has a
-value. `ui init` accepts only `next` or `vite`; `ui add` and `ui update` accept registry item names;
+Check the runtime is Bun 1.3.14 or newer or Node.js `20.18.1` or newer, `--cwd` points to the intended
+project, and `--dir` has a value. `ui init` accepts only `next` or `vite`; `ui add` and `ui update` accept registry item names;
 `skills` requires `list`, `init`, or `update`; `memory` requires `list`, `init`, or `check`;
 `sandbox` requires `init`, `create-image`, or `check`. Docker-only sandbox flags (`--image`,
 `--pull`, `--workspace`, `--volume`, `--network`) and remote-only flags (`--hub-port`,

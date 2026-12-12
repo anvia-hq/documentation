@@ -6,21 +6,15 @@ Install the adapter with Core:
 pnpm add @anvia/core @anvia/mistral
 ```
 
-Create the provider client on the server:
+Set `MISTRAL_API_KEY` on the server and create a model with the callable provider:
 
 ```ts
 import { Agent } from '@anvia/core'
-import { MistralClient } from '@anvia/mistral'
-
-const mistral = new MistralClient({
-  apiKey: process.env.MISTRAL_API_KEY!,
-})
+import { mistral } from '@anvia/mistral'
 
 const agent = new Agent({
   id: 'assistant',
-  model: mistral.completionModel({
-      modelId: 'mistral-large-latest'
-  }),
+  model: mistral('mistral-large-latest'),
 })
 
 const result = await agent.generate({
@@ -32,11 +26,12 @@ if (result.type === 'response') {
 }
 ```
 
+For explicit credentials or endpoints, use `createMistral({ apiKey, baseUrl })`. The default `mistral` reads `MISTRAL_API_KEY` and optional `MISTRAL_BASE_URL` lazily. `MistralClient` remains supported for class-based factories.
+
 ## Create embeddings
 
 ```ts
-const embeddings = mistral.embeddingModel({
-    modelId: 'mistral-embed',
+const embeddings = mistral.embedding('mistral-embed', {
     maxBatchSize: 32
 })
 
@@ -48,7 +43,7 @@ const vectors = await embeddings.embedTexts([
 ## Process a document with OCR
 
 ```ts
-const ocr = mistral.ocrModel({ modelId: 'mistral-ocr-latest' })
+const ocr = mistral.ocr('mistral-ocr-latest')
 const result = await ocr.ocr({
   source: {
     type: 'document_url',

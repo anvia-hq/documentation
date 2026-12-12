@@ -12,8 +12,9 @@ Workspace members in `pnpm-workspace.yaml` are the root site (`.`) and
 `examples/golden-path`, a runnable application with its own checks.
 
 Use Node from `.nvmrc` (26); `package.json` requires `^26.13.0`. Use pnpm from the
-repository root. CI uses pnpm **11.22.0** for the site and golden-path example,
-and **11.0.4** for the SDK validation jobs and their source checkout.
+repository root. CI uses pnpm **11.22.0** for the site and golden-path example. The SDK
+validation jobs install the Anvia source checkout with Bun **1.4.4**, matching its
+`packageManager` field.
 
 ## Before Editing
 
@@ -48,13 +49,14 @@ build. `example:golden-path:check` runs the example's typecheck and smoke test.
 
 SDK checks default to the sibling checkout `../anvia`. Use the full reviewed
 commit from `scripts/sdk-coverage.json`, install that checkout's dependencies,
-and build the packages needed by the checks. CI uses pnpm 11.0.4 there and runs:
+and build the packages needed by the checks. The Anvia repository is a Bun workspace; CI
+installs it with Bun 1.4.4 and runs:
 
 ```sh
 # Run inside the Anvia source checkout.
-pnpm install --frozen-lockfile
-pnpm --filter @anvia/core build
-pnpm --filter @anvia/otel build
+bun install --frozen-lockfile
+bun --filter @anvia/core build
+bun --filter @anvia/otel build
 ```
 
 Core and OTel built `dist/` output is required even though checks import source: Lens

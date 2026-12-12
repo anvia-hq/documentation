@@ -18,8 +18,7 @@ The runtime can bound agent turns, validate tool arguments, stream structured ev
 
 Core is a stable v1 package (`1.22.0`), and most adapters are stable 1.x releases. Packages version independently, and the SDK release policy currently prohibits major releases. Some packages are not yet stable:
 
-- `@anvia/durable` (`0.18.0`) is experimental; its database records may change between releases.
-- `@anvia/azure` (`0.1.12`) and `@anvia/jev` (`0.3.1`) are pre-1.0.
+- `@anvia/durable` (`1.1.0`) is experimental; its database records may change between releases.
 - The Channels packages (`0.3`–`0.5`) are pre-1.0.
 
 Pin exact versions and review release notes before upgrading pre-1.0 packages. See [compatibility and versioning](/packages/compatibility-and-versioning).

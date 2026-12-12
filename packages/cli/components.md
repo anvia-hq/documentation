@@ -34,7 +34,8 @@ The chat items install the `@anvia/react` version recorded with the bundled regi
 pause/evolve/rollback controls, `rsi-approvals` shows the revision approval queue, and
 `rsi-console` composes all three behind one client or `baseUrl`. Point `baseUrl` at your own RSI
 service and authorize it in application code; installing files does not create one. `@anvia/rsi`
-declares Node.js **22.16 or newer**, so check the runtime before installing an RSI item even though
+declares Node.js **22.16 or newer**, and its SQLite store also runs under Bun 1.3.14 or newer, so
+check the runtime before installing an RSI item even though
 the CLI itself runs on 20.18.1.
 
 ## Prepare your application

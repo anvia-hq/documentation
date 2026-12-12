@@ -7,20 +7,17 @@ again. `@anvia/anthropic` can place the cache breakpoints for you.
 ## 1. Opt in per model
 
 ```ts anvia-check anthropic-prompt-cache-example
-import { AnthropicClient } from '@anvia/anthropic'
+import { anthropic } from '@anvia/anthropic'
 
-declare const apiKey: string
-
-const anthropic = new AnthropicClient({ apiKey })
-
-const model = anthropic.completionModel({
-  modelId: 'claude-sonnet-5',
+const model = anthropic('claude-sonnet-5', {
   promptCache: true,
 })
 ```
 
 `promptCache` is disabled by default. `true` uses the 5-minute cache; `{ ttl: '1h' }` opts into Anthropic's
-extended cache. The setting applies to every request from that model, on both the direct and Vertex clients.
+extended cache. The setting applies to every request from that model. Pass it as the second argument to
+`anthropic(...)`, `createAnthropic(...)`, or `createAnthropicVertex(...)`, or as `promptCache` in
+`completionModel({ modelId, promptCache })` on `AnthropicClient` and `AnthropicVertexClient`.
 Set it on the model rather than per call so retries and agent turns use the same breakpoints.
 
 ## 2. Know where breakpoints go
@@ -45,7 +42,7 @@ them across turns.
 
 ## 4. Expect misses
 
-Anthropic ignores a breakpoint whose prefix is below the model's minimum cacheable length — 1,024 tokens on
+Anthropic ignores a breakpoint whose prefix is below the model's minimum cacheable length, 1,024 tokens on
 Claude Sonnet and Opus, 4,096 on Claude Haiku 4.5. A short system prompt or a changing first turn produces no
 cache read, and caching never changes model output. Do not promise users a cost reduction without measuring
 `cachedInputTokens` for your real prompt shapes.

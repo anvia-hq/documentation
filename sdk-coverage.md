@@ -5,8 +5,8 @@ only validate APIs present in examples; they cannot reveal an exported API that 
 
 ## Source and inventory
 
-`scripts/sdk-coverage.json` records 102 public entrypoints across 37 public SDK packages at reviewed
-source revision `bb93ed32b623b7fb1c06f706427d7d481b82a60e`. Each entry links its owning guide and
+`scripts/sdk-coverage.json` records 129 public entrypoints across 38 public SDK packages at reviewed
+source revision `065825350d1eacc0d03aa6c8c87f34c2786d3252`. Each entry links its owning guide and
 reference, with an export-name count and SHA-256 snapshot. The checker resolves TypeScript exports
 from source, including re-exports and types; `@anvia/core/internal/*` is excluded, as would be any
 package marked private. A new/removed entrypoint or changed exported name set requires editorial
@@ -19,6 +19,17 @@ runtime tests. Types and aliases can belong to an existing feature/reference wit
 tutorial. The `features` entries tie selected APIs to complete examples and named offline tests, and
 one named test may cover more than one feature; `utilities` records reference coverage or a reason
 for excluding a dedicated tutorial.
+
+A fifth review, on 2026-12-12, moves the baseline from `a778f7f4` to `06582535`. It adds six public
+entrypoints: the `@anvia/extensions/tools/arxiv`, `/wikipedia`, `/youtube`, and `/weather` toolkits,
+plus `@anvia/extensions/tools/code-mode` and its optional `/quickjs` executor. Name sets changed for
+`@anvia/extensions` (212 → 254 exports) and its `tools` barrel (162 → 204), and for all six provider
+packages, which gained callable providers (with compatible-endpoint factories in `@anvia/openai`): `@anvia/anthropic`
+(20 → 27), `@anvia/azure` (14 → 21), `@anvia/gemini` (31 → 38), `@anvia/grok` (40 → 46),
+`@anvia/mistral` (25 → 31), and `@anvia/openai` (45 → 57). The dependency-refresh patch releases
+(`@anvia/core` 1.27.1, `@anvia/mcp` 1.2.9, `@anvia/lens` 1.3.3, `@anvia/sandbox` 1.6.1,
+`@anvia/react` 1.5.1, the vector adapters, and CLI 1.8.2) kept their exported names. Review the
+package release pages for the user-visible changes; the snapshot only proves the exported names.
 
 A fourth review, on 2026-12-05, moves the baseline from `bb93ed32` to `a778f7f4`. It adds 21 public
 entrypoints: the eight `@anvia/rsi` subpaths of the new pre-1.0 self-improvement package
@@ -73,10 +84,11 @@ guides and checked examples establish behavior coverage.
 
 ## Run the checks
 
-Keep an installed Anvia checkout beside the docs, or set `ANVIA_REPO` to its absolute path.
+Keep an installed Anvia checkout beside the docs, or set `ANVIA_REPO` to its absolute path. The
+Anvia repository is a Bun workspace, so install it with `bun install --frozen-lockfile`.
 
-In that SDK checkout, run `pnpm --filter @anvia/core build` and
-`pnpm --filter @anvia/otel build` before runtime checks. Lens imports OTel through its public exports; provider
+In that SDK checkout, run `bun --filter @anvia/core build` and
+`bun --filter @anvia/otel build` before runtime checks. Lens imports OTel through its public exports; provider
 source imports Core through workspace exports that resolve to `dist/`; a clean checkout has no
 generated Core files until this build runs. Both CI validation jobs perform this prerequisite.
 

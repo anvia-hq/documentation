@@ -36,7 +36,7 @@ const studio = new Studio([agent, pipeline], {
 })
 ```
 
-The built-in SQLite implementation uses dedicated `anvia_studio_*` tables. Each surface has a public store contract, so applications can split stores or provide another backend. Sessions, pipeline logs, or pipeline runs can be disabled where their option accepts `false`; traces accept a trace store when custom persistence is required.
+The built-in SQLite implementation uses dedicated `anvia_studio_*` tables. It picks its driver from the runtime with no configuration, `bun:sqlite` under Bun and `node:sqlite` on Node.js, so it needs Bun 1.3.14 or newer or a Node.js release that provides `node:sqlite` without a flag (22.13 or newer on the 22 line, 23.4 or newer on the 23 line, or 24). Without either, opening the store fails with an error naming both; provide custom stores or disable persisted stores on such a runtime. Each surface has a public store contract, so applications can split stores or provide another backend. Sessions, pipeline logs, or pipeline runs can be disabled where their option accepts `false`; traces accept a trace store when custom persistence is required.
 
 ## Models
 

@@ -1,6 +1,10 @@
 # Releases
 
-Reviewed source release: `1.3.1`. The entries below summarize the 1.0 line and preserve notable v0 history.
+Reviewed source release: `1.4.0`. The entries below summarize the 1.0 line and preserve notable v0 history.
+
+## Changes in 1.4.0
+
+Reviewed `1.3.1` → `1.4.0` against SDK source on 2026-12-12. Adds the callable `mistral(modelId, options?)` provider and `createMistral()` for explicit credentials, endpoints, or an injected SDK client. The provider exposes `embedding()`, `ocr()`, and `listModels()`; `ocr()` defaults to `MISTRAL_OCR_LATEST`. Existing client classes and namespace exports remain supported. See [API reference](/packages/mistral/api-reference#callable-provider).
 
 ## Changes in 1.3.1
 
@@ -14,12 +18,13 @@ Reviewed `1.1.5` → `1.3.0` against SDK source on 2026-11-23. Aligns model IDs 
 
 Reviewed `1.1.4` → `1.1.5` against SDK source on 2026-10-15. Refreshed package READMEs with current overviews, quickstarts, and links to the detailed guides. Review the source changelog for any dependency changes included in your upgrade.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/2322fcd9b00e4cb82166c7aca319454ee97abe4e/packages/provider-mistral/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/provider-mistral/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 ## Recent changes
 
 | Version | Type | Summary |
 | --- | --- | --- |
+| `1.4.0` | Minor | Added callable providers with embedding, OCR, and model-listing methods while preserving client classes and namespace exports. |
 | `1.3.1` | Patch | Split completion modules and moved shared helpers to the internal `@anvia/core/internal/provider` subpath. |
 | `1.1.4` | Patch | Updated upstream runtime and schema dependencies across the workspace. |
 | `1.1.3` | Patch | Declared compatible workspace peer ranges so additive internal dependency releases do not force major releases of dependents. |

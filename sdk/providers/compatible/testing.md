@@ -6,25 +6,23 @@ Run a small live contract suite before a compatible endpoint receives production
 
 ```ts
 import { generateCompletion } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAICompatible } from '@anvia/openai'
 
-const apiKey = process.env.COMPATIBLE_API_KEY
 const baseUrl = process.env.COMPATIBLE_BASE_URL
+const apiKey = process.env.COMPATIBLE_API_KEY
 const modelId = process.env.COMPATIBLE_MODEL
 
-if (!apiKey || !baseUrl || !modelId) {
+if (!baseUrl || !apiKey || !modelId) {
   throw new Error('Compatible provider environment is incomplete')
 }
 
-const client = new OpenAIClient({
-  apiKey,
+const provider = createOpenAICompatible({
+  name: 'gateway',
   baseUrl,
+  apiKey,
 })
 
-const model = client.completionModel({
-    modelId: modelId,
-    api: "chat"
-})
+const model = provider(modelId)
 const result = await generateCompletion({
     prompt: 'Reply with exactly: compatible',
     model,
@@ -37,7 +35,7 @@ if (!result.text.toLowerCase().includes('compatible')) {
 }
 ```
 
-Run this with deployment secrets from a trusted environment. It proves credentials, URL construction, model routing, and basic normalization—not the complete product workflow.
+Run this with deployment secrets from a trusted environment. It proves credentials, URL construction, model routing, and basic normalization, not the complete product workflow.
 
 ## Add a streaming probe
 

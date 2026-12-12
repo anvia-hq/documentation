@@ -10,7 +10,7 @@ Pass the provider model and reusable behavior directly to the v1 `Agent` constru
 
 ```ts
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const apiKey = process.env.OPENAI_API_KEY
 
@@ -18,11 +18,8 @@ if (!apiKey) {
   throw new Error('OPENAI_API_KEY is required')
 }
 
-const client = new OpenAIClient({ apiKey })
-const model = client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+const openai = createOpenAI({ apiKey })
+const model = openai('gpt-5.6-sol')
 
 const supportAgent = new Agent({
   id: 'support',

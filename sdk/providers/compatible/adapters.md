@@ -1,18 +1,19 @@
 # Chat or Responses
 
-`OpenAIClient` can normalize Chat Completions or Responses into the same Anvia completion contract. Choose the API your compatible endpoint actually implements when creating the model.
+A compatible provider normalizes Chat Completions or Responses into the same Anvia completion contract. Choose the API your compatible endpoint actually implements when creating the model. `OpenAIClient` offers the same choice through `completionModel({ modelId, api })`.
 
-## Select Chat explicitly
+## Chat is the default
+
+Calling the provider uses Chat Completions, the API most compatible services implement:
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAICompatible } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey, baseUrl })
-const model = client.completionModel({
-  modelId,
-  api: 'chat',
-})
+const provider = createOpenAICompatible({ name: 'gateway', baseUrl, apiKey })
+const model = provider('provider/model-name')
 ```
+
+`provider.chat(modelId)` selects the same API explicitly. Pass `api: 'chat'` in `createOpenAICompatible` only to state the default on purpose.
 
 The Chat adapter declares streaming, local tools, tool choice, image input, output schemas, and reasoning content. It does not declare document input or provider-executed tools.
 
@@ -21,13 +22,12 @@ The Chat adapter declares streaming, local tools, tool choice, image input, outp
 Use Responses only when the server documents and implements an OpenAI-compatible `/responses` API:
 
 ```ts
-const model = client.completionModel({
-  modelId,
-  api: 'responses',
-})
+const model = provider.responses(modelId)
 ```
 
-The Responses adapter additionally declares document input and provider-executed tools. A server that implements `/chat/completions` does not automatically implement `/responses`.
+You can also set `api: 'responses'` as the provider default in `createOpenAICompatible({ api })` or for one model with `provider(modelId, { api: 'responses' })`.
+
+The Responses adapter additionally declares document input. Provider-executed tools are turned off on this path by default; turn them on with `capabilities: { providerTools: true }` only where the endpoint supports them. A server that implements `/chat/completions` does not automatically implement `/responses`.
 
 ## Match the API to the workflow
 

@@ -1,8 +1,25 @@
 # CLI releases
 
 The CLI package versions independently from `@anvia/react` and the runtime SDK. The reviewed
-source release is `@anvia/cli` **1.8.1** (2026-12-05). Packages publish independently, so check
+source release is `@anvia/cli` **1.9.0** (2026-12-12). Packages publish independently, so check
 `anvia --version` before relying on a specific release.
+
+## Changes in 1.9.0
+
+Reviewed `1.8.2` → `1.9.0` against SDK source on 2026-12-12. Package manager detection now defaults
+to `bun` when nothing identifies a package manager. The order is unchanged: the `packageManager` field
+of the nearest `package.json`, then a `pnpm-lock.yaml`, `bun.lock` or `bun.lockb`, `yarn.lock`, or
+`package-lock.json` found walking up the directory tree, then the `npm_config_user_agent` environment
+variable. Earlier releases fell back to `pnpm` at the last step. A pnpm, Yarn, or npm project still gets
+its own package manager, and commands, flags, and registry items are unchanged. The package README now
+shows `bunx @anvia/cli` and `bun add -d @anvia/cli`, and states the runtime requirement as Bun 1.3.14 or
+newer or Node.js 20.18.1 or newer; the `engines` field still declares Node.js `>=20.18.1`. See
+[Get started](/packages/cli/get-started#run-the-cli).
+
+## Changes in 1.8.2
+
+Reviewed `1.8.1` → `1.8.2` against SDK source on 2026-12-12. Part of the SDK-wide dependency refresh:
+the CLI moves its `shadcn` dependency to `^4.24.1`. No Anvia API changed.
 
 ## Changes in 1.8.1
 
@@ -85,10 +102,12 @@ Reviewed `1.5.2` → `1.5.6` against SDK source on 2026-11-23. Adds richer vecto
 
 Reviewed `1.5.0` → `1.5.1` against SDK source on 2026-10-15. Bundled the durable-goals skill guidance for persisted handoffs, verified completion, budgets, and resumable sessions. UI installation and skills installation remain separate workflows.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/cli/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/cli/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.9.0` | Made `bun` the package manager detection default when no `packageManager` field, lockfile, or `npm_config_user_agent` identifies one. No command or registry changes. |
+| `1.8.2` | Dependency refresh: updated `shadcn`. No Anvia API changes. |
 | `1.8.1` | Listed the `desktop-shell` image feature in `anvia sandbox create-image` help. |
 | `1.8.0` | Added the RSI registry items `rsi-feedback`, `rsi-diff`, `rsi-rollout`, `rsi-approvals`, and `rsi-console`; the registry now installs `@anvia/rsi` and a pinned `zod` as well as `@anvia/react`. |
 | `1.7.0` | Added the `anvia sandbox` domain: `init`, `create-image`, and `check`, with wizards, scriptable flags, a generated helper file, and an `.env.example` marker section. |

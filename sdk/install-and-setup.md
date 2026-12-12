@@ -58,20 +58,19 @@ Failing during startup is easier to diagnose than discovering a missing credenti
 
 ## 3. Create the provider model
 
-The provider client owns provider-specific configuration. `completionModel()` returns the model object consumed by the core runtime.
+Each provider package exports a factory that owns provider-specific configuration. Calling the provider returns the model object consumed by the core runtime.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey })
+const openai = createOpenAI({ apiKey })
 
-export const model = client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+export const model = openai('gpt-5.6-sol')
 ```
 
-The client does not read `OPENAI_API_KEY` automatically. Passing the value explicitly keeps configuration inside your application's existing dependency and secret-management layer.
+The default is the Responses API. Use `openai.chat('gpt-5.6-sol')` for Chat Completions, or the `OpenAIClient` class for `completionModel({ modelId, api })`.
+
+Passing the key explicitly keeps configuration inside your application's existing dependency and secret-management layer. The package also exports a default `openai` provider that reads `OPENAI_API_KEY` and optional `OPENAI_BASE_URL` from the environment when the first model is created.
 
 ## 4. Verify a direct completion
 

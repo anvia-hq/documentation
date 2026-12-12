@@ -1,7 +1,11 @@
 # Releases
 
-The reviewed source release is `@anvia/sandbox` **1.6.0** (2026-12-05). The entries below preserve
+The reviewed source release is `@anvia/sandbox` **1.6.1** (2026-12-12). The entries below preserve
 notable v0 history.
+
+## Changes in 1.6.1
+
+Reviewed `1.6.0` → `1.6.1` against SDK source on 2026-12-12. Part of the SDK-wide dependency refresh of upstream runtime dependencies within their current major versions. Sandbox moves `ws` to `^8.23.2` and tightens the optional `node-pty` peer to `^1.1.0`. No Anvia API changed.
 
 ## Changes in 1.6.0
 
@@ -58,10 +62,11 @@ Reviewed `1.2.1` → `1.3.2` against SDK source on 2026-11-04. The 1.3 line adde
 
 Reviewed `1.1.8` → `1.2.0` against SDK source on 2026-10-15. Natural commands in `exec_command` and `start_process` now prefer `/bin/bash -c`, falling back to `sh -c` only if Bash is unavailable. Allow policies check the selected executable; explicit argv and low-level APIs keep their behavior. See [Commands](/sdk/advanced/sandbox/commands#natural-command-lines).
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/tool-sandbox/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/tool-sandbox/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.6.1` | Dependency refresh: `ws` to `^8.23.2` and the optional `node-pty` peer to `^1.1.0`. No Anvia API changes. |
 | `1.6.0` | Added the `desktop-shell` image feature: a dock, theme, terminal, file manager, Chromium launcher, and a `tini` entrypoint. |
 | `1.5.1` | Guarded `readFile` and `listFiles` against symlink traversal in every path component, and stopped `resumeSandbox` from restarting an already-running container. |
 | `1.5.0` | Added `sandboxToolkit` and `desktopToolkit`, Studio discovery metadata with the `studio` option, the `pull` image policy, and local `studioSandbox` registrations with opt-in `disposeOnShutdown`. |

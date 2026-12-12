@@ -17,7 +17,7 @@ export const model = client.completionModel({
 })
 ```
 
-OpenAI accepts `api: 'responses' | 'chat'` when creating a completion model; it defaults to `'chat'` when omitted. A compatible `baseUrl` does not select the adapter.
+`OpenAIClient.completionModel()` accepts `api: 'responses' | 'chat'` and defaults to `'chat'`. The callable `openai(modelId)` and `createOpenAI()(modelId)` default to Responses; use `.chat(modelId)` to select Chat Completions. `createOpenAICompatible()` defaults to Chat Completions. A compatible `baseUrl` does not select the adapter.
 
 ## 2. Send one completion
 

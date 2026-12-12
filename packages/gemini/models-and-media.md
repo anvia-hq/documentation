@@ -1,17 +1,13 @@
 # Models and media
 
-Gemini exposes separate model factories for completion, embeddings, two image APIs, and transcription.
+Gemini exposes separate model factories for completion, embeddings, two image APIs, and transcription. On the callable provider they are `gemini(modelId)`, `gemini.embedding(modelId)`, `gemini.image(modelId)`, and `gemini.transcription(modelId)`; on `GeminiClient` they are `completionModel()`, `embeddingModel()`, `imageGenerationModel()`, and `transcriptionModel()`.
 
 ## Native Gemini images
 
 ```ts
-import { GEMINI_2_5_FLASH_IMAGE, GeminiClient } from '@anvia/gemini'
+import { GEMINI_2_5_FLASH_IMAGE, gemini } from '@anvia/gemini'
 
-const model = new GeminiClient({ apiKey })
-    .imageGenerationModel({
-    api: 'generateContent',
-    modelId: GEMINI_2_5_FLASH_IMAGE,
-})
+const model = gemini.image(GEMINI_2_5_FLASH_IMAGE)
 
 const result = await model.imageGeneration({
   prompt: 'A minimal technical illustration of an agent pipeline',
@@ -25,13 +21,12 @@ This path calls `generateContent` with text and image response modalities. It sc
 ## Imagen
 
 ```ts
-import { IMAGEN_4_GENERATE } from '@anvia/gemini'
+import { IMAGEN_4_GENERATE, gemini } from '@anvia/gemini'
 
-const model = gemini.imageGenerationModel({
-  api: 'generateImages',
-  modelId: IMAGEN_4_GENERATE,
-})
+const model = gemini.image(IMAGEN_4_GENERATE)
 ```
+
+`gemini.image()` uses `generateImages` for Imagen IDs and `generateContent` for every other ID. Pass `{ api: 'generateImages' }` or `{ api: 'generateContent' }` to choose explicitly.
 
 Imagen calls `generateImages` and reads `generatedImages[].image.imageBytes`. Keep it separate from the native Gemini factory; their request options are not interchangeable.
 
@@ -40,9 +35,8 @@ Both image adapters reduce requested dimensions into an aspect-ratio string. Use
 ## Transcription
 
 ```ts
-const transcript = await gemini.transcriptionModel({
-    modelId: 'gemini-3.6-flash'
-})
+const transcript = await gemini
+  .transcription('gemini-3.6-flash')
   .transcription({
     data: audioBytes,
     filename: 'interview.ogg',
@@ -54,7 +48,7 @@ The adapter adds a transcription-specific system instruction and includes the op
 
 ## Model IDs
 
-Known unions are autocomplete lists, not an availability guarantee. The broader `ModelId` type accepts custom strings for new or platform-specific IDs. Use `listModels()` for inventory and an application allowlist for production selection.
+Known unions are autocomplete lists, not an availability guarantee. The broader `ModelId` type accepts custom strings for new or platform-specific IDs. Use `gemini.listModels()` (or `listModels()` on `GeminiClient`) for inventory and an application allowlist for production selection.
 
 ## Boundaries
 

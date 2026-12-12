@@ -1,17 +1,36 @@
 # Vertex AI
 
-Select Vertex with the `vertexAi` connection object:
+Select Vertex with the `vertexAi` connection object. `createGemini` returns a callable provider and `GeminiClient` is the class-based form; both take the same options.
 
 ```ts
-const vertex = new GeminiClient({
+import { createGemini } from '@anvia/gemini'
+
+const vertex = createGemini({
   vertexAi: {
     projectId: 'my-gcp-project',
     location: 'us-central1',
   },
 })
+
+const model = vertex('gemini-3.6-flash')
 ```
 
-The returned factories use the same Anvia model contracts as Gemini API-key mode.
+```ts
+import { GeminiClient } from '@anvia/gemini'
+
+const client = new GeminiClient({
+  vertexAi: {
+    projectId: 'my-gcp-project',
+    location: 'us-central1',
+  },
+})
+
+const model = client.completionModel({
+    modelId: 'gemini-3.6-flash'
+})
+```
+
+The returned factories use the same Anvia model contracts as Gemini API-key mode. The default `gemini` provider always uses the Gemini Developer API; it has no Vertex mode.
 
 ## Authentication
 
@@ -38,16 +57,18 @@ Anvia requires both values when constructing the client. Model families and medi
 
 ## Switching modes
 
-The agent and pipeline code can keep the same Anvia model interface. Swap the constructed client at the application boundary:
+The agent and pipeline code can keep the same Anvia model interface. Swap the provider at the application boundary:
 
 ```ts
-const client = useVertex
-  ? new GeminiClient({ vertexAi: { projectId: project, location } })
-  : new GeminiClient({ apiKey })
+import { createGemini } from '@anvia/gemini'
 
-const model = client.completionModel({
-    modelId: configuredModelId
-})
+const geminiProvider = useVertex
+  ? createGemini({ vertexAi: { projectId: project, location: region } })
+  : createGemini({ apiKey })
+
+const model = geminiProvider(configuredModelId)
 ```
+
+`apiKey` and `vertexAi` are mutually exclusive, so the two modes cannot leak into one provider.
 
 Do not assume one model ID is served identically by both platforms. Treat a platform switch as a provider migration and replay representative tests.

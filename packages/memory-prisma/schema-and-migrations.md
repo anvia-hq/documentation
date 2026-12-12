@@ -13,8 +13,8 @@ After review, run `prisma validate`, create a migration, and regenerate the clie
 
 `anvia memory init prisma` from [`@anvia/cli`](/packages/cli/memory) 1.6.0+ runs this generator with `--prisma-version` and `--write`, passing `--schema`/`--append-to-schema` for Prisma 7 or `--contract`/`--append-to-contract` for Prisma 8, and `--force`.
 
-The generated models are `AgentMemorySession`, `AgentMemoryMessage`, `AgentMemoryError`, and — for versioned
-writes and durable recorded memory — `AgentMemoryWrite` (`agent_memory_writes`). A store without that model
+The generated models are `AgentMemorySession`, `AgentMemoryMessage`, `AgentMemoryError`, and, for versioned
+writes and durable recorded memory, `AgentMemoryWrite` (`agent_memory_writes`). A store without that model
 rejects `idempotencyKey` with an explanatory error, so regenerate and migrate before enabling versioned writes.
 `AgentMemorySession.compactionState` is nullable JSON containing the latest summary checkpoint and
 canonical message boundary; compaction does not remove covered messages. Existing installations
@@ -41,7 +41,10 @@ malformed generated markers.
 
 For a new database, emit the reviewed contract and use the locally installed Prisma 8 CLI to
 preview and apply its database update. Existing Prisma 7 installations can reuse the same tables,
-but Prisma 7 should retain migration ownership during the transition.
+but Prisma 7 should retain migration ownership during the transition. While it does, create the
+Prisma 8 client with `verifyContractSignature: false`, because Prisma 8 migrations have not
+established the database's contract signature. `@prisma/orm-postgres` `8.0.0-rc.28` renamed this
+option from `verifyMarker` with unchanged behavior. See [Get started](/packages/memory-prisma/get-started#prisma-8-postgresql).
 
 After upgrading, review every generated model: Prisma 8 contracts must carry the `// use prisma-8` directive and
 use `@id @onCreate(cuid(2))` IDs. `--append-to-contract` warns when the directive is missing rather than adding

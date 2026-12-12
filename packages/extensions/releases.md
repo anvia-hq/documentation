@@ -1,9 +1,49 @@
 # Releases
 
-The reviewed source release is `@anvia/extensions` **0.6.0**, reviewed against SDK source at
-`a778f7f4` on 2026-12-05. The package is pre-1.0: minor releases may change APIs. The reviewed
+The reviewed source release is `@anvia/extensions` **0.8.0**, reviewed against SDK source at
+`06582535` on 2026-12-12. The package is pre-1.0: minor releases may change APIs. The reviewed
 version is a source baseline; consult npm for the currently published tag.
 
+## Changes in 0.8.0
+
+Adds Code Mode: one `execute_code` tool through which the model orchestrates the tools and MCP
+servers you bind to it.
+
+- `codeMode({ executor, servers?, tools? })` at `@anvia/extensions/tools/code-mode`. The model
+  writes an async JavaScript function body that calls bound tools with `await`
+  (`mcp.<server>.<tool>(args)` or `tools.<name>(args)`) and returns a compact result. Bound tools
+  are shown to the model as TypeScript declarations, inlined in the tool description or through a
+  `search_tools` tool for larger catalogs.
+- Approval is fail-closed: a bound tool that requires approval makes construction throw unless
+  `approvalPolicy` is `'exclude'` (drop the tool) or `'require_execution_approval'` (approval on
+  the whole `execute_code` call). Runs are bounded by `maxToolCalls`, `timeoutMs`, `maxCodeChars`,
+  `maxOutputChars`, `maxLogs`, and `maxLogChars`, and `onToolCall` reports each tool call.
+- `quickJsExecutor()` at `@anvia/extensions/tools/code-mode/quickjs` is an executor that runs the
+  script in QuickJS compiled to WebAssembly, with no host access beyond the bound tools and with
+  memory, stack, and timeout limits. It uses the new optional peer dependency `quickjs-emscripten`
+  `^0.32.0` and is not re-exported from the `./tools` barrel.
+- The manifest now publishes 32 entry points.
+
+## Changes in 0.7.0
+
+Adds four read-only toolkits over public APIs. None of their tools requires approval.
+
+- `arxiv({ baseUrl? })` at `@anvia/extensions/tools/arxiv`: `arxiv_search` and `arxiv_paper` over the
+  arXiv API, with no key. A targeted Atom feed parser, arXiv-id normalization (bare ids, versions,
+  old-style ids, and URLs), and a per-abstract `maxAbstractChars` bound.
+- `weather({ units?, days?, baseUrl?, geocodingBaseUrl? })` at
+  `@anvia/extensions/tools/weather`: `weather_geocode`, `weather_current`, and `weather_forecast`
+  over Open-Meteo, with no key. WMO weather codes are mapped to descriptions, place names are
+  resolved through geocoding, `units` selects metric or imperial readings, and forecasts cover 1 to
+  16 days.
+- `wikipedia({ language?, baseUrl? })` at `@anvia/extensions/tools/wikipedia`: `wikipedia_search`
+  and `wikipedia_page` over the Wikimedia Action API, with no key. A configurable language edition,
+  bounded article text, HTML-stripped snippets, and plain-text extracts.
+- `youtube({ apiKey, baseUrl? })` at `@anvia/extensions/tools/youtube`: `youtube_search`,
+  `youtube_video`, and `youtube_channel_videos` over the YouTube Data API v3, with video-id and
+  channel-reference normalization, ISO 8601 duration parsing, API-key scrubbing, and bounded
+  results. Transcripts and captions are not available, because they need OAuth or a
+  proof-of-origin token.
 ## Changes in 0.6.0
 
 Adds transcript UI and its rendering path.
@@ -42,7 +82,7 @@ and none of them changes the `webSearch` providers of the same name.
 ## Changes in 0.4.0
 
 Adds five toolkits and one network surface, and brings the package to the shape it still has in
-0.6.0.
+0.8.0.
 
 - `email()` (`send_email`, approval-gated by default, with a Resend adapter, a custom
   `EmailProvider` interface, recipient allowlists, and size limits) and `webCrawl()` (`crawl`,
@@ -77,11 +117,13 @@ First release, alongside core's `Toolkit` primitive and lifecycle arrays in `@an
 - Middlewares: `toolOutputLimit`, `redactToolOutput`, and `redactCompletionRequest`.
 - Hooks: `usageHook`, `auditHook`, and `consoleHook`.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f4/packages/extensions/CHANGELOG.md)
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/extensions/CHANGELOG.md)
 for individual release entries.
 
 | Version | Summary |
 | --- | --- |
+| `0.8.0` | Added the `code-mode` toolkit (`execute_code`, plus `search_tools` for larger catalogs) and the optional QuickJS WebAssembly executor `quickJsExecutor()`. |
+| `0.7.0` | Added the read-only `arxiv`, `weather`, `wikipedia`, and `youtube` toolkits. |
 | `0.6.0` | Added the `ui` toolkit (`show_chart`, `show_table`) and Studio transcript rendering with a Rendered/Raw toggle. |
 | `0.5.0` | Added the `exa`, `tavily`, `alpha-vantage`, and `twelve-data` API toolkits alongside the unchanged `webSearch` providers. |
 | `0.4.0` | Added `email` and `webCrawl` toolkits, `reasoning` and `userFeedback` toolkits, and the `sql` and `code-interpreter` toolkits. |

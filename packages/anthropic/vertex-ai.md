@@ -1,19 +1,32 @@
 # Vertex AI
 
-`AnthropicVertexClient` runs the shared Anthropic completion adapter through Anthropic’s official Vertex SDK.
+`createAnthropicVertex` runs the shared Anthropic completion adapter through Anthropic’s official Vertex SDK. `AnthropicVertexClient` is the class-based form and returns the same models.
 
 ```ts
-import { AnthropicVertexClient } from '@anvia/anthropic'
+import { createAnthropicVertex } from '@anvia/anthropic'
 
-const vertex = new AnthropicVertexClient({
+const vertex = createAnthropicVertex({
   projectId: 'my-gcp-project',
   region: 'global',
 })
 
-const model = vertex.completionModel({
+const model = vertex('claude-sonnet-5')
+```
+
+```ts
+import { AnthropicVertexClient } from '@anvia/anthropic'
+
+const client = new AnthropicVertexClient({
+  projectId: 'my-gcp-project',
+  region: 'global',
+})
+
+const model = client.completionModel({
     modelId: 'claude-sonnet-5'
 })
 ```
+
+Both forms take the same options and both build the Vertex SDK client immediately.
 
 ## Authentication
 
@@ -25,26 +38,29 @@ export CLOUD_ML_REGION='global'
 export GOOGLE_APPLICATION_CREDENTIALS='/absolute/path/service-account.json'
 ```
 
+With those variables set, `createAnthropicVertex()` needs no options.
+
 Application Default Credentials are preferable to embedding service-account JSON in application configuration. Never commit credential files.
 
 Custom authentication options from the official SDK are also accepted:
 
 ```ts
-const vertex = new AnthropicVertexClient({
+const vertex = createAnthropicVertex({
   projectId: 'my-gcp-project',
   region: 'global',
   googleAuth,
 })
 ```
 
-The option type also permits an already configured `AnthropicVertex` client.
+The option type also permits an already configured `AnthropicVertex` client, which cannot be combined with any other option.
 
 ## Behavioral differences
 
-- `completionModel({ modelId })` requires an explicit model ID.
+- Every call requires an explicit model ID.
 - The returned completion model has the same Anvia request and stream contracts.
-- `AnthropicVertexClient` does not implement `listModels()` because Vertex does not expose Anthropic’s Models API through this client.
+- Neither `createAnthropicVertex` nor `AnthropicVertexClient` provides `listModels()`, because Vertex does not expose Anthropic’s Models API through this client.
 - Available IDs, regions, quotas, and authentication failures are governed by the Vertex deployment.
+- When the Google credential lookup fails during construction, the error surfaces as a rejected completion call. Since 1.5.1 it no longer also surfaces as an unhandled promise rejection.
 
 ## Production considerations
 

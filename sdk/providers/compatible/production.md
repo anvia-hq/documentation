@@ -4,10 +4,11 @@ Ship a compatible endpoint as a tested infrastructure dependency, not as an inte
 
 ## Configuration
 
-- Keep `baseUrl`, credentials, headers, adapter, and model ID in server-side configuration.
+- Keep the provider `name`, `baseUrl`, credentials, headers, adapter, and model ID in server-side configuration.
 - Validate required variables and the endpoint URL at startup.
 - Use HTTPS outside intentional local development.
-- Pin the model factory's `api` alongside its `modelId`.
+- Pin the model factory's `api` alongside its `modelId`; a compatible provider defaults to Chat Completions.
+- Declare `capabilities`, `contextLimits`, and `controls` for each model you rely on; a compatible provider applies none by default.
 - Allow-list model IDs when users or tenants can choose a model.
 - Treat endpoint, adapter, model, and important `providerOptions` as one release unit.
 
@@ -22,7 +23,7 @@ Ship a compatible endpoint as a tested infrastructure dependency, not as an inte
 
 ## Reliability
 
-- Bound timeouts, concurrency, and retries at the application boundary.
+- Bound timeouts, concurrency, and retries at the application boundary. A compatible provider disables SDK retries, so nothing retries unless your policy does.
 - Retry only failures known to be transient for the selected provider.
 - Make downstream tool writes idempotent before retrying an agent run.
 - Rate-limit by tenant before traffic reaches a shared gateway.

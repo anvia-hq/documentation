@@ -4,13 +4,13 @@
 
 | Capability | Implementation | Notes |
 | --- | --- | --- |
-| Completion | Responses and Chat Completions adapters | Both stream and support tools; `api` selects one and defaults to `'chat'`. |
-| Decisions | `decisionModel({ modelId })` | Native choice, score, and check; composed independent multi-label predicates. |
-| Embeddings | `OpenAIEmbeddingModel` | Batches inputs and restores provider results to input order. |
-| Images | `imageGenerationModel({ modelId })` | Requires base64 image output; URL-only responses are rejected. |
-| Speech | `OpenAISpeechGenerationModel` | Returns bytes and a media type inferred from response format. |
-| Transcription | `transcriptionModel({ modelId })` | Uploads request bytes with the supplied filename. |
-| Model listing | `OpenAIClient.listModels()` | Normalizes provider model metadata. |
+| Completion | Responses and Chat Completions adapters | Both stream and support tools. `openai(...)`, `createOpenAI()(...)`, `openai.responses(...)` use Responses; `openai.chat(...)` and `OpenAIClient.completionModel()` use Chat Completions. `api` overrides the default. |
+| Decisions | `openai.decision(modelId)`, `decisionModel({ modelId })` | Native choice, score, and check; composed independent multi-label predicates. |
+| Embeddings | `openai.embedding(modelId)`, `embeddingModel({ modelId })` | Batches inputs and restores provider results to input order. |
+| Images | `openai.image(modelId)`, `imageGenerationModel({ modelId })` | Requires base64 image output; URL-only responses are rejected. |
+| Speech | `openai.speech(modelId)`, `speechGenerationModel({ modelId })` | Returns bytes and a media type inferred from response format. |
+| Transcription | `openai.transcription(modelId)`, `transcriptionModel({ modelId })` | Uploads request bytes with the supplied filename. |
+| Model listing | `openai.listModels()`, `OpenAIClient.listModels()` | Normalizes provider model metadata. |
 
 ## Completion behavior
 
@@ -20,11 +20,11 @@ The adapters do not make every model support every request. Image input, reasoni
 
 ### Responses
 
-`api: 'responses'` selects the Responses adapter. It uses provider-native Responses events and reports `provider: 'openai'`.
+`api: 'responses'` selects the Responses adapter. It is the default for the callable `openai` provider. It uses provider-native Responses events and reports `provider: 'openai'`.
 
 ### Chat Completions
 
-`api: 'chat'` (the default) selects the Chat Completions adapter. It reports `provider: 'openai'` at the model level, the same provider label as the Responses adapter. The adapter accepts no document input (`documentInput: false`); document parts require the Responses API. It preserves reasoning history used by compatible providers that return fields such as `reasoning_content`.
+`api: 'chat'` selects the Chat Completions adapter. It is the default for `OpenAIClient.completionModel()` and for `createOpenAICompatible()`. It reports `provider: 'openai'` at the model level, the same provider label as the Responses adapter. The adapter accepts no document input (`documentInput: false`); document parts require the Responses API. It preserves reasoning history used by compatible providers that return fields such as `reasoning_content`.
 
 `gpt-6-astra` is a known model ID with context limits and reasoning-effort controls restricted to `low`, `medium`, `high`, `xhigh`, and `max`.
 

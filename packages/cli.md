@@ -2,11 +2,12 @@
 
 `@anvia/cli` installs Anvia knowledge for your coding agent, editable React components for your
 application, session-memory setup for your database, and sandbox scaffolding for
-`@anvia/sandbox`. It runs on Node.js **20.18.1 or newer**.
+`@anvia/sandbox`. It runs on Bun 1.3.14 or newer or Node.js **20.18.1 or newer**.
 
 Examples use `anvia` as shorthand for the published CLI. Run it with `pnpm dlx @anvia/cli` or
-install `@anvia/cli` as a development dependency. The reviewed source release is `1.8.1`
-(2026-12-05). Packages publish independently, so check `anvia --version` for the release you have.
+`bunx @anvia/cli`, or install `@anvia/cli` as a development dependency. The reviewed source release is
+`1.9.0` (2026-12-12). Packages publish independently, so check `anvia --version` for the release you
+have.
 
 | Group | What it manages | Start here |
 | --- | --- | --- |
@@ -14,6 +15,11 @@ install `@anvia/cli` as a development dependency. The reviewed source release is
 | `anvia skills` | `skills/<name>/` and optional Claude Code, Cursor, or AGENTS.md integrations | [Agent Skills](/packages/cli/agent-skills) |
 | `anvia memory` | Session memory on SQLite, PostgreSQL, Drizzle, or Prisma: helper file, packages, schema, and checks | [Memory](/packages/cli/memory) |
 | `anvia sandbox` | Docker or remote-daemon sandbox setup, custom image builds, and Docker diagnostics | [Sandbox commands](#set-up-a-sandbox) |
+
+```sh
+pnpm dlx @anvia/cli
+bunx @anvia/cli
+```
 
 ## Commands at a glance
 

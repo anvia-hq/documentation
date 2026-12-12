@@ -6,21 +6,15 @@ Install the adapter with Core:
 pnpm add @anvia/core @anvia/gemini
 ```
 
-Use an API key for the Gemini Developer API:
+Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) in the server environment for the Gemini Developer API, then pass a model from the default `gemini` provider into an agent:
 
 ```ts
 import { Agent } from '@anvia/core'
-import { GeminiClient } from '@anvia/gemini'
-
-const gemini = new GeminiClient({
-  apiKey: process.env.GEMINI_API_KEY!,
-})
+import { gemini } from '@anvia/gemini'
 
 const agent = new Agent({
   id: 'assistant',
-  model: gemini.completionModel({
-      modelId: 'gemini-3.6-flash'
-  }),
+  model: gemini('gemini-3.6-flash')
 })
 
 const result = await agent.generate({
@@ -32,13 +26,34 @@ if (result.type === 'response') {
 }
 ```
 
+## Supply configuration in code
+
+`createGemini` returns the same kind of callable provider with explicit options. `GeminiClient` remains supported as the class-based form:
+
+```ts
+import { GeminiClient, createGemini } from '@anvia/gemini'
+
+const provider = createGemini({
+  apiKey: process.env.GEMINI_API_KEY!,
+})
+
+const model = provider('gemini-3.6-flash')
+
+const client = new GeminiClient({
+  apiKey: process.env.GEMINI_API_KEY!,
+})
+
+const classModel = client.completionModel({
+  modelId: 'gemini-3.6-flash'
+})
+```
+
 ## Add embeddings
 
 ```ts
-const documents = gemini.embeddingModel({
-    modelId: 'gemini-embedding-001',
-    taskType: 'RETRIEVAL_DOCUMENT',
-    dimensions: 768
+const documents = gemini.embedding('gemini-embedding-001', {
+  taskType: 'RETRIEVAL_DOCUMENT',
+  dimensions: 768
 })
 
 const vectors = await documents.embedTexts([
@@ -51,7 +66,9 @@ Create a second model configured with `RETRIEVAL_QUERY` for queries while keepin
 ## Use Vertex AI
 
 ```ts
-const vertex = new GeminiClient({
+import { createGemini } from '@anvia/gemini'
+
+const vertex = createGemini({
   vertexAi: {
     projectId: 'my-gcp-project',
     location: 'us-central1',
@@ -64,6 +81,7 @@ Vertex mode and API-key mode are mutually exclusive. See [Vertex AI](/packages/g
 ## Before production
 
 - Keep credentials server-side.
+- Create a model or call `createGemini()` during startup so a missing key fails before the first request.
 - Use explicit model IDs for each capability.
 - Confirm model availability in the selected API or Vertex region.
 - Test image, audio, tools, and schemas with the exact model.

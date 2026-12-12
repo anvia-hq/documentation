@@ -48,6 +48,8 @@ const studio = new Studio([agent], {
 })
 ```
 
+The SQLite store picks its driver from the runtime with no configuration: `bun:sqlite` under Bun and `node:sqlite` on Node.js. It needs Bun 1.3.14 or newer, or a Node.js release that provides `node:sqlite` without a flag (22.13 or newer on the 22 line, 23.4 or newer on the 23 line, or 24). The package's own Node.js floor of 20.12 covers Studio without SQLite persistence.
+
 ## Security boundary
 
 Studio is a trusted local development surface. Binding to a public interface can expose prompts, tool execution, stored sessions, knowledge, and sandbox access. `protectShell` is accepted but currently has no effect on shell delivery; it is not authentication or authorization. Put an explicit access-control proxy in front of Studio if it must cross a trusted boundary.

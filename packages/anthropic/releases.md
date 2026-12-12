@@ -1,6 +1,18 @@
 # Releases
 
-Reviewed source release: `1.4.4`. The entries below summarize the 1.0 line and preserve notable v0 history.
+Reviewed source release: `1.5.1`. The entries below summarize the 1.0 line and preserve notable v0 history.
+
+## Changes in 1.5.1
+
+Reviewed `1.5.0` → `1.5.1` against SDK source on 2026-12-12. `AnthropicVertexClient` and `createAnthropicVertex` no longer emit an unhandled promise rejection when `@anthropic-ai/vertex-sdk` looks up Google Application Default Credentials eagerly and that lookup fails before any request is made. The credential failure still rejects the first completion or stream call.
+
+## Changes in 1.5.0
+
+Reviewed `1.4.5` → `1.5.0` against SDK source on 2026-12-12. Adds callable provider factories: `anthropic(modelId, options?)` reads `ANTHROPIC_API_KEY` and optional `ANTHROPIC_BASE_URL` lazily and also offers `anthropic.listModels()`; `createAnthropic({ apiKey?, baseUrl? })` or `createAnthropic({ client })` builds a provider with explicit configuration; `createAnthropicVertex(options?)` takes the `AnthropicVertexClient` options and returns a callable provider without model listing. `AnthropicClient`, `AnthropicVertexClient`, and the `anthropic` namespace types are unchanged and remain supported. See [Get started](/packages/anthropic/get-started).
+
+## Changes in 1.4.5
+
+Reviewed `1.4.4` → `1.4.5` against SDK source on 2026-12-12. Dependency-only: `@anthropic-ai/sdk` 1.19 and `@anthropic-ai/vertex-sdk` 1.2. No Anvia API change.
 
 ## Changes in 1.4.4
 
@@ -26,12 +38,15 @@ Reviewed `1.1.8` → `1.4.0` against SDK source on 2026-11-23. Adds prompt cachi
 
 Reviewed `1.1.4` → `1.1.7` against SDK source on 2026-10-15. Refreshed package guidance and updated upstream Anthropic and Vertex SDK dependencies. Review the source changelog for the dependency versions crossed by your upgrade.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/provider-anthropic/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/provider-anthropic/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 ## Recent changes
 
 | Version | Type | Summary |
 | --- | --- | --- |
+| `1.5.1` | Patch | Prevented an unhandled promise rejection from `AnthropicVertexClient` and `createAnthropicVertex` when the Vertex SDK's eager Google ADC lookup fails before any request. |
+| `1.5.0` | Minor | Added the callable `anthropic` provider with `listModels()`, `createAnthropic`, and `createAnthropicVertex`; the `AnthropicClient` and `AnthropicVertexClient` classes and namespace exports are unchanged. |
+| `1.4.5` | Patch | Updated `@anthropic-ai/sdk` to 1.19 and `@anthropic-ai/vertex-sdk` to 1.2. |
 | `1.4.4` | Patch | Raised the default `max_tokens` to a model-aware `16384` with a `4096` unknown-model fallback, preserved `providerOptions.max_tokens` when `maxTokens` is omitted, stripped `providerOptions.stream`, and streamed non-streaming calls internally above the SDK threshold. |
 | `1.4.3` | Patch | Claude Opus, Sonnet, and Haiku 5.5 and Fable and Mythos 5.1+ declare `forcedToolChoice: false`; forced tool choice is rejected and `extract()` falls back to `'auto'`. |
 | `1.4.2` | Patch | Declared `temperature: false`; the normalized `temperature` field is rejected with `CompletionCapabilityError` and never serialized. |

@@ -1,6 +1,14 @@
 # Releases
 
-Reviewed source release: `1.2.2`. The entries below preserve notable v0 history.
+Reviewed source release: `1.3.1`. The entries below preserve notable v0 history.
+
+## Changes in 1.3.1
+
+Reviewed `1.3.0` → `1.3.1` against SDK source on 2026-12-12. Refreshes upstream runtime dependencies within their current major versions, including `weaviate-client` 3.15.4. No Anvia API changed.
+
+## Changes in 1.3.0
+
+Reviewed `1.2.2` → `1.3.0` against SDK source on 2026-12-12. Part of the RAG developer-experience release: bundled vector stores gain `delete({ documentIds })`, and their adapter clients gain `[Symbol.asyncDispose]()`. See [vector stores](/sdk/knowledges/vector-stores).
 
 Reviewed `1.1.5` → `1.2.1` against SDK source on 2026-11-04. Version 1.2.0 added native `ne`, `in`, `gte`, and `lte` filters and n-ary `and`/`or`; 1.2.1 updates upstream dependencies. See [search and filters](/packages/weaviate/search-and-filters).
 
