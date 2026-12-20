@@ -117,9 +117,9 @@ For Drizzle and Prisma, `init` runs the schema generator shipped in the installe
 equivalent to:
 
 ```sh
-pnpm exec anvia-memory-drizzle init --schema src/db/schema.ts --write
-pnpm exec anvia-memory-prisma init --prisma-version 7 --schema prisma/schema.prisma --write
-pnpm exec anvia-memory-prisma init --prisma-version 8 --contract src/prisma/contract.prisma --write
+bunx anvia-memory-drizzle init --schema src/db/schema.ts --write
+bunx anvia-memory-prisma init --prisma-version 7 --schema prisma/schema.prisma --write
+bunx anvia-memory-prisma init --prisma-version 8 --contract src/prisma/contract.prisma --write
 ```
 
 `--append` adds `--append-to-schema` (or `--append-to-contract` for Prisma 8), and `--force` is

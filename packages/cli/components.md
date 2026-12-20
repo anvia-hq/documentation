@@ -15,6 +15,7 @@ the generated files.
 | `attachment` | `attachment` |
 | `markdown` | `markdown` |
 | `tool-fallback` | `tool-fallback` |
+| `generative-ui` | `generative-ui` |
 | `rsi-feedback` | `rsi-feedback` |
 | `rsi-diff` | `rsi-diff` |
 | `rsi-rollout` | `rsi-rollout` |
@@ -24,7 +25,8 @@ the generated files.
 Every file has a `.tsx` extension. The target is `@components/anvia/<filename>`, resolved through
 the `components` alias in `components.json`; a common result is `src/components/anvia/`.
 The `chat`, `thread`, `message`, and `markdown` items also provide stream reveal CSS with a
-reduced-motion fallback. The twelve items are the seven chat items and the five added in CLI `1.8.0`.
+reduced-motion fallback. The thirteen items are the eight chat items, including `generative-ui` added
+in CLI `1.10.0`, and the five RSI items added in CLI `1.8.0`.
 
 The chat items install the `@anvia/react` version recorded with the bundled registry. The five
 `rsi-*` items install `@anvia/rsi` instead, and every RSI item except `rsi-feedback` also pins the
@@ -108,6 +110,54 @@ The layout uses `h-full` and scrolling regions, so give its parent a height. Ens
 scans the generated files and your theme defines tokens such as `background`, `foreground`,
 `border`, and `muted-foreground`.
 
+## Render generative UI surfaces
+
+Install the `generative-ui` item to style composed `compose_ui` layouts and host live UI surfaces:
+
+```sh
+anvia ui add generative-ui
+```
+
+The item writes one editable `generative-ui.tsx` file. It exports `generativeUILayouts`, a
+`ComposedLayoutOverrides` map for `stack`, `grid`, `card`, `text`, `metric`, `badge`, `divider`,
+`tabs`, `button`, `input`, `select`, and `checkbox` components styled with Tailwind classes and
+shadcn theme tokens. It also exports `GenerativeUISurfaces` (and `GenerativeUISurfacesProps`), a
+client component that reads the active chat's surfaces and tool outputs, renders each surface with
+`UISurfaceRenderer` using `generativeUILayouts` by default, and dispatches `send_message` actions
+through `chat.sendMessage()` unless `autoSendMessage` is `false`. Pass `layouts` to override the
+generated layouts per host, or pass `components`, `componentSchemas`, `errorFallback`,
+`onWidgetError`, `maxDepth`, `onAction`, `onSubmitForm`, `onActionError`, and `className` through to
+the renderer.
+
+Mount it inside the same `ChatProvider` as your chat:
+
+```tsx
+'use client'
+
+import { createHttpClientTransport } from '@anvia/client'
+import { ChatProvider, useChat } from '@anvia/react'
+import { GenerativeUISurfaces } from './components/anvia/generative-ui'
+
+const transport = createHttpClientTransport({ endpoint: '/api/chat', format: 'jsonl' })
+
+export function SupportChat() {
+  const controller = useChat({ transport })
+
+  return (
+    <ChatProvider controller={controller}>
+      <GenerativeUISurfaces />
+    </ChatProvider>
+  )
+}
+```
+
+Adjust the relative import when your component alias uses a different directory. The host renders
+nothing when the chat has no active surfaces. It renders live surfaces from `anvia.ui.surface` or
+`a2ui` `data` events and does not render `compose_ui` tool parts on its own; to render those in your
+chat, configure a composed UI renderer with `generativeUILayouts`. Installing the item does not add
+tools to an agent. See [UI surfaces and catalog metadata](/packages/client/api-reference#ui-surfaces-and-catalog-metadata)
+and [Generative UI](/sdk/tools/generative-ui).
+
 ## Update generated components
 
 Preview a selected item, then apply its file changes:
@@ -118,7 +168,7 @@ anvia ui update composer --apply
 ```
 
 Multiple names are accepted, for example `ui update composer markdown`. With no names, the CLI
-checks all twelve registry items. File statuses are `up-to-date`, `modified`, and `missing`.
+checks all thirteen registry items. File statuses are `up-to-date`, `modified`, and `missing`.
 `modified` means the content differs from the CLI's bundled source; it does not distinguish an
 older version from your own edits. Applying changes replaces differing files without merging.
 
@@ -151,8 +201,8 @@ Install the CLI for the local registry-generation script, and install the contro
 used by the application:
 
 ```sh
-pnpm add -D @anvia/cli
-pnpm add @anvia/react@1.3.0 @anvia/client react react-dom
+bun add -d @anvia/cli
+bun add @anvia/react@1.3.0 @anvia/client react react-dom
 ```
 
 Save this as `create-anvia-registry.mjs` in the application root:
@@ -169,7 +219,7 @@ Generate the JSON and let shadcn install its files, dependency, and CSS:
 
 ```sh
 node create-anvia-registry.mjs
-pnpm dlx shadcn@4.21.1 add ./anvia-chat.registry.json --yes
+bunx shadcn@4.21.1 add ./anvia-chat.registry.json --yes
 ```
 
 Add shadcn's `--overwrite` flag only when you intend to replace existing application files.

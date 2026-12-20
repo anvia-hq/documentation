@@ -20,7 +20,7 @@ upsert → mark source version active → delete stale IDs.
 ## Setup
 
 ```sh
-pnpm add @anvia/core @anvia/transformers @anvia/pgvector
+bun add @anvia/core @anvia/transformers @anvia/pgvector
 ```
 
 ## Load and normalize

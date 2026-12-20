@@ -1,9 +1,10 @@
 # Releases
 
-The current release of `@anvia/channel-agent` on npm is **0.5.0**. Channels packages require Node.js 24 or later.
+The current release of `@anvia/channel-agent` on npm is **0.6.0**. Channels packages require Node.js 24 or later.
 
 | Version | Summary |
 | --- | --- |
+| `0.6.0` | Added opt-in tool-driven delivery (`deliveryMode: 'tools'`) with `createChannelTools()`: agents can send explicit messages, edit or delete their own messages, react to incoming messages, or stay silent without publishing final assistant output. Tools are scoped to the active conversation, owned message receipts persist across interactions, and response-driven delivery remains the default. |
 | `0.5.0` | Requires `@anvia/core` `^1.21.0`, redacts embedded credentials in approval previews, and keeps actions on placeholder edits. Also validates and reports `PartialDeliveryError` on multi-part provisional deliveries, routes interaction cancel store errors through `onError`, and propagates stream abort reasons accurately. Updated `@anvia/channel` to `0.5.0`. |
 | `0.4.3` | Added `runTimeoutMs` (default five minutes) to bound hung runs, and deletes the streaming placeholder when attachment delivery fails. |
 | `0.4.2` | Finishes delivering resumed interaction outcomes during shutdown before stopping the adapter. Refreshed dependencies and switched declaration generation to `tsc` for TypeScript 7. |

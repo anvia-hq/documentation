@@ -1,6 +1,10 @@
 # Releases
 
-Reviewed source release: `1.5.1`. The entries below summarize the 1.0 line and preserve notable v0 history.
+Reviewed source release: `1.5.2`. The entries below summarize the 1.0 line and preserve notable v0 history.
+
+## Changes in 1.5.2
+
+Reviewed `1.5.1` → `1.5.2` against SDK source on 2026-12-20. Dependency-only: moves `@anthropic-ai/sdk` to `^1.22.0` and `@anthropic-ai/vertex-sdk` to `^1.2.2` as part of the SDK-wide dependency refresh. No Anvia API changed.
 
 ## Changes in 1.5.1
 

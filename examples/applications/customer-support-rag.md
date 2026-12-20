@@ -27,16 +27,16 @@ escalation path.
 
 ## Prerequisites and packages
 
-- Node.js 22 or newer and pnpm 11 or newer.
+- Node.js 22 or newer and Bun 1.3.14 or newer.
 - OpenAI access to `gpt-5.6-sol` and `text-embedding-3-small`.
 - Two independently generated bearer tokens for the example roles.
 
 ```sh
 mkdir anv-support-rag && cd anv-support-rag
-pnpm init
-pnpm pkg set type=module scripts.dev="tsx src/server.ts"
-pnpm add @anvia/core @anvia/openai @hono/node-server hono zod
-pnpm add -D @types/node tsx typescript
+bun init
+bun pm pkg set type=module scripts.dev="tsx src/server.ts"
+bun add @anvia/core @anvia/openai @hono/node-server hono zod
+bun add -d @types/node tsx typescript
 mkdir -p src knowledge
 ```
 
@@ -321,7 +321,7 @@ Copy `.env.example` to `.env`, fill it, and load the values before starting the 
 set -a
 . ./.env
 set +a
-pnpm dev
+bun run dev
 ```
 
 In a second terminal, load `.env` and compare the roles:

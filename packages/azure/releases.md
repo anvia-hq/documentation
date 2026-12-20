@@ -1,7 +1,11 @@
 # Releases
 
-Reviewed source release: `1.1.0`. `@anvia/azure` graduated to v1 alongside the runtime packages; its release
+Reviewed source release: `1.1.1`. `@anvia/azure` graduated to v1 alongside the runtime packages; its release
 history starts at `0.1.x`.
+
+## Changes in 1.1.1
+
+Reviewed `1.1.0` → `1.1.1` against SDK source on 2026-12-20. Dependency-only: follows `@anvia/openai` 1.6.0, which moves the `openai` SDK range to `^7.77.0` and adds `gpt-6.3-astra` to its model list. Azure's own adapter code is unchanged.
 
 ## Changes in 1.1.0
 

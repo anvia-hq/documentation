@@ -5,7 +5,7 @@ Use `@anvia/logger` when agent lifecycle events should enter the same structured
 ## Install
 
 ```bash
-pnpm add @anvia/core @anvia/logger
+bun add @anvia/core @anvia/logger
 ```
 
 ## Attach an observer

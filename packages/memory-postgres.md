@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/memory-postgres @anvia/core
+bun add @anvia/memory-postgres @anvia/core
 ```
 
 The package includes `pg` and should use a version compatible with its declared `@anvia/core` dependency range.

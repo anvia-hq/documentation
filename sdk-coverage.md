@@ -6,7 +6,7 @@ only validate APIs present in examples; they cannot reveal an exported API that 
 ## Source and inventory
 
 `scripts/sdk-coverage.json` records 129 public entrypoints across 38 public SDK packages at reviewed
-source revision `065825350d1eacc0d03aa6c8c87f34c2786d3252`. Each entry links its owning guide and
+source revision `2c057cebff1c9f5e73269e4fab38a79065e7db11`. Each entry links its owning guide and
 reference, with an export-name count and SHA-256 snapshot. The checker resolves TypeScript exports
 from source, including re-exports and types; `@anvia/core/internal/*` is excluded, as would be any
 package marked private. A new/removed entrypoint or changed exported name set requires editorial
@@ -19,6 +19,19 @@ runtime tests. Types and aliases can belong to an existing feature/reference wit
 tutorial. The `features` entries tie selected APIs to complete examples and named offline tests, and
 one named test may cover more than one feature; `utilities` records reference coverage or a reason
 for excluding a dedicated tutorial.
+
+A sixth review, on 2026-12-20, moves the baseline from `06582535` to `2c057ceb`. It covers the
+generative UI upgrade (Core 1.28.0, Client 1.12.0, React 1.6.0/1.6.1, CLI 1.10.0, Extensions 0.9.0,
+Studio 1.11.1): exported name sets changed for `@anvia/core/ui` (28 → 91 exports), `@anvia/react/ui`
+(31 → 68), `@anvia/react` (141 → 178), `@anvia/client` (53 → 72), `@anvia/core` (305 → 306),
+`@anvia/core/tool` (58 → 59), and `@anvia/grok` (46 → 47). New feature entries tie the data-binding,
+surface, catalog-negotiation, and A2UI adapter contracts to complete checked examples and offline
+runtime tests. Provider model additions (`gpt-6.3-astra`, `grok-imagine-image-2.0` and
+`GROK_IMAGINE_IMAGE_2_0`), the dependency-refresh patch releases (sandbox 1.6.2, Anthropic 1.5.2,
+Azure 1.1.1, memory-prisma 1.5.1, Langfuse 1.4.4, Lens 1.3.4), and the Channels packages
+(`@anvia/channel-agent` 0.6.0, `@anvia/slack` 0.5.0, reviewed against Channels source `6a0e62a`) are
+covered on their package pages. Review the package release pages for the user-visible changes; the
+snapshot only proves the exported names.
 
 A fifth review, on 2026-12-12, moves the baseline from `a778f7f4` to `06582535`. It adds six public
 entrypoints: the `@anvia/extensions/tools/arxiv`, `/wikipedia`, `/youtube`, and `/weather` toolkits,
@@ -166,6 +179,10 @@ the full reviewed SDK revision from the inventory and runs these gates. The depl
 | Vector filters and metrics | [Metadata filters](/sdk/knowledges/metadata-filters) | N-ary operators, `ne`/`in`/`gte`/`lte`, euclidean scoring, and filtered search. |
 | Pipeline routing | [Branch selection](/sdk/pipelines/decisions-and-routing) | Only the chosen branch runs and the decision entry is retained in the output. |
 | Graph helpers | [Schema adapter reference](/packages/graph/api-reference#schema-adapter-helpers) | Invalid property values and reserved names. |
+| Generative UI data bindings | [Bindings and field checks](/sdk/tools/generative-ui) | JSON Pointer resolution, pointer safety, and declarative field validation. |
+| Generative UI surfaces | [Live surface reducer](/sdk/tools/generative-ui) | Surface creation, transient emission, and data updates. |
+| Generative UI catalog negotiation | [Client catalog metadata](/sdk/tools/generative-ui) | Metadata round-trip, invalid metadata, and UI-tool filtering. |
+| A2UI v1.0 adapter | [A2UI round-trip](/sdk/tools/generative-ui) | Message validation, surface application, and composed-node round-trip. |
 
 ## Integration utility decisions
 

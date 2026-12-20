@@ -1,6 +1,6 @@
 # @anvia/channel-agent
 
-`@anvia/channel-agent` connects one `Channel` adapter to one Anvia agent executor, owning everything between a platform event and a delivered reply: filtering, conversation serialization, prompt preparation, streaming edits, long-message splitting, and paused interactions.
+`@anvia/channel-agent` connects one `Channel` adapter to one Anvia agent executor, owning everything between a platform event and a delivered reply: filtering, conversation serialization, prompt preparation, streaming edits, long-message splitting, and paused interactions. Response-driven delivery is the default; opt-in tool-driven delivery lets the agent send explicit messages, edit or delete its own messages, react, or stay silent.
 
 Complete [Install and setup](/sdk/install-and-setup) first if you have not built an agent yet; start with [Your first agent](/sdk/your-first-agent).
 
@@ -38,31 +38,35 @@ const service = await serveChannelAgent({ channel, agent })
 
 Both functions return a `ChannelAgentService`, and both must be stopped.
 
+For tool-driven delivery, register `createChannelTools({ channel })` on the agent and set `deliveryMode: 'tools'`. See [Tool-driven delivery](/channels/channel-agent/delivery#tool-driven-delivery) for the tool list, conversation scoping, ownership, and cancellation behavior.
+
 ## Configuration options
 
 | Option | Purpose |
 | --- | --- |
 | `channel` | The adapter whose lifecycle the service owns |
 | `agent` | Executor with `generate()`, `stream()`, and optional `resume()`; an Anvia `Agent` satisfies it |
+| `deliveryMode` | `'response'` (default) publishes final assistant output; `'tools'` uses `createChannelTools()` for explicit delivery |
+| `onOutcome` | Observer receiving `{ outcome, event }` for each finished run; available in both delivery modes |
 | `shouldHandle` | Message filter; defaults to non-bot direct messages and mentions. Applies to `message` events only, not to commands or actions |
 | `createPrompt` | Prompt builder; defaults to `channelMessagePrompt()` under the `multimodal` policy (a custom builder owns its own attachment limits) |
 | `createSession` | Memory scope factory; defaults to sender-isolated sessions |
-| `renderOutcome` | Final response renderer; returns a string or `ChannelMessage` |
-| `streaming` | `enabled`, `placeholder`, `editIntervalMs` |
+| `renderOutcome` | Final response renderer for response delivery; returns a string or `ChannelMessage` |
+| `streaming` | `enabled`, `placeholder`, `editIntervalMs`; disabled in tool delivery |
 | `acknowledge` | Acceptance/completion reactions: a reaction string, full options, or `false` (default) |
 | `commands` | Slash-command handling: `true` (every command, from anyone), options with your own `shouldHandle` and per-name handlers, or `false` (default) |
 | `runTimeoutMs` | Per-run execution bound for `generate`, `stream`, and `resume`; default five minutes, `Infinity` disables it, maximum `2147483647` |
 | `multimodal` | Attachment limits, or `false` to reject file input |
 | `interactions` | Store, rendering, parsing, timeout, and cancel behavior, or `false` to disable |
-| `errorMessage` | Failure reply shown to users, or `false` to send nothing |
-| `emptyResponseMessage` | Reply when an outcome carries no visible text |
+| `errorMessage` | Failure reply shown to users in response delivery, or `false` to send nothing |
+| `emptyResponseMessage` | Reply fallback when rendered text is empty; automatic empty-response replies are not sent in tool delivery |
 | `onError` | Error observer receiving `(error, { stage, event })` |
 
 ## Continue with
 
 - [Filter events and scope memory](/channels/channel-agent/filtering) — routing and conversation sessions.
 - [Prompts and attachments](/channels/channel-agent/prompts) — multimodal prompt preparation.
-- [Streaming and delivery](/channels/channel-agent/delivery) — placeholders, edits, and splitting.
+- [Streaming and delivery](/channels/channel-agent/delivery) — placeholders, edits, splitting, and tool-driven delivery.
 - [Slash commands and acknowledgements](/channels/channel-agent/commands) — command handling and working reactions.
 - [Approvals and interactions](/channels/channel-agent/interactions) — paused tool approvals and questions.
 - [Shutdown and errors](/channels/channel-agent/operations) — error stages and graceful shutdown.

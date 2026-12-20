@@ -39,7 +39,7 @@ console.log({ images: response.images.length, mediaType: response.images[0].medi
 
 ## Run and expected behavior
 
-Run `pnpm tsx image-generation.ts`. A successful request writes `pipeline.png` and prints image
+Run `bunx tsx image-generation.ts`. A successful request writes `pipeline.png` and prints image
 count and MIME type. Generation may take longer than text and can reject prompts under provider
 policy.
 

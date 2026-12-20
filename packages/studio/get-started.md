@@ -3,7 +3,7 @@
 Install Studio beside Core in a local development entry point.
 
 ```sh
-pnpm add @anvia/studio @anvia/core
+bun add @anvia/studio @anvia/core
 ```
 
 Register agents and built pipelines, then bind the server to loopback:

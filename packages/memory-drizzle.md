@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/memory-drizzle @anvia/core drizzle-orm
+bun add @anvia/memory-drizzle @anvia/core drizzle-orm
 ```
 
 The package is ESM-only and should use a version compatible with its declared `@anvia/core` dependency range and `drizzle-orm >=0.45.4 <1.0.0`. Supply a PostgreSQL Drizzle database instance; the exported tables use `drizzle-orm/pg-core`.

@@ -1,8 +1,17 @@
 # CLI releases
 
 The CLI package versions independently from `@anvia/react` and the runtime SDK. The reviewed
-source release is `@anvia/cli` **1.9.0** (2026-12-12). Packages publish independently, so check
+source release is `@anvia/cli` **1.10.0** (2026-12-20). Packages publish independently, so check
 `anvia --version` before relying on a specific release.
+
+## Changes in 1.10.0
+
+Reviewed `1.9.0` → `1.10.0` against SDK source on 2026-12-20. Part of the generative UI upgrade
+(changeset 130b483): adds the `generative-ui` registry item (`anvia ui add generative-ui`), which
+scaffolds one editable `generative-ui.tsx` file with Tailwind/shadcn `generativeUILayouts` overrides
+and a `<GenerativeUISurfaces />` host wired to the active `ChatProvider`. The registry now has
+thirteen items, and `RegistryItemName` gains `'generative-ui'`. No command or flag changes. See
+[Editable components](/packages/cli/components#render-generative-ui-surfaces).
 
 ## Changes in 1.9.0
 
@@ -33,8 +42,9 @@ Reviewed `1.7.0` → `1.8.0` against SDK source on 2026-12-05. Adds five editabl
 `anvia ui` registry — `rsi-feedback`, `rsi-diff`, `rsi-rollout`, `rsi-approvals`, and `rsi-console` —
 built on `@anvia/rsi/client` and `@anvia/rsi/protocol`. The registry now installs more than
 `@anvia/react`: an RSI item pins the bundled `@anvia/rsi` version, and every RSI item except
-`rsi-feedback` also pins the `zod` peer range that `@anvia/rsi` declares. The registry has twelve
-items. See [Editable components](/packages/cli/components#registry-items).
+`rsi-feedback` also pins the `zod` peer range that `@anvia/rsi` declares. At that release the
+registry had twelve items; `generative-ui` was added in `1.10.0`. See
+[Editable components](/packages/cli/components#registry-items).
 
 ## Changes in 1.7.0
 
@@ -102,10 +112,11 @@ Reviewed `1.5.2` → `1.5.6` against SDK source on 2026-11-23. Adds richer vecto
 
 Reviewed `1.5.0` → `1.5.1` against SDK source on 2026-10-15. Bundled the durable-goals skill guidance for persisted handoffs, verified completion, budgets, and resumable sessions. UI installation and skills installation remain separate workflows.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/cli/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/2c057cebff1c9f5e73269e4fab38a79065e7db11/packages/cli/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.10.0` | Added the `generative-ui` registry item, scaffolding editable Tailwind/shadcn `generativeUILayouts` and `<GenerativeUISurfaces />`; the registry now has thirteen items. |
 | `1.9.0` | Made `bun` the package manager detection default when no `packageManager` field, lockfile, or `npm_config_user_agent` identifies one. No command or registry changes. |
 | `1.8.2` | Dependency refresh: updated `shadcn`. No Anvia API changes. |
 | `1.8.1` | Listed the `desktop-shell` image feature in `anvia sandbox create-image` help. |
@@ -128,10 +139,10 @@ See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eac
 Releases before `1.4.0` use root commands only:
 
 ```sh
-pnpm dlx @anvia/cli@1.3.0 init vite
-pnpm dlx @anvia/cli@1.3.0 add chat
-pnpm dlx @anvia/cli@1.3.0 update composer --overwrite
-pnpm dlx @anvia/cli@1.3.0 skills update --force
+bunx @anvia/cli@1.3.0 init vite
+bunx @anvia/cli@1.3.0 add chat
+bunx @anvia/cli@1.3.0 update composer --overwrite
+bunx @anvia/cli@1.3.0 skills update --force
 ```
 
 These commands remain aliases from `1.4.0` through `1.5.8` and were removed in `1.6.0`. Two behaviors

@@ -108,7 +108,7 @@ percentage.
 | Chat | `ChatProvider`, `ComposerPrimitive`, `ThreadPrimitive`, `useChatContext`, `useComposer`, `useThread`, `ComposerSubmitMessage`, `ComposerSubmitMessageArgs` |
 | CompletionPrimitive | `CompletionPrimitive`, `CompletionProvider`, `useCompletionContext`, `useCompletionInput` |
 | MessagePrimitive | `MessagePrimitive`, `useMessage`, `useMessagePart`, `MessageAttachmentPart`, `MessageEntityProps`, `MessagePartsFilter`, `MessageStreamOptions`, `MessageToolPart`, `MessageToolRenderWhen` |
-| Human input | `HumanInputPrimitive`, `useApproval`, `useHumanInput`, `useQuestion`, `useQuestionPrompt` |
+| Human input | `HumanInputPrimitive` (including `Responses` and `Response`), `useApproval`, `useHumanInput`, `useQuestion`, `useQuestionPrompt` |
 | Attachments and images | `AttachmentPrimitive`, `useAttachment`, `ImagePrimitive`, `useImage` |
 | Selection | `SelectionToolbarPrimitive`, `useSelectionToolbar`, `SelectionToolbarSelection` |
 | Context meter | `ContextMeterPrimitive`, `ContextMeterProps` |
@@ -117,7 +117,7 @@ percentage.
 | Shared context types | `ApprovalContextValue`, `AttachmentContextValue`, `ChatController`, `ChatProviderProps`, `CompletionController`, `CompletionInputContextValue`, `CompletionProviderProps`, `ComposerContextValue`, `ImageContextValue`, `MessageContextValue`, `MessagePartContextValue`, `QuestionContextValue`, `QuestionPromptContextValue`, `SelectionToolbarContextValue`, `ThreadContextValue` |
 | ComposerPrimitive types | `ComposerAttachmentInput`, `ComposerAttachmentsUpdate`, `ComposerEntitiesUpdate`, `ComposerEntity`, `ComposerEntityData`, `ComposerInputEntity`, `ComposerMessageMetadata`, `ComposerQuote`, `ComposerTriggerDefinition`, `ComposerTriggerItem`, `ComposerTriggerItems`, `ComposerTriggerItemsArgs`, `ComposerTriggerState`, `ComposerTriggerStateUpdate` |
 | Primitive types | `PrimitiveProps`, `PrimitiveRef` |
-| Generative UI (`@anvia/react/ui`) | `createToolUIRenderer`, `composeToolUIRenderers`, `createComposedUIRenderer`, `ComposedUITree`, `UIChart`, `UITable`, `UIStack`, `UIGrid`, `UICard`, `UIText`, plus their props and state types, all listed under `@anvia/react/ui` below |
+| Generative UI (`@anvia/react/ui`) | `ToolUIErrorBoundary`, `createToolUIRenderer`, `composeToolUIRenderers`, `createComposedUIRenderer`, `ComposedUITree`, `UISurfaceRenderer`, `A2UISurfaceRenderer`, `UIChart`, `UITable`, `UIStack`, `UIGrid`, `UICard`, `UIText`, `UIMetric`, `UIBadge`, `UIDivider`, `UITabs`, `UIButton`, `UIInput`, `UISelect`, `UICheckbox`, `useUISurfaces`, `useToolOutputs`, `useChatUISurfaces`, `useComposedUIRenderer`, `useGenerativeUI`, `useToolUIResponse`, plus their props and state types, all listed under `@anvia/react/ui` below |
 
 ## `@anvia/react/chat`
 
@@ -260,13 +260,14 @@ import {
 
 `HumanInputPrimitive` exposes:
 
-- `Panel` and `Status` for the overall pending-input state.
+- `Panel` and `Status` for the overall pending-input state. `Panel` renders approvals, questions, and responses (respecting its `filter`), and returns `null` only when all three are empty. `Status` counts pending items across all three collections; its render-function child receives the full `useHumanInput()` result.
 - `Approvals`, `Approval`, `ApprovalReason`, `Approve`, and `Reject` for tool decisions.
 - `Questions`, `Question`, `QuestionPrompt`, `QuestionChoice`, `QuestionTextAnswer`, and `QuestionSubmit` for structured answers.
+- `Responses` and `Response` for `tool-response` interactions, such as a generative UI form awaiting a submitted value. `Responses` accepts `filter` (`'pending'` by default, or `'all'`), `keepMounted`, and a node or render-function child receiving the interaction; it sets `data-state` to `empty` or `populated` and returns `null` when empty unless `keepMounted` is set. `Response` requires an `interaction` prop, sets `data-state` to the interaction status and `data-tool-name` to the tool name, and defaults to a `data-ui-slot="tool-response-pending"` placeholder reading `Waiting for response to <toolName>`.
 
 Collection parts establish the item contexts read by the corresponding hooks. This entry point also exports `ApprovalContextValue`, `QuestionContextValue`, and `QuestionPromptContextValue`.
 
-`useHumanInput()` returns `approvals`, `questions`, and `responses`, each shaped `{ all, pending }` over `ClientInteraction` entries whose `request` is the matching `AgentInteractionRequest`. `responses` holds `tool-response` requests collected by a generative UI tool. `Panel` and `Status` render and count only approvals and questions, so a pending `tool-response` is invisible to them: render it yourself from `responses`, then send `chat.respondToInteraction({ interactionId, response: { type: 'tool-response', output } })`. See [generative UI](/sdk/tools/generative-ui).
+`useHumanInput()` returns `approvals`, `questions`, and `responses`, each shaped `{ all, pending }` over `ClientInteraction` entries whose `request` is the matching `AgentInteractionRequest`. `responses` holds `tool-response` requests collected by an interactive UI tool. Render them with `HumanInputPrimitive.Responses` or a custom component, and send `chat.respondToInteraction({ interactionId, response: { type: 'tool-response', output } })` or use `useToolUIResponse()` from `@anvia/react/ui`, which correlates the interaction by `toolCallId`, validates the output against the declaration's `outputSchema`, and prevents duplicate submissions. See [generative UI](/sdk/tools/generative-ui).
 
 ## `@anvia/react/attachment`
 
@@ -575,24 +576,41 @@ Exports include `ChatProvider`, `CompletionProvider`, `ThreadListProvider`; ever
 
 ```ts
 import {
+  A2UISurfaceRenderer,
   ComposedUITree,
   composeToolUIRenderers,
   createComposedUIRenderer,
   createToolUIRenderer,
+  ToolUIErrorBoundary,
+  UIBadge,
+  UIButton,
   UICard,
   UIChart,
+  UICheckbox,
+  UIDivider,
   UIGrid,
+  UIInput,
+  UIMetric,
+  UISelect,
   UIStack,
+  UISurfaceRenderer,
   UITable,
+  UITabs,
   UIText,
+  useChatUISurfaces,
+  useComposedUIRenderer,
+  useGenerativeUI,
+  useToolOutputs,
+  useToolUIResponse,
+  useUISurfaces,
 } from '@anvia/react/ui'
 ```
 
 This entry point renders generative UI tool calls and is also re-exported from the `@anvia/react` root. It is experimental, and unlike the headless primitives its components are styled by default. The full workflow is in [generative UI](/sdk/tools/generative-ui).
 
-Value exports: `ComposedUITree`, `composeToolUIRenderers`, `createComposedUIRenderer`, `createToolUIRenderer`, `UICard`, `UIChart`, `UIGrid`, `UIStack`, `UITable`, `UIText`.
+Value exports: `A2UISurfaceRenderer`, `ComposedUITree`, `composeToolUIRenderers`, `createComposedUIRenderer`, `createToolUIRenderer`, `ToolUIErrorBoundary`, `UIBadge`, `UIButton`, `UICard`, `UIChart`, `UICheckbox`, `UIDivider`, `UIGrid`, `UIInput`, `UIMetric`, `UISelect`, `UIStack`, `UISurfaceRenderer`, `UITable`, `UITabs`, `UIText`, `useChatUISurfaces`, `useComposedUIRenderer`, `useGenerativeUI`, `useToolOutputs`, `useToolUIResponse`, `useUISurfaces`.
 
-Type exports: `ComposedComponentRendererMap`, `ComposedGap`, `ComposedRenderNode`, `ComposedRenderTreeInput`, `ComposedUITreeProps`, `CreateComposedUIRendererOptions`, `ToolUIRendererMap`, `ToolUIRenderFn`, `ToolUIState`, `UIToolDeclaration`, `UIToolSchema`, `UIToolSchemaOutput`, `UICardProps`, `UIChartProps`, `UIChartSeries`, `UIGridProps`, `UIStackProps`, `UITableCellValue`, `UITableColumn`, `UITableProps`, `UITextProps`.
+Type exports: `A2UISurfaceRendererProps`, `ComposedComponentRendererMap`, `ComposedGap`, `ComposedLayoutOverrides`, `ComposedRenderNode`, `ComposedRenderTreeInput`, `ComposedUIActionContext`, `ComposedUITreeProps`, `CreateComposedUIRendererOptions`, `CreateToolUIRendererOptions`, `ToolResponseInteraction`, `ToolUIErrorBoundaryProps`, `ToolUIRendererMap`, `ToolUIRenderFn`, `ToolUIState`, `UIBadgeProps`, `UIButtonProps`, `UICardProps`, `UIChartProps`, `UIChartSeries`, `UICheckboxProps`, `UIDividerProps`, `UIGridProps`, `UIInputProps`, `UIMetricProps`, `UISelectProps`, `UIStackProps`, `UISurfaceRendererProps`, `UITableCellValue`, `UITableColumn`, `UITableProps`, `UITabsProps`, `UITextProps`, `UIToolDeclaration`, `UIToolSchema`, `UIToolSchemaOutput`, `UseComposedUIRendererOptions`, `UseGenerativeUIComposeConfig`, `UseGenerativeUIOptions`, `UseGenerativeUIResult`, `UseToolUIResponseResult`.
 
 ### Tool renderers
 
@@ -626,15 +644,22 @@ type ToolUIRendererMap<Declarations extends readonly UIToolDeclaration[]> = {
   ) => ReactNode
 }
 
+type CreateToolUIRendererOptions = {
+  errorBoundary?: boolean | undefined
+  errorFallback?: ((error: Error, reset: () => void) => ReactNode) | undefined
+  onWidgetError?: ((error: Error) => void) | undefined
+}
+
 function createToolUIRenderer<const Declarations extends readonly UIToolDeclaration[]>(
   declarations: Declarations,
   renderers: ToolUIRendererMap<Declarations>,
+  options?: CreateToolUIRendererOptions,
 ): ToolUIRenderFn
 
 function composeToolUIRenderers(...renderers: readonly ToolUIRenderFn[]): ToolUIRenderFn
 ```
 
-`UIToolSchema` is structural, so the package does not depend on `zod`; a `defineUITool` declaration satisfies `UIToolDeclaration`. `UIToolMessagePart` and `UIError` come from `@anvia/client`, and `JsonValue` from `@anvia/core/completion`.
+`UIToolSchema` is structural, so the package does not depend on `zod`; a `defineUITool` declaration satisfies `UIToolDeclaration`. `UIToolMessagePart` and `UIError` come from `@anvia/client`, `JsonValue` from `@anvia/core/completion`, and the composed-node binding, check, action, tab, and select-option types from `@anvia/core/ui`.
 
 `createToolUIRenderer` validates `part.input` with `inputSchema.safeParse` and, when the declaration has one, `part.output` with `outputSchema.safeParse`, then passes a discriminated state to the matching renderer:
 
@@ -680,7 +705,26 @@ type ToolUIState<Input = unknown, Output = JsonValue> =
     }
 ```
 
+Validation failures carry a `UIError` with `name: 'UIToolValidationError'` and a message from the thrown error, the first schema issue, or a generic invalid-payload message.
+
+When `options.errorBoundary` is `true`, or when `errorFallback` or `onWidgetError` is supplied (and `errorBoundary` is not `false`), non-null widget output is wrapped in `ToolUIErrorBoundary`; synchronous renderer throws are also caught and re-rendered inside the boundary. The boundary's reset key combines `toolCallId`, part state, and, while input streams, input length. Without those options, `createToolUIRenderer` adds no boundary.
+
 A duplicate declaration or a declaration with no renderer throws a `TypeError` at creation. At render time a part whose tool name is not declared returns `null`, so the caller can fall back to its own tool display. `composeToolUIRenderers` returns the first non-null result of its renderers.
+
+### `ToolUIErrorBoundary`
+
+```ts
+type ToolUIErrorBoundaryProps = {
+  children?: ReactNode
+  fallback?: ((error: Error, reset: () => void) => ReactNode) | undefined
+  onError?: ((error: Error, info: ErrorInfo) => void) | undefined
+  resetKey?: string | undefined
+}
+
+class ToolUIErrorBoundary extends Component<ToolUIErrorBoundaryProps>
+```
+
+`ToolUIErrorBoundary` is a React class error boundary for generative UI widgets. A caught render error renders `fallback(error, reset)` when supplied, or a default `<div data-ui-component="error-boundary" role="alert">{error.message}</div>`. Calling `reset()` clears the caught error, and changing `resetKey` clears it automatically. `onError` receives the error and React's `ErrorInfo` from `componentDidCatch`. It catches render errors only; it does not authorize tool data or replace application error reporting.
 
 ### Composed renderers
 
@@ -705,24 +749,96 @@ type ComposedRenderNode =
   | {
       id: string
       kind: 'card'
-      title?: string
-      subtitle?: string
+      title?: ComposedDynamicValue<string>
+      subtitle?: ComposedDynamicValue<string>
       childIds: readonly string[]
     }
   | {
       id: string
       kind: 'text'
-      text: string
+      text: ComposedDynamicValue<string>
       variant?: 'body' | 'heading' | 'muted'
     }
   | {
       id: string
+      kind: 'metric'
+      label: ComposedDynamicValue<string>
+      value: ComposedDynamicValue<string | number>
+      change?: ComposedDynamicValue<string>
+      trend?: 'up' | 'down' | 'neutral'
+    }
+  | {
+      id: string
+      kind: 'badge'
+      text: ComposedDynamicValue<string>
+      tone?: 'neutral' | 'info' | 'success' | 'warning' | 'danger'
+    }
+  | {
+      id: string
+      kind: 'divider'
+      label?: string
+    }
+  | {
+      id: string
+      kind: 'tabs'
+      defaultTabId?: string
+      tabs: readonly ComposedTabItem[]
+    }
+  | {
+      id: string
+      kind: 'list'
+      itemsPath: string
+      itemTemplateId: string
+      emptyText?: string
+      gap?: ComposedGap
+    }
+  | {
+      id: string
+      kind: 'button'
+      label: ComposedDynamicValue<string>
+      variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+      action: ComposedUIAction
+    }
+  | {
+      id: string
+      kind: 'input'
+      name: string
+      label?: string
+      inputType?: 'text' | 'email' | 'number' | 'textarea'
+      placeholder?: string
+      defaultValue?: string
+      bindPath?: string
+      checks?: readonly ComposedUIFieldCheck[]
+    }
+  | {
+      id: string
+      kind: 'select'
+      name: string
+      label?: string
+      options: readonly ComposedSelectOption[]
+      defaultValue?: string
+      bindPath?: string
+      checks?: readonly ComposedUIFieldCheck[]
+    }
+  | {
+      id: string
+      kind: 'checkbox'
+      name: string
+      label: string
+      defaultChecked?: boolean
+      bindPath?: string
+      checks?: readonly ComposedUIFieldCheck[]
+    }
+  | {
+      id: string
       kind: string
-      props: unknown
+      props?: unknown
+      [key: string]: unknown
     }
 
 type ComposedRenderTreeInput = {
   rootId: string
+  data?: JsonObject
   nodes: readonly ComposedRenderNode[]
 }
 
@@ -732,29 +848,89 @@ type ComposedComponentRendererMap<Components extends readonly UIToolDeclaration[
   ) => ReactNode
 }
 
+type ComposedUIActionContext = {
+  data: JsonObject
+  formValues: Record<string, JsonValue>
+}
+
+type ComposedLayoutOverrides = {
+  stack?: (props: UIStackProps) => ReactNode
+  grid?: (props: UIGridProps) => ReactNode
+  card?: (props: UICardProps) => ReactNode
+  text?: (props: UITextProps) => ReactNode
+  metric?: (props: UIMetricProps) => ReactNode
+  badge?: (props: UIBadgeProps) => ReactNode
+  divider?: (props: UIDividerProps) => ReactNode
+  tabs?: (props: UITabsProps) => ReactNode
+  button?: (props: UIButtonProps) => ReactNode
+  input?: (props: UIInputProps) => ReactNode
+  select?: (props: UISelectProps) => ReactNode
+  checkbox?: (props: UICheckboxProps) => ReactNode
+}
+
 type ComposedUITreeProps = {
   tree: ComposedRenderTreeInput
   components: Record<string, (props: unknown) => ReactNode>
+  componentSchemas?: ReadonlyMap<string, UIToolSchema>
+  layouts?: ComposedLayoutOverrides
+  toolOutputs?: ReadonlyMap<string, JsonValue>
+  onAction?: (action: ComposedUIAction, context: ComposedUIActionContext) => void
+  onSubmitForm?: (values: Record<string, JsonValue>, data: JsonObject) => void
+  streaming?: boolean
   maxDepth?: number
+  maxRenderedNodes?: number
 }
 
 type CreateComposedUIRendererOptions = {
   loading?: () => ReactNode
   error?: (message: string) => ReactNode
+  layouts?: ComposedLayoutOverrides
+  toolOutputs?: ReadonlyMap<string, JsonValue>
+  onAction?: (
+    action: ComposedUIAction,
+    context: ComposedUIActionContext,
+    part: UIToolMessagePart,
+  ) => void
+  onSubmitForm?: (
+    values: Record<string, JsonValue>,
+    data: JsonObject,
+    part: UIToolMessagePart,
+  ) => void
+  /** Progressive partial-JSON rendering while input streams (default: true). */
+  progressive?: boolean
+  /** Wrap rendered trees in ToolUIErrorBoundary (default: true). */
+  errorBoundary?: boolean
+  errorFallback?: (error: Error, reset: () => void) => ReactNode
+  onWidgetError?: (error: Error) => void
   maxDepth?: number
+  maxRenderedNodes?: number
 }
 
 function ComposedUITree(props: ComposedUITreeProps): ReactElement
 
 function createComposedUIRenderer<const Components extends readonly UIToolDeclaration[]>(
-  declaration: UIToolDeclaration<string, UIToolSchema<ComposedRenderTreeInput>, undefined>,
+  declaration: UIToolDeclaration<
+    string,
+    UIToolSchema<ComposedRenderTreeInput>,
+    UIToolSchema | undefined
+  >,
   components: Components,
   renderers: ComposedComponentRendererMap<Components>,
   options?: CreateComposedUIRendererOptions,
 ): ToolUIRenderFn
 ```
 
-`createComposedUIRenderer` returns `null` for any other tool name, renders `options.loading()` (or an empty `data-ui-component="compose-loading"` element) while input streams, and reports a failed call or an unparsable tree through `options.error(message)` (or a `role="alert"` element). A payload that parses is rendered with `ComposedUITree`, which renders nothing for a node deeper than `maxDepth` (6 by default) or for a node it cannot resolve. Component nodes are unwrapped into the renderers passed in `components`; a duplicate or missing component renderer throws at creation. `options.maxDepth` is forwarded to `ComposedUITree` and is unbounded when omitted, because the composed tool's own schema already enforces depth and node count; pass it only when the renderer needs a stricter bound.
+`ComposedDynamicValue`, `ComposedUIFieldCheck`, `ComposedUIAction`, `ComposedTabItem`, and `ComposedSelectOption` are exported by `@anvia/core/ui`. `JsonObject` and `JsonValue` come from `@anvia/core/completion`.
+
+`createComposedUIRenderer` returns `null` for any other tool name. While input streams, progressive rendering is on by default: it parses the partial JSON with `parsePartialComposedUITree`, and when the partial tree has a `rootId` and a node with that id, renders it inside `<div data-streaming="true" data-ui-component="compose-streaming">` with `streaming` enabled. If no partial tree is ready (or `progressive` is `false`), it renders `options.loading()` or an empty `<div data-ui-component="compose-loading" />`. A failed call reports through `options.error(part.error.message)` or a `role="alert"` `data-ui-component="compose-error"` element; an unparsable final payload reports through `options.error(message)` or a `role="alert"` `data-ui-component="compose-invalid"` element. A payload that parses is rendered with `ComposedUITree`.
+
+`ComposedUITree` renders nothing for a node deeper than `maxDepth` (6 by default), a missing or repeated/cyclic node id, or nodes beyond `maxRenderedNodes` (500 by default). `createComposedUIRenderer` uses `options.maxDepth` when set; otherwise it allows 6 levels while streaming and is unbounded for the final payload, and forwards `maxRenderedNodes`. Component nodes are unwrapped into the renderers passed in `components`; when `componentSchemas` has a schema for the node kind, resolved props are validated, and invalid props render nothing while `streaming` is true or a `data-ui-component="compose-invalid"` alert otherwise. A duplicate or missing component renderer throws at creation.
+
+`createComposedUIRenderer` wraps rendered trees in `ToolUIErrorBoundary` by default; set `errorBoundary: false` to disable it. `errorFallback` and `onWidgetError` are forwarded to the boundary, whose reset key includes the streaming input length so a new partial payload retries rendering. `options.onAction` and `options.onSubmitForm` receive the originating tool part as their third argument.
+
+`layouts` replaces any built-in renderer by kind (`stack`, `grid`, `card`, `text`, `metric`, `badge`, `divider`, `tabs`, `button`, `input`, `select`, `checkbox`) while the built-in defaults remain for omitted keys. `list` nodes render through the stack override and set `data-ui-component="list"` or `data-ui-component="list-empty"`; rendered nodes are wrapped in `data-ui-node` containers with `display: contents`.
+
+Dynamic values resolve `$path` against the tree data model (and the current list item) and `$refToolCallId` against `toolOutputs` (merged with completed tool outputs by the chat-wired hooks). Input, select, and checkbox nodes keep form state, support `bindPath` and `defaultValue`/`defaultChecked`, and evaluate `checks` on change and on `submit_form`. A `submit_form` action validates reachable fields (scoped to `formId` when present, otherwise the root), sets field errors, switches to the first tab containing an invalid field, and skips callbacks when validation fails. A valid submit calls `onSubmitForm(values, data)` and then `onAction(action, context)`. Absolute `bindPath` edits update the data model and are preserved as dirty local values across incoming `tree.data` patches. List rows scope field keys (for example `rows[0].title`) and their bindings per item.
 
 ### Components and attributes
 
@@ -818,9 +994,178 @@ type UITextProps = {
   className?: string
   style?: CSSProperties
 }
+
+type UIMetricProps = {
+  label: string
+  value: string | number
+  change?: string
+  trend?: 'up' | 'down' | 'neutral'
+  className?: string
+  style?: CSSProperties
+}
+
+type UIBadgeProps = {
+  text: string
+  tone?: 'neutral' | 'info' | 'success' | 'warning' | 'danger'
+  className?: string
+  style?: CSSProperties
+}
+
+type UIDividerProps = {
+  label?: string
+  className?: string
+  style?: CSSProperties
+}
+
+type UITabsProps = {
+  tabs: readonly { id: string; label: string; content: ReactNode }[]
+  defaultTabId?: string
+  activeTabId?: string
+  onTabChange?: (tabId: string) => void
+  className?: string
+  style?: CSSProperties
+}
+
+type UIButtonProps = {
+  label: string
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  onClick: () => void
+  className?: string
+  style?: CSSProperties
+}
+
+type UIInputProps = {
+  name: string
+  label?: string
+  inputType?: 'text' | 'email' | 'number' | 'textarea' | 'password'
+  placeholder?: string
+  value: string
+  error?: string
+  onChange: (value: string) => void
+  className?: string
+  style?: CSSProperties
+}
+
+type UISelectProps = {
+  name: string
+  label?: string
+  options: readonly ComposedSelectOption[]
+  value: string
+  error?: string
+  onChange: (value: string) => void
+  className?: string
+  style?: CSSProperties
+}
+
+type UICheckboxProps = {
+  name: string
+  label: string
+  checked: boolean
+  error?: string
+  onChange: (checked: boolean) => void
+  className?: string
+  style?: CSSProperties
+}
 ```
 
-Each component sets inline defaults and stable attributes so an application can restyle it without replacing it. `data-ui-component` is `chart`, `table`, `stack`, `grid`, `card`, or `text`. Slots add `data-ui-slot`: `title`, `legend`, `legend-item`, and `legend-swatch` in a chart, `card-header`, `card-title`, `card-subtitle`, and `card-body` in a card. Layout parts add `data-direction`, `data-columns`, or `data-variant`, and chart series colors read `--anvia-chart-1` through `--anvia-chart-5` with fallbacks. `className` and `style` are applied last, so they win. See [components and theming](/packages/react/components-and-theming).
+Each component sets inline defaults and stable attributes so an application can restyle it without replacing it. `data-ui-component` is `chart`, `table`, `stack`, `grid`, `card`, `text`, `metric`, `badge`, `divider`, `tabs`, `button`, `input`, `select`, or `checkbox`; surface and renderer wrappers add `surface`, `error-boundary`, `compose-loading`, `compose-streaming`, `compose-error`, `compose-invalid`, `list`, or `list-empty`, and component nodes use their node kind. Slots add `data-ui-slot`: `title`, `legend`, `legend-item`, and `legend-swatch` in a chart; `card-header`, `card-title`, `card-subtitle`, and `card-body` in a card; `metric-label`, `metric-value`, and `metric-change` in a metric; `tabs-list` and `tabs-panel` in tabs; and `field-error` on form-control error messages. Layout and control parts add `data-direction`, `data-columns`, `data-variant`, `data-trend`, `data-tone`, `data-state` (`active`/`inactive` on tabs), `aria-invalid`, and `aria-describedby`. Chart series colors read `--anvia-chart-1` through `--anvia-chart-5` with fallbacks. `className` and `style` are applied last, so they win. `UITabs` is controlled when `activeTabId` is supplied and uncontrolled otherwise; `UIInput`, `UISelect`, and `UICheckbox` render accessible labels and a `role="alert"` error slot when `error` is set. See [components and theming](/packages/react/components-and-theming).
+
+### Surface renderers
+
+```ts
+type UISurfaceRendererProps = {
+  surface: UISurfaceState
+  components?: Record<string, (props: unknown) => ReactNode>
+  componentSchemas?: ReadonlyMap<string, UIToolSchema>
+  layouts?: ComposedLayoutOverrides
+  toolOutputs?: ReadonlyMap<string, JsonValue>
+  onAction?: (action: ComposedUIAction, context: ComposedUIActionContext) => void
+  onSubmitForm?: (values: Record<string, JsonValue>, data: JsonObject) => void
+  errorFallback?: (error: Error, reset: () => void) => ReactNode
+  onWidgetError?: (error: Error) => void
+  maxDepth?: number
+}
+
+type A2UISurfaceRendererProps = {
+  messages: readonly A2UIMessage[]
+  surfaceId?: string
+  components?: Record<string, (props: unknown) => ReactNode>
+  componentSchemas?: ReadonlyMap<string, UIToolSchema>
+  layouts?: ComposedLayoutOverrides
+  onAction?: (action: ComposedUIAction, context: ComposedUIActionContext) => void
+  onSubmitForm?: (values: Record<string, JsonValue>, data: JsonObject) => void
+  errorFallback?: (error: Error, reset: () => void) => ReactNode
+  onWidgetError?: (error: Error) => void
+  maxDepth?: number
+}
+
+function UISurfaceRenderer(props: UISurfaceRendererProps): ReactElement
+
+function A2UISurfaceRenderer(props: A2UISurfaceRendererProps): ReactElement
+```
+
+`UISurfaceRenderer` renders one live mutable surface (`UISurfaceState` from `@anvia/client`) through `ComposedUITree`, wrapped in a `ToolUIErrorBoundary` and a `<div data-ui-component="surface" data-surface-id={surface.surfaceId}>` container. It resets the tree when `surfaceId` changes and resets the error boundary when the surface object is patched with a new reference. `A2UISurfaceRenderer` applies A2UI v1.0 wire messages (`createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`) with `applyA2UIMessages` and renders the named `surfaceId` (or every active surface when omitted) through `UISurfaceRenderer`; a missing `surfaceId` renders `null`. Both accept the same component, schema, layout, action, form-submit, boundary, and depth options as `ComposedUITree`/`createComposedUIRenderer` where applicable. `A2UISurfaceRenderer` has no `toolOutputs` prop.
+
+### Chat-wired generative UI hooks
+
+```ts
+function useUISurfaces(messages: readonly UIMessage[]): ReadonlyMap<string, UISurfaceState>
+function useToolOutputs(messages: readonly UIMessage[]): ReadonlyMap<string, JsonValue>
+function useChatUISurfaces(): ReadonlyMap<string, UISurfaceState>
+function useToolUIResponse<
+  Name extends string,
+  InputSchema extends UIToolSchema,
+  OutputSchema extends UIToolSchema | undefined = undefined,
+>(
+  definition: UIToolDeclaration<Name, InputSchema, OutputSchema>,
+  toolCallId: string,
+): UseToolUIResponseResult<
+  OutputSchema extends UIToolSchema ? UIToolSchemaOutput<OutputSchema> : JsonValue
+>
+function useComposedUIRenderer<const Components extends readonly UIToolDeclaration[]>(
+  declaration: UIToolDeclaration<
+    string,
+    UIToolSchema<ComposedRenderTreeInput>,
+    UIToolSchema | undefined
+  >,
+  components: Components,
+  renderers: ComposedComponentRendererMap<Components>,
+  options?: UseComposedUIRendererOptions,
+): ToolUIRenderFn
+function useGenerativeUI<
+  const Declarations extends readonly UIToolDeclaration[] = readonly [],
+  const ComposedComponents extends readonly UIToolDeclaration[] = readonly [],
+>(
+  options?: UseGenerativeUIOptions<Declarations, ComposedComponents>,
+): UseGenerativeUIResult
+```
+
+These hooks are exported from `@anvia/react/ui` and re-exported from the root. `useUISurfaces(messages)` and `useToolOutputs(messages)` are memoized pure helpers over a `UIMessage[]`; the chat-wired hooks require `ChatProvider`. `useComposedUIRenderer`, `useGenerativeUI`, and `useToolUIResponse` wire tool outputs, `send_message` actions, `submit_form` responses, and validated `tool-response` submissions to the active chat controller. See the [hook API reference](/packages/react/api-reference#generative-ui-hooks) for options, automatic behavior, and error reporting, and [generative UI](/sdk/tools/generative-ui) for the end-to-end workflow.
+
+```ts anvia-check
+import { defineComposeUITool, showTable } from '@anvia/core/ui'
+import { createComposedUIRenderer } from '@anvia/react/ui'
+
+const composeUI = defineComposeUITool({ components: [showTable] })
+
+export const renderComposed = createComposedUIRenderer(
+  composeUI,
+  [showTable],
+  {
+    show_table: (props) => props.title ?? `${props.rows.length} rows`,
+  },
+  {
+    layouts: {
+      card: ({ title }) => title ?? 'Card',
+    },
+    onAction: (action) => {
+      if (action.type === 'send_message') {
+        void action.prompt
+      }
+    },
+  },
+)
+```
 
 ## Styling contract
 

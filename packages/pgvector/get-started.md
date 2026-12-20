@@ -1,7 +1,7 @@
 # Get started
 
 ```sh
-pnpm add @anvia/core @anvia/pgvector pg pgvector
+bun add @anvia/core @anvia/pgvector pg pgvector
 ```
 
 ```ts

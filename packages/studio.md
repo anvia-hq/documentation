@@ -7,7 +7,7 @@ context, explore a knowledge graph, replay pipeline runs, and review local trace
 ## Install
 
 ```bash
-pnpm add @anvia/core @anvia/studio
+bun add @anvia/core @anvia/studio
 ```
 
 ## Start Studio

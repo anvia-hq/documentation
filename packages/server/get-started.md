@@ -3,7 +3,7 @@
 Install Server with Core and the framework-neutral client protocol:
 
 ```sh
-pnpm add @anvia/core @anvia/client @anvia/server
+bun add @anvia/core @anvia/client @anvia/server
 ```
 
 ```ts

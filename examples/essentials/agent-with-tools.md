@@ -5,10 +5,10 @@ This recipe creates an order-status agent that calls typed application code and 
 ## 1. Install the dependencies
 
 ```sh
-pnpm init
-pnpm pkg set type=module
-pnpm add @anvia/core @anvia/openai zod
-pnpm add --save-dev tsx typescript @types/node
+bun init
+bun pm pkg set type=module
+bun add @anvia/core @anvia/openai zod
+bun add -d tsx typescript @types/node
 ```
 
 Set `OPENAI_API_KEY` in the server environment.
@@ -90,7 +90,7 @@ if (result.type === 'blocked') throw new Error(`Agent blocked at ${result.stage}
 console.log(result.output)
 ```
 
-Run it with `pnpm tsx agent.ts`. The console first shows the service lookup, then the agent's final answer.
+Run it with `bunx tsx agent.ts`. The console first shows the service lookup, then the agent's final answer.
 
 ## Secure the real boundary
 

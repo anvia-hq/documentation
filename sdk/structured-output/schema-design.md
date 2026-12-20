@@ -5,7 +5,7 @@ The schema is the contract product code will trust after validation. Design it f
 ## 1. Define a narrow schema
 
 ```sh
-pnpm add zod
+bun add zod
 ```
 
 Anvia requires Zod 4. Install a version satisfying the `zod` peer dependency in your installed `@anvia/core` package. Schema conversion uses Zod 4's `z.toJSONSchema()`, which carries `.describe()` and `.meta()` metadata into the converted schema; `.meta()` is an authoring API on your side, not something Anvia calls. Zod 3 is not supported.
@@ -28,7 +28,7 @@ Prefer enums over open-ended labels, booleans over ambiguous status text, and bo
 Parsed completions also accept any [Standard Schema](https://standardschema.dev), so Valibot (or ArkType and other implementing libraries) works wherever `generateCompletion()` or `streamCompletion()` takes an `outputSchema`. Agent output schemas, extractors, and tool schemas stay Zod-only.
 
 ```sh
-pnpm add valibot @valibot/to-json-schema
+bun add valibot @valibot/to-json-schema
 ```
 
 ```ts

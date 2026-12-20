@@ -1,7 +1,20 @@
 # Releases
 
-The reviewed source release is `@anvia/core` **1.27.1**. The source changelog is authoritative; the
+The reviewed source release is `@anvia/core` **1.28.0**. The source changelog is authoritative; the
 entries below summarize recent v1 changes and preserve notable v0 compatibility milestones.
+
+## Changes in 1.28.0
+
+Reviewed `1.27.1` → `1.28.0` against SDK source on 2026-12-20. Upgrades the experimental generative UI stack with A2UI-inspired capabilities:
+
+- `createUITool` accepts `formatModelOutput(output, args)` to split the full validated UI output (streamed on `tool_result`) from the compact formatted tool result recorded for the model. Toolkits and `@anvia/extensions` wrappers preserve it.
+- `compose_ui` gains `metric`, `badge`, `divider`, `tabs`, `list`, `button`, `input`, `select`, and `checkbox` primitives, a `data` model, RFC 6901 JSON Pointer bindings (`$path`, `$refToolCallId`), declarative field checks (`evaluateFieldChecks`), a default worked example, and `outputSchema` / `requiresResponse` support through `createComposeUITool`.
+- `parsePartialComposedUITree` extracts completed nodes from streaming `compose_ui` JSON for progressive rendering.
+- `ToolCallContext.emitData` and `emitUISurface` stream live mutable UI surfaces (`anvia.ui.surface`) through `agent.stream()` `data` events, with immutable reducers (`applyUISurfaceEvent`, `applyUISurfaceEvents`) and strict-JSON validation.
+- `createUICatalogMetadata`, `readUICatalogFromMetadata`, and `filterToolsForUICatalog` negotiate supported client UI tools and capabilities through request metadata.
+- A zero-dependency bidirectional A2UI v1.0 adapter adds `isA2UIMessage`, `a2uiComponentsToComposedNodes`, `composedNodesToA2UIComponents`, `a2uiToAnviaSurfaceEvents`, `anviaSurfaceToA2UIMessages`, and `applyA2UIMessages`.
+
+Companion packages add the matching browser and tooling support: `@anvia/client` 1.12.0 forwards `data` events and reduces live surfaces, `@anvia/react` 1.6.0 adds error boundaries, layout overrides, progressive streaming, interactive form controls, chat-wired hooks, and surface/A2UI renderers, `@anvia/cli` 1.10.0 adds the `generative-ui` registry item, `@anvia/extensions` preserves `formatModelOutput` and adds `compose: true` to `ui()`, and `@anvia/studio` renders `compose_ui` calls in Playground. See [Generative UI](/sdk/tools/generative-ui).
 
 ## Changes in 1.27.1
 
@@ -57,10 +70,11 @@ Reviewed `1.17.3` → `1.21.1` against SDK source on 2026-11-23. Adds the contex
 
 Reviewed `1.9.0` → `1.17.3` against SDK source on 2026-11-04. Added OpenAI Decisions and typed refusal errors (1.10), active-loop compaction and broader credential redaction (1.11), summary temperature omission (1.11.1), question-tool defaults and input limits (1.12), durable steering protocol 4 (1.13), observer failure reporting (1.14), replay-aware durable tracing (1.14.1), Pipeline decision and route stages (1.15), richer vector metrics and filters (1.16), model-listing metadata (1.17.0 and 1.17.1), and bounded media estimates plus optional compaction temperature (1.17.3). See [Decisions](/sdk/decisions), [compaction](/sdk/memory/compaction), [observability](/sdk/observability), and [Pipeline decisions and routing](/sdk/pipelines/decisions-and-routing).
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/core/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/2c057cebff1c9f5e73269e4fab38a79065e7db11/packages/core/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.28.0` | Expanded generative UI: `formatModelOutput` model/UI payload split, `compose_ui` primitives with JSON Pointer bindings and field checks, progressive partial-JSON parsing, live mutable surfaces via `emitData`/`emitUISurface`, client catalog negotiation, and a bidirectional A2UI v1.0 adapter. |
 | `1.27.1` | Dependency refresh: optional `@valibot/to-json-schema` peer moved to `^1.8.1`. No Anvia API changes. |
 | `1.27.0` | Added experimental generative UI: `@anvia/core/ui` `defineUITool`/`createUITool`, composed UI tools with `UIStack`/`UIGrid`/`UICard`/`UIText` layout primitives, and the `tool-response` interaction kind with `requiresResponse` and `parseOutput` validation; renderers live in `@anvia/react`. |
 | `1.26.0` | Exposed `Pipeline.inputSchema` through every derived stage, added stage `input` and `output` to `stage_started` and `stage_completed` run events, and accepted terminal responses that split text into several parts via `text_delta` ids. |

@@ -206,6 +206,8 @@ const tool = createTool({
 
 `inputSchema` always validates arguments before execution. `outputSchema` is optional; when present, it validates and types the handler result. `requiresApproval` accepts a boolean, `{ reason? }`, or a callback returning one of those values or `false`. Use `handler`; the older `execute` spelling still works but is deprecated for the next major, and supplying both throws. Optional `examples: [{ input, note? }]` are validated at creation and appended to the model-facing description, costing prompt tokens on every turn.
 
+`ToolCallContext` passes `abortSignal`, `operationId`, `emitStreamEvent`, and `emitData(event)` to the handler. `emitData` takes `{ name, data, transient? }` (a strict JSON payload with a nonblank name), emits a `data` event into the active `agent.stream()` run, and is a no-op during `agent.generate()`; see [generative UI](/sdk/tools/generative-ui#stream-live-ui-surfaces). `Tool.requiresResponse` and `Tool.parseOutput(output)` are the runtime contract behind `tool-response` interactions. `Tool.formatModelOutput?(output, args)` is an optional method returning a string, strict JSON value, or `ToolOutput.content(...)`: when present on a successful tool, the full output is streamed on `tool_result` for UI rendering while the recorded tool result sent to the model uses the formatted value. `createUITool` exposes it as an option, and toolkits, tool indexes, and `@anvia/extensions` wrappers preserve it.
+
 Create a semantic tool catalog with:
 
 ```ts
@@ -261,8 +263,9 @@ The continuation must return to the originating agent. Approval is orchestration
 
 ## Generative UI tools
 
-Import from `@anvia/core/ui` (1.27.0+). A UI tool is an ordinary `Tool` whose call the client renders as a
-component; the declaration is shared by the server and the client, and `createUITool` builds the runtime tool.
+Import from `@anvia/core/ui` (1.27.0+, expanded in 1.28.0). A UI tool is an ordinary `Tool` whose call the client
+renders as a component; the declaration is shared by the server and the client, and `createUITool` builds the
+runtime tool.
 
 ```ts
 import { createUITool, defineUITool, showChart } from '@anvia/core/ui'
@@ -286,15 +289,118 @@ const chartTool = createUITool(showChart)
 optional `requiresApproval`, optional `examples`). A declaration with `outputSchema` needs a `handler` unless it
 is created with `requiresResponse: true`, which suspends the run as a `tool-response` interaction instead; an
 interactive tool cannot also declare `handler` or `requiresApproval`. A display-only tool answers the model
-with `DEFAULT_UI_TOOL_ACKNOWLEDGEMENT`.
+with `DEFAULT_UI_TOOL_ACKNOWLEDGEMENT`. `createUITool` accepts `formatModelOutput(output, args)` for
+display-only, data-backed, and `requiresResponse` tools: the full validated output streams on `tool_result`
+for UI rendering, while the recorded tool result sent to the model carries the formatted string, strict JSON
+value, or `ToolOutput.content(...)`. The formatter is skipped for failed calls, rejected approvals, and
+middleware-replaced results, and applies to resumed `requiresResponse` output.
+
+### Composed UI (`compose_ui`)
+
+`defineComposeUITool(options?)` declares a flat, ID-referenced tree tool with optional `data`, default name
+`compose_ui`, `maxDepth` `DEFAULT_COMPOSE_UI_MAX_DEPTH` (6), and `maxNodes` `DEFAULT_COMPOSE_UI_MAX_NODES`
+(40). Options are `name`, `description`, `components` (`{ name, inputSchema }[]`), `outputSchema`, `examples`
+(`{ input, note? }[]` or `false`), `maxDepth`, and `maxNodes`. The default description states both caps and
+binding syntax. Unless `examples: false`, a declaration with `maxDepth >= 2` and `maxNodes >= 4` includes one
+built-in worked example rendered into the model-facing description.
+
+Reserved primitive kinds are `stack`, `grid`, `card`, `text`, `metric`, `badge`, `divider`, `tabs`, `list`,
+`button`, `input`, `select`, and `checkbox`; registering one as a component, or repeating a component name,
+throws a `TypeError`. The generated input schema enforces at least one node, unique node IDs, a `rootId` that
+matches a node, no cycles or shared node references, existing child targets (including tab children and list
+templates), unique tab IDs, a matching `defaultTabId`, the depth cap, and the node-count cap.
+`validateComposedUITree(input, { maxDepth?, maxNodes? })` applies the same checks outside a tool call and
+returns an error message or `undefined`. `createComposeUITool(definition, options?)` delegates to
+`createUITool`, so it supports `handler`, `requiresResponse: true`, `requiresApproval`, and
+`formatModelOutput` under the same rules; declaring `outputSchema` types interactive form submissions.
+Composed nodes include dynamic values (`ComposedDynamicValue<T>`), button actions (`send_message`,
+`client_action`, `submit_form`), and form controls with `bindPath` and `checks`.
+
+### Data bindings and field checks
+
+A dynamic binding is either `{ $path: string }` (RFC 6901 JSON Pointer into `data`; inside a list item a
+pointer without a leading `/` resolves against the item; `@index` resolves to the item index; `~1`/`~0`
+escapes decode; forbidden `__proto__`/`constructor`/`prototype` segments resolve to `undefined`) or
+`{ $refToolCallId: string, path?: string }` (a prior tool output, optionally dereferenced by JSON Pointer).
+`resolveBoundValue(value, context)` resolves one binding, `resolveBoundProps(value, context)` resolves nested
+bindings and strips forbidden keys, `resolveJsonPointer(root, pointer)` reads safely, and
+`setJsonPointer(root, pointer, value)` returns an immutable copy with array append (`'-'`), `RangeError` for
+invalid indices, and `TypeError` for forbidden segments. `parseJsonPointer`, `isDataPathBinding`,
+`isToolOutputRefBinding`, and `isDynamicBinding` expose the primitives. Client surfaces supply tool outputs via
+`extractToolOutputsFromMessages(messages)` from `@anvia/client`.
+
+`evaluateFieldChecks(value, checks)` returns the first failing message or `undefined` for declarative rules
+`required` (fails on `undefined`, `null`, blank strings, and `false`), `minLength`, `maxLength`, `min`, `max`
+(empty values skipped; numeric strings accepted), `pattern` (nonempty strings; rejects unsafe/overlong patterns
+and inputs over 4,096 characters), and `email` (nonempty strings; max 320 characters). Each rule accepts an
+optional `message` overriding its default text.
+
+`parsePartialComposedUITree(raw)` extracts `{ rootId?, data?, nodes, complete }` from a streaming
+`compose_ui` JSON string for progressive rendering; completed node objects are returned while the trailing
+node is still arriving.
+
+### Mutable UI surfaces and data events
+
+`ANVIA_UI_SURFACE_EVENT` is `'anvia.ui.surface'`. Surface events are `create` (`surfaceId`, `rootId`,
+`nodes`, optional `data`, `catalogId`), `update_components` (`surfaceId`, `nodes`, optional `rootId`; merges
+nodes by ID), `update_data` (`surfaceId`, optional `path`, `value`; shallow-merges when path is omitted, replaces
+root for `'/'`, otherwise uses `setJsonPointer`), and `delete` (`surfaceId`).
+`isUISurfaceEvent(value)` validates the event shape and safe pointer paths; `createUISurfaceDataEvent(event)`
+wraps one as `{ name, data }`; `applyUISurfaceEvent(surfaces, event)` and
+`applyUISurfaceEvents(surfaces, events)` reduce immutably into `Map<string, UISurfaceState>`.
+
+`emitUISurface(context, event, { transient? })` validates the event, strips explicit `undefined` properties,
+requires strict JSON, and forwards `{ name: 'anvia.ui.surface', data, transient? }` through
+`ToolCallContext.emitData` into the active `agent.stream()` run. It is a no-op during `agent.generate()` and
+for direct calls without `emitData`; events are not replayed from durable checkpoints. `agentToClientStream`
+auto-forwards agent `data` events; on the client, non-transient events become `data` parts and transient ones
+are live-only. `@anvia/client` adds `extractUISurfacesFromMessages`, `applyClientStreamEventToSurfaces`,
+`extractLiveUISurfaces`, and `extractToolOutputsFromMessages`, and re-exports the surface/A2UI/catalog helpers.
+
+### Client catalog negotiation
+
+`ANVIA_UI_CATALOG_METADATA_KEY` is `'anvia.ui.catalog'`. `createUICatalogMetadata({ tools, components?,
+surfaces?, a2ui? })` builds a JSON metadata object under that key. `readUICatalogFromMetadata(metadata)`
+validates and freezes the advertised `UIClientCatalog`, returning `undefined` when missing or invalid.
+`filterToolsForUICatalog(tools, uiToolNames, catalog)` always keeps non-UI tools and keeps a UI tool only when
+`catalog` is defined and lists its name; `undefined` removes all UI tools. Core does not read request metadata
+or filter tools automatically; the application passes the metadata and filters per request.
+
+### A2UI v1.0 adapter
+
+The zero-dependency adapter converts bidirectionally between A2UI v1.0 wire messages and Anvia composed
+nodes/surfaces: `isA2UIMessage(value)`, `a2uiComponentsToComposedNodes(components)`,
+`composedNodesToA2UIComponents(nodes)`, `a2uiToAnviaSurfaceEvents(messages)`,
+`anviaSurfaceToA2UIMessages(surface)` (one `createSurface` snapshot), and `applyA2UIMessages(surfaces,
+messages)`. Built-in components (`Column`, `Row`, `Grid`, `Card`, `Text`, `Metric`, `Badge`, `Divider`, `Tabs`,
+`List`, `Button`, `TextField`, `ChoicePicker`/`Select`, `CheckBox`) map to Anvia primitives; unknown components
+pass through as component nodes with props. `@path` bindings map to `$path`, `@call: '@index'` to
+`$path: '@index'`, check rules map to/from `required`, `email`, `regex`/`pattern`, `length`, and `numeric`, and
+actions map to/from `send_message`, `submit_form`, and `client_action`; `$refToolCallId` is Anvia-only.
+`@anvia/client` adds `A2UI_DATA_EVENT` (`'a2ui'`) and accepts A2UI messages in surface data parts/events.
 
 Values: `defineUITool`, `createUITool`, `DEFAULT_UI_TOOL_ACKNOWLEDGEMENT`, `defineComposeUITool`,
 `createComposeUITool`, `validateComposedUITree`, `DEFAULT_COMPOSE_UI_MAX_DEPTH`, `DEFAULT_COMPOSE_UI_MAX_NODES`,
-`showChart`, `showTable`. Types: `DefineUIToolOptions`, `UIToolDefinition`, `CreateDisplayUIToolOptions`,
+`showChart`, `showTable`, `parsePartialComposedUITree`, `evaluateFieldChecks`, `resolveBoundValue`,
+`resolveBoundProps`, `resolveJsonPointer`, `setJsonPointer`, `parseJsonPointer`, `isDataPathBinding`,
+`isToolOutputRefBinding`, `isDynamicBinding`, `ANVIA_UI_SURFACE_EVENT`, `isUISurfaceEvent`,
+`createUISurfaceDataEvent`, `applyUISurfaceEvent`, `applyUISurfaceEvents`, `emitUISurface`,
+`ANVIA_UI_CATALOG_METADATA_KEY`, `createUICatalogMetadata`, `readUICatalogFromMetadata`,
+`filterToolsForUICatalog`, `isA2UIMessage`, `a2uiComponentsToComposedNodes`,
+`composedNodesToA2UIComponents`, `a2uiToAnviaSurfaceEvents`, `anviaSurfaceToA2UIMessages`,
+`applyA2UIMessages`. Types: `DefineUIToolOptions`, `UIToolDefinition`, `CreateDisplayUIToolOptions`,
 `CreateDataUIToolOptions`, `ComposedUIInput`, `ComposedUINode`, `ComposedLayoutNode`, `ComposedStackNode`,
-`ComposedGridNode`, `ComposedCardNode`, `ComposedTextNode`, `ComposedComponentNode`, `ComposedUIToolComponent`,
-`ComposedLayoutGap`, `DefineComposeUIToolOptions`, `ValidateComposedUIOptions`, `ShowChartInput`,
-`ShowTableInput`.
+`ComposedGridNode`, `ComposedCardNode`, `ComposedTextNode`, `ComposedMetricNode`, `ComposedBadgeNode`,
+`ComposedDividerNode`, `ComposedTabsNode`, `ComposedTabItem`, `ComposedListNode`, `ComposedButtonNode`,
+`ComposedInputNode`, `ComposedSelectNode`, `ComposedSelectOption`, `ComposedCheckboxNode`,
+`ComposedComponentNode`, `ComposedUIToolComponent`, `ComposedLayoutGap`, `ComposedUIAction`,
+`ComposedFormOutput`, `DefineComposeUIToolOptions`, `ValidateComposedUIOptions`, `ShowChartInput`,
+`ShowTableInput`, `PartialComposedUITree`, `ComposedDynamicValue`, `ComposedUIFieldCheck`,
+`DataBindingContext`, `DataPathBinding`, `ToolOutputRefBinding`, `DynamicBinding`, `UISurfaceNode`,
+`UISurfaceState`, `UISurfaceEvent`, `UISurfaceCreateEvent`, `UISurfaceUpdateComponentsEvent`,
+`UISurfaceUpdateDataEvent`, `UISurfaceDeleteEvent`, `UIClientCatalog`, `A2UIComponent`, `A2UIMessage`,
+`A2UIBinding`, `A2UICheckRule`, `A2UIAction`, `A2UICreateSurfaceMessage`, `A2UIUpdateComponentsMessage`,
+`A2UIUpdateDataModelMessage`, `A2UIDeleteSurfaceMessage`.
 
 The `tool-response` request and reply join `tool-approval` and `tool-question` in `@anvia/core/agent/interactions`;
 the submitted value is validated with `Tool.parseOutput` and recorded as a `ToolOutputResponsePart`

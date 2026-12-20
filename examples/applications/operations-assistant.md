@@ -30,7 +30,7 @@ test/operations.test.ts
 ## Setup
 
 ```sh
-pnpm add @anvia/core @anvia/openai @anvia/pgvector zod
+bun add @anvia/core @anvia/openai @anvia/pgvector zod
 ```
 
 ## Make action policy executable

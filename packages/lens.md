@@ -7,7 +7,7 @@ credentials.
 ## Install
 
 ```bash
-pnpm add @anvia/core @anvia/lens zod
+bun add @anvia/core @anvia/lens zod
 ```
 
 Set the Lens connection in the server environment:

@@ -8,7 +8,7 @@ The Mistral adapter releases independently from Core. Check its declared Core de
 upgrading.
 
 ```bash
-pnpm add @anvia/core @anvia/mistral
+bun add @anvia/core @anvia/mistral
 ```
 
 ```ts

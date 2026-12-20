@@ -1,9 +1,13 @@
 # Releases
 
-Reviewed source release: `1.3.3`. The entries below summarize recent v1 changes and preserve notable
+Reviewed source release: `1.3.4`. The entries below summarize recent v1 changes and preserve notable
 v0 history.
 
 Prompt retrieval/compilation is already included in this reviewed source baseline. The published 1.2.5 artifact was independently checked for `promptClient()` on 2026-11-23; that does not change the inventory revision or establish the first supporting published version. Server features use the separate [Lens server review](/lens/#reviewed-baselines), with deployment guidance checked at v0.20.1.
+
+## Changes in 1.3.4
+
+Reviewed `1.3.3` → `1.3.4` against SDK source on 2026-12-20. Dependency-only: moves the OTLP exporters to `0.303.x` and `@opentelemetry/resources`, `sdk-logs`, and `sdk-trace` to `3.2.x` as part of the SDK-wide dependency refresh. No Anvia API changed.
 
 ## Changes in 1.3.3
 

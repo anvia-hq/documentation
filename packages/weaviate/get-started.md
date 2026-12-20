@@ -1,7 +1,7 @@
 # Get started
 
 ```sh
-pnpm add @anvia/core @anvia/weaviate weaviate-client
+bun add @anvia/core @anvia/weaviate weaviate-client
 ```
 
 ```ts

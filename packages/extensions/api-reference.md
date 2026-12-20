@@ -1,6 +1,6 @@
 # `@anvia/extensions` API reference
 
-Exports of `@anvia/extensions` **0.8.0**, grouped by subpath. Toolkit factories return core's
+Exports of `@anvia/extensions` **0.9.0**, grouped by subpath. Toolkit factories return core's
 `Toolkit`, and every toolkit options type extends core `ToolkitOptions<ToolName>`
 (`include`, `exclude`, `prefix`, `requiresApproval`, `timeoutMs`, `instructions`). See
 [Toolkits](/packages/extensions/toolkits) and
@@ -38,7 +38,7 @@ Exports of `@anvia/extensions` **0.8.0**, grouped by subpath. Toolkit factories 
 | `@anvia/extensions/tools/code-mode` | Code Mode toolkit and executor contract |
 | `@anvia/extensions/tools/code-mode/quickjs` | QuickJS WebAssembly executor for Code Mode |
 | `@anvia/extensions/tools/email` | Email toolkit and Resend provider |
-| `@anvia/extensions/tools/ui` | Chart and table toolkit |
+| `@anvia/extensions/tools/ui` | Chart, table, and optional composed-layout toolkit |
 | `@anvia/extensions/guardrails` | Guardrail policies |
 | `@anvia/extensions/middlewares` | Agent middlewares |
 | `@anvia/extensions/hooks` | Lifecycle hooks |
@@ -971,12 +971,18 @@ type ResendProviderOptions = {
 
 ```ts
 function ui(options?: UIOptions): Toolkit
-type UIToolName = 'show_chart' | 'show_table'
-type UIOptions = ToolkitOptions<UIToolName>
+type UIToolName = 'show_chart' | 'show_table' | 'compose_ui'
+type UIOptions = ToolkitOptions<UIToolName> & {
+  compose?: boolean
+}
 ```
 
 The toolkit wraps core's `@anvia/core/ui` tools (`createUITool`, `showChart`, `showTable`), which
-return a tool-response interaction that Studio renders in the transcript.
+return a tool-response interaction that Studio renders in the transcript. Pass `compose: true` to
+also register `compose_ui`, defined with `defineComposeUITool({ components: [showChart, showTable]
+})` and created with `createComposeUITool`; `include: ['compose_ui']` also enables it. With
+`compose_ui` enabled, the default toolkit instructions mention it. Studio renders `compose_ui` tool
+calls in the Playground with Studio layout overrides.
 
 ### `@anvia/extensions/tools`
 
@@ -1016,6 +1022,10 @@ type ToolSummaryOptions = {
 }
 type ToolSummaryEvent = { toolName: string; summary: string; args: unknown; context?: ToolCallContext }
 ```
+
+All five wrappers preserve a wrapped tool's `requiresApproval`, `requiresResponse`, `parseInput`,
+`parseOutput`, and `formatModelOutput`. `withToolSummary` strips its injected summary field before
+passing arguments to `formatModelOutput`, matching the arguments the wrapped tool receives.
 
 ## `@anvia/extensions/guardrails`
 

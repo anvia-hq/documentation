@@ -5,7 +5,7 @@
 ## Install
 
 ```bash
-pnpm add @anvia/core @anvia/sandbox
+bun add @anvia/core @anvia/sandbox
 ```
 
 Docker must be available to the application process for local sandboxes. By default, `createSandbox()` requires the image to exist locally. Pass `pull: 'if-missing'` to pull it only when absent, or `pull: 'always'` to pull before every create; `pullImage()` and `ensureImage()` remain available when your application owns image acquisition separately. The remote runtime replaces Docker on the agent host with a daemon inside the sandbox.
@@ -64,7 +64,7 @@ const agent = new Agent({
       include: ['read_file', 'write_file', 'list_files', 'exec_command'],
       requiresApproval: { exec_command: true },
       exec: {
-        commands: { mode: 'allow', values: ['node', 'pnpm'] },
+        commands: { mode: 'allow', values: ['node', 'bun'] },
         maxTimeoutMs: 30_000,
       },
     }),

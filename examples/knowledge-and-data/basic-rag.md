@@ -20,7 +20,7 @@ documents → `embedDocuments` → `InMemoryVectorStore` → `retrieveDocuments(
 ## Setup
 
 ```sh
-pnpm add @anvia/core @anvia/openai @anvia/transformers
+bun add @anvia/core @anvia/openai @anvia/transformers
 ```
 
 ## Index the corpus

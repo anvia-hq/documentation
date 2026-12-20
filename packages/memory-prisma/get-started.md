@@ -3,7 +3,7 @@
 Use the Prisma adapter when Prisma owns the PostgreSQL schema and client lifecycle.
 
 ```sh
-pnpm add @anvia/core @anvia/memory-prisma @prisma/client
+bun add @anvia/core @anvia/memory-prisma @prisma/client
 ```
 
 Preview and write the memory models, then migrate and generate the client:
@@ -29,9 +29,9 @@ Prisma 8 uses a separate runtime and contract workflow. It requires Node.js 22.1
 Node 24) and TypeScript 5.9+:
 
 ```sh
-pnpm add @anvia/memory-prisma @anvia/core @prisma/orm-postgres@8.0.0-rc.28
-pnpm add -D prisma@8.0.0-rc.42
-pnpm exec anvia-memory-prisma init --prisma-version 8 --contract src/prisma/contract.prisma
+bun add @anvia/memory-prisma @anvia/core @prisma/orm-postgres@8.0.0-rc.28
+bun add -d prisma@8.0.0-rc.42
+bunx anvia-memory-prisma init --prisma-version 8 --contract src/prisma/contract.prisma
 ```
 
 The Prisma 8 CLI must be `8.0.0-rc.42`. The previous `8.0.0-rc.27` CLI fails on an rc.28 contract with
@@ -61,7 +61,7 @@ const memory = new PrismaMemoryStore({ client: db })
 await memory.validate()
 ```
 
-Run `pnpm exec prisma contract emit` after contract changes, and keep `resolveJsonModule` enabled.
+Run `bunx prisma contract emit` after contract changes, and keep `resolveJsonModule` enabled.
 
 While Prisma 7 still owns the memory table migrations, create the Prisma 8 client with
 `verifyContractSignature: false`, because Prisma 8 migrations have not established the database's
@@ -88,8 +88,8 @@ pins Alchemy `2.0.0-beta.87` and Effect `4.1.4` together.
 
 Earlier Prisma 8 CLIs, including `8.0.0-rc.27`, pinned Composer `0.34.0`. Its Alchemy
 `2.0.0-beta.83` dependency could resolve Effect packages newer than its own `4.0.3` pin. If you are
-on one of those and pnpm reports Effect or Vitest peer conflicts, apply these scoped overrides in
-`pnpm-workspace.yaml` and follow Prisma's
+on one of those and your package manager reports Effect or Vitest peer conflicts, apply these scoped overrides in
+your workspace override file (shown here for pnpm) and follow Prisma's
 [version-alignment guidance](https://github.com/prisma/composer/blob/main/docs/guides/deploying.md):
 
 ```yaml
@@ -114,7 +114,7 @@ client during shutdown.
 With `@anvia/cli` 1.6.0 or later, one command installs `@anvia/core` and `@anvia/memory-prisma`, writes a `createMemoryStore(client)` helper, and runs this package's model generator (use `--prisma-version 8 --contract <path>` for Prisma 8); install the Prisma client and run migrations yourself:
 
 ```sh
-pnpm dlx @anvia/cli memory init prisma --prisma-version 7
+bunx @anvia/cli memory init prisma --prisma-version 7
 ```
 
 It does not connect to the database. See [CLI session memory](/packages/cli/memory) for options and the files it changes.

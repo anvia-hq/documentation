@@ -8,7 +8,7 @@ The current package uses Pinecone SDK 9, requires Node.js 22 or later, and targe
 ## Install
 
 ```sh
-pnpm add @anvia/pinecone @anvia/core @anvia/openai @pinecone-database/pinecone
+bun add @anvia/pinecone @anvia/core @anvia/openai @pinecone-database/pinecone
 ```
 
 The ESM package includes the Pinecone SDK and should use a version compatible with its declared `@anvia/core` dependency range.

@@ -26,7 +26,7 @@ their already-started work.
 ## Setup and implementation
 
 ```sh
-pnpm add @anvia/core zod
+bun add @anvia/core zod
 ```
 
 ```text
@@ -126,7 +126,7 @@ console.log(result.output);
 Run the composed pipeline:
 
 ```sh
-pnpm tsx src/run.ts
+bunx tsx src/run.ts
 ```
 
 ## Expected behavior

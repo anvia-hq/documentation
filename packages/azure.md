@@ -5,7 +5,7 @@ The Azure provider adapter connects Anvia agents to Azure OpenAI and Azure AI Fo
 | | |
 | --- | --- |
 | Support | First-party |
-| Version | `1.1.0` |
+| Version | `1.1.1` |
 | Runtime | ESM, server-side JavaScript |
 | Peer | Matching `@anvia/core` stable release |
 | Depends on | `@anvia/openai`, official `openai` SDK |
@@ -13,7 +13,7 @@ The Azure provider adapter connects Anvia agents to Azure OpenAI and Azure AI Fo
 ## Install
 
 ```bash
-pnpm add @anvia/azure @anvia/core
+bun add @anvia/azure @anvia/core
 ```
 
 ## Create an Azure agent

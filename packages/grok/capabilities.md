@@ -27,7 +27,7 @@ Web search, X search, code interpreter, file search, and remote MCP return Anvia
 
 ## Images
 
-The image adapter requests base64 by default and also accepts provider URL output when `fetch` is available. Width and height map to supported xAI ratios; unknown ratios become `auto`. The computed ratio is applied after `providerOptions` are spread, so it overrides an explicit `providerOptions.aspect_ratio`.
+The image adapter accepts known image model IDs `grok-imagine-image`, `grok-imagine-image-2.0`, and `grok-imagine-image-quality` as well as custom strings. It requests base64 by default and also accepts provider URL output when `fetch` is available. Width and height map to supported xAI ratios; unknown ratios become `auto`. The computed ratio is applied after `providerOptions` are spread, so it overrides an explicit `providerOptions.aspect_ratio`.
 
 ## Speech
 

@@ -170,7 +170,7 @@ For another base image, install the same packages: `tigervnc-standalone-server x
 for this guide:
 
 ```sh
-pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image --name desk --feature desktop --apt chromium
+bunx -p @anvia/sandbox anvia-sandbox create-image --name desk --feature desktop --apt chromium
 docker run --rm anvia-sandbox-desk:latest \
   /opt/anvia-daemon/node_modules/.bin/anvia-sandbox-daemon --check --require=desktop
 docker run --rm -e ANVIA_CONTROL_URL=wss://hub.example.com/daemon \
@@ -183,7 +183,7 @@ The feature adds Node.js and writes a Dockerfile that installs Xvnc, openbox, xd
 agent-facing workflows want:
 
 ```sh
-pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image --name desk --feature desktop-shell
+bunx -p @anvia/sandbox anvia-sandbox create-image --name desk --feature desktop-shell
 ```
 
 It implies `desktop`, so it cannot be combined with `playwright`, and it installs `plank` (dock),

@@ -17,7 +17,7 @@ telemetry and handles the adapter's buffered-export lifecycle.
 ## Prerequisites
 
 - Node.js 24 or newer. This is required by the current `@anvia/lens` package.
-- pnpm 11 or newer.
+- Bun 1.3.14 or newer.
 - A reachable [Lens deployment and project](/lens/install-and-setup).
 - A public and secret ingestion key copied from that project's **Connect** page.
 - An OpenAI API key for the model used in this example.
@@ -33,10 +33,10 @@ Install the Anvia runtime, the native Lens observer, and one model provider adap
 ```sh
 mkdir anvia-lens-smoke-test
 cd anvia-lens-smoke-test
-pnpm init
-pnpm pkg set type=module
-pnpm add @anvia/core @anvia/lens @anvia/openai zod
-pnpm add --save-dev @types/node tsx typescript
+bun init
+bun pm pkg set type=module
+bun add @anvia/core @anvia/lens @anvia/openai zod
+bun add -d @types/node tsx typescript
 ```
 
 `@anvia/lens` owns its OpenTelemetry dependencies internally. Do not add or configure a global
@@ -164,7 +164,7 @@ commit it.
 Type-check the project files with settings compatible with Anvia's published ESM packages:
 
 ```sh
-pnpm exec tsc \
+bunx tsc \
   --noEmit \
   --target ES2022 \
   --module ESNext \

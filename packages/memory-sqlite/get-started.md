@@ -3,7 +3,7 @@
 Use SQLite memory when one Node.js process needs durable agent conversations without a database service.
 
 ```sh
-pnpm add @anvia/core @anvia/memory-sqlite
+bun add @anvia/core @anvia/memory-sqlite
 ```
 
 ```ts
@@ -34,7 +34,7 @@ Keep the same `sessionId`, `userId`, and relevant metadata when continuing a con
 With `@anvia/cli` 1.6.0 or later, one command installs `@anvia/core` and `@anvia/memory-sqlite`, writes a `createMemoryStore()` helper that calls `ensure()`, and adds the database files to `.gitignore`:
 
 ```sh
-pnpm dlx @anvia/cli memory init sqlite
+bunx @anvia/cli memory init sqlite
 ```
 
 It does not connect to the database. See [CLI session memory](/packages/cli/memory) for options and the files it changes.

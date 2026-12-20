@@ -31,7 +31,7 @@ test/fixtures/  test/analyze.test.ts
 ## Setup
 
 ```sh
-pnpm add @anvia/core @anvia/openai zod
+bun add @anvia/core @anvia/openai zod
 ```
 
 Add the parser or OCR client chosen by the application when local document parsing is required.

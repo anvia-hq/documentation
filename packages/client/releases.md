@@ -1,6 +1,10 @@
 # Releases
 
-The reviewed source release is `@anvia/client` **1.11.0**.
+The reviewed source release is `@anvia/client` **1.12.0**.
+
+## Changes in 1.12.0
+
+Reviewed `1.11.0` → `1.12.0` against SDK source on 2026-12-20. Part of the generative UI upgrade (changeset 130b483): `agentToClientStream()` now forwards Core agent `data` events, including live UI surface events emitted from tools, as scoped client `data` events. Adds UI surface state reduction (`extractUISurfacesFromMessages`, `extractLiveUISurfaces`, `applyClientStreamEventToSurfaces`), `extractToolOutputsFromMessages`, `A2UI_DATA_EVENT`, catalog metadata helpers (`createUICatalogMetadata`, `readUICatalogFromMetadata`, `ANVIA_UI_CATALOG_METADATA_KEY`), and surface/A2UI guards and reducers re-exported from `@anvia/core/ui` (`ANVIA_UI_SURFACE_EVENT`, `applyUISurfaceEvent`, `applyUISurfaceEvents`, `createUISurfaceDataEvent`, `isUISurfaceEvent`, `applyA2UIMessages`, `isA2UIMessage`). See [protocol and state](/packages/client/protocol-and-state#ui-surfaces-and-data-events) and [API reference](/packages/client/api-reference#ui-surfaces-and-catalog-metadata).
 
 ## Changes in 1.11.0
 
@@ -22,10 +26,11 @@ Reviewed `1.7.0` → `1.9.0` against SDK source on 2026-11-23. Adds durable run 
 
 Reviewed `1.2.0` → `1.7.0` against SDK source on 2026-11-04. Added durable discovery, queues, graphs, custom tasks, and operations support, followed by multimodal prompts and compatibility with compaction and goals. Queued steering is available through `DurableClient.steer()`; releases now accept Durable 0.8–0.13 for goal controls, continuing rounds, tracing, and the payload/agent-compatibility changes. HTTP submission types exclude server-owned trace context. Stream readers hardened malformed-frame handling and SSE parsing, the protocol gained `message_reset`, and `@anvia/client/durable-chat` added a `useChat` transport for durable runs. See [Durable HTTP](/packages/durable/http) and [Durable chat transport](/packages/client/durable-chat).
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/a778f7f44bef2474d13c2ee227f44301471fa5d4/packages/client/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/2c057cebff1c9f5e73269e4fab38a79065e7db11/packages/client/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.12.0` | Auto-forwards agent `data` events through `agentToClientStream()`, adds UI surface reduction (`extractUISurfacesFromMessages`, `extractLiveUISurfaces`, `applyClientStreamEventToSurfaces`), `extractToolOutputsFromMessages()`, and `A2UI_DATA_EVENT`, and re-exports catalog metadata and surface/A2UI helpers from `@anvia/core/ui`. |
 | `1.11.0` | Maps the `tool-response` interaction kind in the durable chat transport, keeping the tool `input` and routing the `{ type: 'tool-response', output }` response to the active run. |
 | `1.10.1` | Opened a new text part when a `text_delta` carries a different id, and kept terminal responses with several text parts as separate parts. |
 | `1.10.0` | Added validated `contextBreakdown` on `message_end`, `turn_end`, `run_end`, and `UIMessage.generation`, including `messagesToUIMessages` hydration. |

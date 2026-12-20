@@ -32,7 +32,7 @@ test/research.test.ts
 ## Setup
 
 ```sh
-pnpm add @anvia/core @anvia/openai zod
+bun add @anvia/core @anvia/openai zod
 ```
 
 Keep provider and search credentials in server-only environment variables.

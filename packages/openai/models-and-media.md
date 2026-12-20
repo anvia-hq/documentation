@@ -36,6 +36,8 @@ The callable provider returns the same handles: `openai(modelId)`, `openai.embed
 
 Known model-name types provide autocomplete while `ModelId` still permits a custom string. A name being accepted by TypeScript does not prove that the configured endpoint serves it.
 
+Known completion IDs include `gpt-6.3-astra`, with a 1M context window and 128K output limit. Known `gpt-6*` IDs use reasoning-effort controls restricted to `low`, `medium`, `high`, `xhigh`, and `max` (default `medium`). See [Capabilities](/packages/openai/capabilities) for completion behavior.
+
 ## Generate images
 
 ```ts

@@ -1,8 +1,18 @@
 # Releases
 
-The reviewed source release is `@anvia/extensions` **0.8.0**, reviewed against SDK source at
-`06582535` on 2026-12-12. The package is pre-1.0: minor releases may change APIs. The reviewed
+The reviewed source release is `@anvia/extensions` **0.9.0**, reviewed against SDK source at
+`2c057ceb` on 2026-12-20. The package is pre-1.0: minor releases may change APIs. The reviewed
 version is a source baseline; consult npm for the currently published tag.
+
+## Changes in 0.9.0
+
+Reviewed `0.8.0` → `0.9.0` against SDK source on 2026-12-20. Part of the generative UI upgrade
+(changeset 130b483): all tool wrappers now preserve a wrapped tool's `formatModelOutput` hook, and
+`withToolSummary` strips its injected summary field before calling the wrapped formatter. The `ui()`
+toolkit gains a `compose: true` option that registers core's `compose_ui` composed-layout tool
+alongside `show_chart` and `show_table` and updates the default toolkit instructions; `include:
+['compose_ui']` also enables it. See [Toolkits](/packages/extensions/toolkits#ui) and the
+[API reference](/packages/extensions/api-reference).
 
 ## Changes in 0.8.0
 
@@ -82,7 +92,7 @@ and none of them changes the `webSearch` providers of the same name.
 ## Changes in 0.4.0
 
 Adds five toolkits and one network surface, and brings the package to the shape it still has in
-0.8.0.
+0.9.0.
 
 - `email()` (`send_email`, approval-gated by default, with a Resend adapter, a custom
   `EmailProvider` interface, recipient allowlists, and size limits) and `webCrawl()` (`crawl`,
@@ -117,11 +127,12 @@ First release, alongside core's `Toolkit` primitive and lifecycle arrays in `@an
 - Middlewares: `toolOutputLimit`, `redactToolOutput`, and `redactCompletionRequest`.
 - Hooks: `usageHook`, `auditHook`, and `consoleHook`.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/extensions/CHANGELOG.md)
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/2c057cebff1c9f5e73269e4fab38a79065e7db11/packages/extensions/CHANGELOG.md)
 for individual release entries.
 
 | Version | Summary |
 | --- | --- |
+| `0.9.0` | Preserved `formatModelOutput` across tool wrappers and added `compose: true` to the `ui()` toolkit to register `compose_ui`. |
 | `0.8.0` | Added the `code-mode` toolkit (`execute_code`, plus `search_tools` for larger catalogs) and the optional QuickJS WebAssembly executor `quickJsExecutor()`. |
 | `0.7.0` | Added the read-only `arxiv`, `weather`, `wikipedia`, and `youtube` toolkits. |
 | `0.6.0` | Added the `ui` toolkit (`show_chart`, `show_table`) and Studio transcript rendering with a Rendered/Raw toggle. |

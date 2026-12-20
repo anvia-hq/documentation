@@ -74,7 +74,7 @@ These capabilities extend the same runtime objects. Adding memory to an agent or
 Install the core runtime and one provider package from the same release channel:
 
 ```bash
-pnpm add @anvia/core @anvia/openai
+bun add @anvia/core @anvia/openai
 ```
 
 ```ts

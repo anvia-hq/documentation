@@ -3,7 +3,7 @@
 Use a Redis deployment with RediSearch vector commands enabled.
 
 ```sh
-pnpm add @anvia/core @anvia/redis redis
+bun add @anvia/core @anvia/redis redis
 ```
 
 ```ts

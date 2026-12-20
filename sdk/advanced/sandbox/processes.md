@@ -19,7 +19,7 @@ Docker publishes each declared container port on a random host port bound to `12
 
 ```ts
 const process = await sandbox.runtime.startProcess({
-  command: 'pnpm',
+  command: 'bun',
   args: ['dev', '--host', '0.0.0.0'],
 })
 
@@ -44,7 +44,7 @@ const tools = createDockerSandboxTools({
     'list_ports', 'start_process', 'list_processes',
     'read_process_logs', 'wait_for_port', 'stop_process',
   ],
-  exec: { commands: { mode: 'allow', values: ['node', 'pnpm'] } },
+  exec: { commands: { mode: 'allow', values: ['node', 'bun'] } },
   process: {
     maxLogBytes: 64_000,
     defaultWaitTimeoutMs: 10_000,

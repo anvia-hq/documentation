@@ -5,7 +5,7 @@
 ## Install
 
 ```bash
-pnpm add @anvia/core @anvia/logger
+bun add @anvia/core @anvia/logger
 ```
 
 ## Log an agent run

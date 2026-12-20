@@ -10,7 +10,7 @@ Lens server guides were fully reviewed on **2026-11-23** against [v0.20.0 source
 
 The screenshots and navigation guidance were refreshed on **2026-12-12** by building and running the clean Lens **v0.23.0** source at `340be9ca29aec5f0276b09905e43806d4c8a0719`. The captures use isolated databases and synthetic demo data at **2560 × 1440**, not production telemetry. The sidebar now labels session conversations **Threads** and evaluation suite executions **Experiments**; **Runs** under Observability is a separate runtime view. This UI review does not claim that every older server guide or deployment instruction was revalidated, or that v0.23.0 images were published.
 
-The SDK has an independent [reviewed baseline](/packages/compatibility-and-versioning): `@anvia/lens` source 1.3.3 at SDK revision `06582535`. The published 1.2.5 artifact was also checked for prompt APIs. A server review does not refresh the SDK inventory or establish compatibility with every package version.
+The SDK has an independent [reviewed baseline](/packages/compatibility-and-versioning): `@anvia/lens` source 1.3.4 at SDK revision `2c057ceb`. The published 1.2.5 artifact was also checked for prompt APIs. A server review does not refresh the SDK inventory or establish compatibility with every package version.
 
 ## What Lens helps you answer
 

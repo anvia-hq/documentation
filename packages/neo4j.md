@@ -8,7 +8,7 @@ exploration.
 ## Install
 
 ```bash
-pnpm add @anvia/graph @anvia/neo4j @anvia/core zod
+bun add @anvia/graph @anvia/neo4j @anvia/core zod
 ```
 
 ## Two registration modes

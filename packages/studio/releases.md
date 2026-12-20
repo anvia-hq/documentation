@@ -1,7 +1,28 @@
 # Releases
 
-The reviewed source release is `@anvia/studio` **1.10.0**. The entries below summarize recent v1
+The reviewed source release is `@anvia/studio` **1.11.1**. The entries below summarize recent v1
 changes and preserve notable v0 Studio milestones.
+
+## Changes in 1.11.1
+
+Reviewed `1.11.0` → `1.11.1` against SDK source on 2026-12-20. Dependency and provider-model refresh:
+bumps `@anthropic-ai/sdk`, `@anthropic-ai/vertex-sdk`, `openai`, `@langfuse/otel`,
+`@langfuse/tracing`, OpenTelemetry 0.303/3.2 packages for Lens, `marked`, `ws`,
+`temporal-polyfill`, `@hono/node-server`, Studio's Radix UI packages, and `highlight.js` to their
+latest compatible minor or patch releases, and updates `@anvia/react` to 1.6.1. `@anvia/openai` adds
+`gpt-6.3-astra` with a 1M/128K context limit, and `@anvia/grok` adds `grok-imagine-image-2.0` and the
+`GROK_IMAGINE_IMAGE_2_0` constant. No Studio API changed.
+
+## Changes in 1.11.0
+
+Reviewed `1.10.0` → `1.11.0` against SDK source on 2026-12-20. Part of the generative UI upgrade
+(changeset 130b483): the Playground renders `compose_ui` tool calls with Studio layout overrides for
+cards, metrics, and badges plus Studio-styled chart and table renderers, and reports composing,
+error, and invalid states in place. Team runs support interactive JSON submission for
+`tool-response` interactions: the team playground shows the tool call input and validates that the
+submitted response is strict JSON before sending `{ type: 'tool-response', output }`. Studio updates
+to `@anvia/client` 1.12.0, `@anvia/react` 1.6.0, `@anvia/graph` 1.3.0, and `@anvia/server` 1.5.1.
+See [Capabilities](/packages/studio/capabilities) and [Generative UI](/sdk/tools/generative-ui).
 
 ## Changes in 1.10.0
 
@@ -52,10 +73,12 @@ Reviewed `1.3.24` → `1.5.1` against SDK source on 2026-11-23. Bounds JSON requ
 
 Reviewed `1.3.14` → `1.3.24` against SDK source on 2026-11-04. Added Host/Origin validation with `allowedHosts` (1.3.19), remote sandbox desktop views and asynchronous view control (1.3.22), the suspended-run guard in Playground (1.3.21), and provider-switch filtering for remembered model controls (1.3.24). Dependency releases also align Client, Server, React, React UI, and Graph.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/tool-studio/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/2c057cebff1c9f5e73269e4fab38a79065e7db11/packages/tool-studio/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.11.1` | Dependency and provider-model refresh, including Radix UI packages, `highlight.js`, and `@anvia/react` 1.6.1; adds `gpt-6.3-astra` to `@anvia/openai` and `grok-imagine-image-2.0` to `@anvia/grok`. No Studio API changes. |
+| `1.11.0` | Rendered `compose_ui` tool calls in the Playground with Studio layout overrides and added interactive JSON submission for `tool-response` team interactions; updated Client, React, Graph, and Server. |
 | `1.10.0` | Added Bun support to SQLite storage: `bun:sqlite` is selected automatically under Bun and `node:sqlite` on Node.js. Needs Bun 1.3.14 or newer or a Node.js release with unflagged `node:sqlite`. No store API or schema changes; updated React, Client, and Server. |
 | `1.9.1` | Dependency refresh of UI dependencies; updated React, Client, Graph, and Server. No Anvia API changes. |
 | `1.9.0` | Rendered generative-UI tool responses in the transcript with a **Rendered**/**Raw** toggle, using the `@anvia/extensions/tools/ui` toolkit and Core's `@anvia/core/ui` primitives; updated React, Client, Graph, and Server. |

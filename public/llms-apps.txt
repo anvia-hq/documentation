@@ -1,6 +1,6 @@
 # Anvia Full-Stack Applications
 
-> Current stable v1 implementation context for server streaming, React chat, durable chat, and messaging channels. Updated 2026-12-12; reviewed against Anvia SDK source `06582535` and Channels source bc762e9.
+> Current stable v1 implementation context for server streaming, React chat, durable chat, generative UI, and messaging channels. Updated 2026-12-20; reviewed against Anvia SDK source `2c057ceb` and Channels source `6a0e62a`.
 
 Keep agents, provider credentials, tools, memory, retrieval, observers, continuations, and access
 control on the server. Send only the reviewed Client Protocol to the browser.
@@ -19,8 +19,8 @@ server-side Agent stream
 ## Packages
 
 ```sh
-pnpm add @anvia/core @anvia/client @anvia/server
-pnpm add @anvia/react react react-dom
+bun add @anvia/core @anvia/client @anvia/server
+bun add @anvia/react react react-dom
 ```
 
 - `@anvia/client` defines browser-safe request, event, message, and transport contracts.
@@ -115,8 +115,8 @@ disconnect cancellation, and maximum request duration in the deployed environmen
 Use the CLI when the application wants an editable starting point:
 
 ```sh
-pnpm dlx @anvia/cli ui init
-pnpm dlx @anvia/cli ui add chat
+bunx @anvia/cli ui init
+bunx @anvia/cli ui add chat
 ```
 
 Or compose headless primitives directly:
@@ -154,6 +154,28 @@ creates the chat itself; read it with `useChatContext()`.
 There is no package stylesheet and no `data-anvia-*` styling contract. Use application classes,
 `asChild`, ARIA, `data-state`, and `data-role`. CLI output belongs to the application and can be
 edited freely; the `@anvia/react` primitives remain the behavior and accessibility foundation.
+
+## Generative UI
+
+Generative UI is experimental and spans Core, Client, React, and the CLI:
+
+- `@anvia/core/ui` defines UI tools with `defineUITool`/`createUITool` and `compose_ui` tools with
+  `defineComposeUITool`/`createComposeUITool` (13 reserved layout kinds: `stack`, `grid`, `card`,
+  `text`, `metric`, `badge`, `divider`, `tabs`, `list`, `button`, `input`, `select`, `checkbox`).
+  Tools can split model-facing output with `formatModelOutput`, stream live updates with
+  `context.emitData` and `emitUISurface`, and bind data with RFC 6901 `$path`/`$refToolCallId`.
+- `@anvia/react/ui` renders those calls: `createToolUIRenderer`, `createComposedUIRenderer`,
+  `ComposedUITree`, `ToolUIErrorBoundary`, styled primitives,
+  `UISurfaceRenderer`, `A2UISurfaceRenderer`, and chat-wired hooks `useGenerativeUI`,
+  `useComposedUIRenderer`, `useChatUISurfaces`, `useToolUIResponse`, `useUISurfaces`, and
+  `useToolOutputs`.
+- `@anvia/client` forwards agent `data` events through `agentToClientStream()` and reduces live
+  surfaces with `extractUISurfacesFromMessages`, `applyClientStreamEventToSurfaces`, and
+  `extractLiveUISurfaces`.
+- `bunx @anvia/cli ui add generative-ui` scaffolds editable Tailwind/shadcn `generativeUILayouts` and
+  `<GenerativeUISurfaces />`.
+
+Full workflow: https://docs.anvia.dev/sdk/tools/generative-ui
 
 ## Interactions
 
@@ -272,6 +294,11 @@ process.once('SIGTERM', () => void service.stop())
 - For proactive sends, `sendChannelMessage()` from `@anvia/channel` splits text at the platform limit
   and puts actions and attachments on the final part. Wrap an adapter with
   `createRateLimitedChannel()` (also `@anvia/channel`) for pacing.
+- Set `deliveryMode: 'tools'` and register `createChannelTools({ channel })` so the agent sends,
+  edits, deletes, or reacts to messages through tools instead of publishing final output
+  (`@anvia/channel-agent` 0.6.0).
+- `@anvia/slack` 0.5.0 adds outbound-only `slack({ botToken })` channels, file upload/download
+  helpers, and opt-in thread status typing.
 - The application owns bot credentials, user authorization, interaction persistence, and deployment.
 
 ## Canonical documentation
@@ -293,3 +320,4 @@ process.once('SIGTERM', () => void service.stop())
 - Security and auth: https://docs.anvia.dev/features/security
 - Channels: https://docs.anvia.dev/channels
 - Channels end-to-end: https://docs.anvia.dev/channels/end-to-end
+- Generative UI: https://docs.anvia.dev/sdk/tools/generative-ui

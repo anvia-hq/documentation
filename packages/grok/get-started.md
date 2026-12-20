@@ -3,7 +3,7 @@
 Install the adapter with Core:
 
 ```sh
-pnpm add @anvia/core @anvia/grok
+bun add @anvia/core @anvia/grok
 ```
 
 Set `XAI_API_KEY` in the server environment, then pass a model from the default `grok` provider into an agent:

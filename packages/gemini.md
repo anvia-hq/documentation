@@ -12,7 +12,7 @@ Gemini’s provider adapter connects Anvia to the Gemini Developer API or Vertex
 ## Install
 
 ```bash
-pnpm add @anvia/gemini @anvia/core
+bun add @anvia/gemini @anvia/core
 ```
 
 ## Create a Gemini agent

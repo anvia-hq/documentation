@@ -12,7 +12,7 @@ The Jev provider adapter supplies typed-decision models built on TypeSafe's offi
 ## Install
 
 ```bash
-pnpm add @anvia/jev @anvia/core
+bun add @anvia/jev @anvia/core
 ```
 
 ## Make a decision

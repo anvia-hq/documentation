@@ -24,7 +24,7 @@ history → prompt → append completed messages. The memory adapter owns durabl
 Install the PostgreSQL adapter; it includes its `pg` runtime dependency:
 
 ```sh
-pnpm add @anvia/core @anvia/openai @anvia/memory-postgres
+bun add @anvia/core @anvia/openai @anvia/memory-postgres
 ```
 
 ## Attach the store

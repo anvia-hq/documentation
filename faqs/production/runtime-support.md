@@ -9,6 +9,7 @@ Packages without an `engines` field do not declare a minimum Node.js version. Th
 | Package | Minimum Node.js |
 | --- | --- |
 | `@anvia/mcp` | 20 |
+| `@anvia/extensions` | 20.3 |
 | `@anvia/studio`, `@anvia/sandbox` | 20.12 |
 | `@anvia/cli` | 20.18.1 |
 | `@anvia/pinecone` | 22 |
@@ -37,4 +38,4 @@ The SDK repository itself uses Bun as its package manager (it declares `bun@1.4.
 
 See [compatibility and versioning](/packages/compatibility-and-versioning) and [`@anvia/server` runtime compatibility](/packages/server#runtime-compatibility).
 
-Reviewed against Anvia SDK `06582535` on 2026-12-12.
+Reviewed against Anvia SDK `2c057ceb` on 2026-12-20.

@@ -33,7 +33,7 @@ function inspect(event: ChannelEvent): void {
 }
 ```
 
-Every variant shares `id`, `platform`, `accountId`, and `conversation`; every variant except `message-deleted` also carries `sender`. The original validated platform value stays available as `event.raw`. On `message` events, `mentionedBot` tells you whether the bot was mentioned directly.
+Every variant shares `id`, `platform`, `conversation`, and an optional `accountId`; every variant except `message-deleted` also carries `sender`. The original validated platform value stays available as `event.raw`. On `message` events, `mentionedBot` tells you whether the bot was mentioned directly.
 
 ## Command events
 

@@ -26,7 +26,7 @@ The adapters do not make every model support every request. Image input, reasoni
 
 `api: 'chat'` selects the Chat Completions adapter. It is the default for `OpenAIClient.completionModel()` and for `createOpenAICompatible()`. It reports `provider: 'openai'` at the model level, the same provider label as the Responses adapter. The adapter accepts no document input (`documentInput: false`); document parts require the Responses API. It preserves reasoning history used by compatible providers that return fields such as `reasoning_content`.
 
-`gpt-6-astra` is a known model ID with context limits and reasoning-effort controls restricted to `low`, `medium`, `high`, `xhigh`, and `max`.
+`gpt-6.3-astra` is a known model ID with a 1M context window and 128K output limit. Known `gpt-6*` IDs, including `gpt-6-astra`, `gpt-6.2-astra`, and `gpt-6.3-astra`, use reasoning-effort controls restricted to `low`, `medium`, `high`, `xhigh`, and `max` (default `medium`).
 
 ## Embedding guarantees
 

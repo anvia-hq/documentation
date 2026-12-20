@@ -7,7 +7,7 @@ This guide installs stable Anvia v1, creates a provider model, and verifies one 
 You need:
 
 - an ESM-compatible TypeScript project;
-- `pnpm` or another Node.js package manager;
+- `bun` or another Node.js package manager;
 - an API key for the provider you plan to use; and
 - server-side code where the provider credential can remain private.
 
@@ -17,18 +17,18 @@ Start with the provider-neutral runtime and a single provider adapter. Anvia pac
 independently, so use versions allowed by their declared dependency and peer-dependency ranges.
 
 ```bash
-pnpm add @anvia/core @anvia/openai
+bun add @anvia/core @anvia/openai
 ```
 
 Other provider adapters use the same runtime boundary:
 
 ```bash
-pnpm add @anvia/anthropic
-pnpm add @anvia/gemini
-pnpm add @anvia/mistral
-pnpm add @anvia/grok
-pnpm add @anvia/azure # Azure OpenAI and Foundry
-pnpm add @anvia/jev # typed decisions
+bun add @anvia/anthropic
+bun add @anvia/gemini
+bun add @anvia/mistral
+bun add @anvia/grok
+bun add @anvia/azure # Azure OpenAI and Foundry
+bun add @anvia/jev # typed decisions
 ```
 
 Add packages such as `@anvia/server`, `@anvia/react`, memory adapters, or observability integrations only when the application needs those capabilities.
@@ -97,7 +97,7 @@ Pass input and request options in one object. A successful result contains visib
 When adding another Anvia package, install its current compatible stable release:
 
 ```bash
-pnpm add @anvia/server @anvia/react
+bun add @anvia/server @anvia/react
 ```
 
 Package alignment matters because the provider, core runtime, server transport, and UI packages share TypeScript contracts.

@@ -20,7 +20,7 @@ See [Compatibility and versioning](https://docs.anvia.dev/packages/compatibility
 - Construct agents, pipelines, and extractors directly; builder-era APIs are migration context only.
 - Use `@anvia/mcp` for MCP SDK v2 clients and transports. Core retains lightweight registration contracts.
 - Use Client Protocol v3 across `@anvia/client`, `@anvia/server`, and `@anvia/react`.
-- Treat the `@anvia/react` primitives as strictly headless. Use the CLI component guide (`pnpm dlx @anvia/cli ui add chat`) for
+- Treat the `@anvia/react` primitives as strictly headless. Use the CLI component guide (`bunx @anvia/cli ui add chat`) for
   editable application-owned UI. The CLI also installs coding-agent skills; the bundled `anvia-*` skills are
   manual-invocation only (for example `/anvia-agent` or `$anvia-agent`).
 - Parse files or run OCR in application code, then pass normalized text to Core document helpers.
@@ -65,6 +65,7 @@ See [Compatibility and versioning](https://docs.anvia.dev/packages/compatibility
 - [Messages](https://docs.anvia.dev/sdk/messages): Message roles and content types.
 - [Tools](https://docs.anvia.dev/sdk/tools): Typed tools, validation, execution, middleware, and security.
 - [Toolkits](https://docs.anvia.dev/sdk/tools/toolkits): Group tools with shared instructions and per-agent selection, prefixes, approval, and timeouts.
+- [Generative UI](https://docs.anvia.dev/sdk/tools/generative-ui): Experimental UI tools, `compose_ui` layout primitives, data bindings, progressive streaming, live surfaces, catalog negotiation, A2UI v1.0, and the React renderers.
 - [Memory](https://docs.anvia.dev/sdk/memory): Sessions, persistence policies, compaction, and store adapters.
 - [Versioned memory writes](https://docs.anvia.dev/sdk/memory/versioned-writes): Idempotency keys, optimistic versions, conflicts, and durable recorded memory.
 - [Knowledge](https://docs.anvia.dev/sdk/knowledges): Document loading, embeddings, vector stores, retrieval, and search tools.
@@ -152,7 +153,7 @@ See [Compatibility and versioning](https://docs.anvia.dev/packages/compatibility
 - [Knowledge graphs](https://docs.anvia.dev/packages/graph): Portable graph contracts plus Neo4j and Memgraph adapters.
 - [Observability integrations](https://docs.anvia.dev/packages/): Logger, OpenTelemetry, Lens, and Langfuse packages.
 
-CLI guides document CLI 1.9.0: the `ui`, `skills`, `memory`, and `sandbox` command groups, read-only update previews with `--apply` (introduced in 1.4.0), manual-invocation bundled skills (1.5.8), global `--cwd`, `--yes`, and `--json`, and package manager detection that falls back to `bun` when nothing else identifies one. The CLI requires Bun 1.3.14+ or Node.js 20.18.1+; `bunx @anvia/cli` and `pnpm dlx @anvia/cli` both work. CLI 1.6.0 removed the root `init`, `add`, and `update` aliases, `--overwrite`, and `skills update --force`; use `anvia ui ...`, `ui add --force`, and `--apply`.
+CLI guides document CLI 1.10.0: the `ui`, `skills`, `memory`, and `sandbox` command groups, including the `generative-ui` registry item (`anvia ui add generative-ui`), read-only update previews with `--apply` (introduced in 1.4.0), manual-invocation bundled skills (1.5.8), global `--cwd`, `--yes`, and `--json`, and package manager detection that falls back to `bun` when nothing else identifies one. The CLI requires Bun 1.3.14+ or Node.js 20.18.1+; `bunx @anvia/cli` works. CLI 1.6.0 removed the root `init`, `add`, and `update` aliases, `--overwrite`, and `skills update --force`; use `anvia ui ...`, `ui add --force`, and `--apply`.
 
 ## Examples
 

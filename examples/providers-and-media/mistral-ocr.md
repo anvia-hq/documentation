@@ -10,7 +10,7 @@ documents when possible.
 
 ## Prerequisites
 
-- `pnpm add @anvia/mistral @anvia/core`
+- `bun add @anvia/mistral @anvia/core`
 - A server-side `MISTRAL_API_KEY`
 - An authorized URL that Mistral can fetch
 
@@ -43,7 +43,7 @@ returns upload metadata as `uploadedFile`.
 
 ## Run and expected behavior
 
-Run `pnpm tsx mistral-ocr.ts`. The normalized response contains combined `text` and `markdown`, page
+Run `bunx tsx mistral-ocr.ts`. The normalized response contains combined `text` and `markdown`, page
 entries, optional model and usage metadata, and the raw provider response. OCR quality varies with
 scan clarity and layout.
 

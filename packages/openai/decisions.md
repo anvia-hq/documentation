@@ -30,7 +30,7 @@ export async function routeTicket(client: OpenAIClient, message: string) {
 `openai.decision(GPT_6_LUNA)` returns the same handle from the default provider, which reads
 `OPENAI_API_KEY` when the model is created. Use `createOpenAI(options).decision(modelId)` for explicit
 credentials or an injected OpenAI SDK client, or the class form above when the application constructs
-and injects the client. The adapter ships with `openai@^7.72.0` as a dependency, so that is the
+and injects the client. The adapter ships with `openai@^7.77.0` as a dependency, so that is the
 effective floor. `GPT_6_LUNA` is the known decision-model constant; `OpenAIDecisionModelId` also
 accepts extensible string IDs. A type or constant does not guarantee model access for your account or
 a compatible endpoint.

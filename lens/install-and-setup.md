@@ -62,7 +62,7 @@ The public key identifies the project. The secret key authenticates ingestion an
 In the project that runs your Anvia agent:
 
 ```sh
-pnpm add @anvia/lens
+bun add @anvia/lens
 ```
 
 Configure the Lens origin and the project key pair:

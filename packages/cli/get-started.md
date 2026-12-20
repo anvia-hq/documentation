@@ -9,21 +9,22 @@ Run the published CLI without installing it, or add it to the project as a devel
 package managers work:
 
 ```sh
-pnpm dlx @anvia/cli --help
 bunx @anvia/cli --help
-pnpm add -D @anvia/cli
+bunx @anvia/cli --help
+bun add -d @anvia/cli
 bun add -d @anvia/cli
 ```
 
 The guides use `anvia` as shorthand for any of these forms. For example:
 
 ```sh
-pnpm dlx @anvia/cli skills init --cwd /path/to/my-project --codex
+bunx @anvia/cli skills init --cwd /path/to/my-project --codex
 ```
 
-These guides describe CLI `1.9.0`; check `anvia --version` for the release you have installed. If
+These guides describe CLI `1.10.0`; check `anvia --version` for the release you have installed. If
 `sandbox` is unknown, you are running a release older than `1.7.0`; if `memory` is unknown, older than
-`1.6.0`. If `ui` or `--apply` is unknown, you are running a release older than `1.4.0`; see
+`1.6.0`; if the `generative-ui` registry item is unknown, older than `1.10.0`. If `ui` or `--apply` is
+unknown, you are running a release older than `1.4.0`; see
 [Troubleshooting](/packages/cli/troubleshooting#grouped-commands-or-apply-are-unknown).
 
 ## Install knowledge for your coding agent
@@ -80,6 +81,14 @@ anvia ui add chat
 ```
 
 Follow the [component guide](/packages/cli/components) to connect `Chat` to a controller and server.
+To render composed layouts and live UI surfaces, add the `generative-ui` item:
+
+```sh
+anvia ui add generative-ui
+```
+
+It scaffolds editable `generativeUILayouts` and `<GenerativeUISurfaces />`; see
+[Render generative UI surfaces](/packages/cli/components#render-generative-ui-surfaces).
 
 ## Set up session memory
 

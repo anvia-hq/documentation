@@ -17,24 +17,24 @@ Package pages summarize these boundaries, while the package manifest remains the
 ## Stable versions
 
 Each package publishes stable releases through its own npm `latest` tag. As of the current
-documentation baseline, Core is `1.27.1`, Studio is `1.10.0`, and the graph packages are `1.3.0`
+documentation baseline, Core is `1.28.0`, Studio is `1.11.1`, and the graph packages are `1.3.0`
 (`@anvia/neo4j` is `1.2.1` and `@anvia/memgraph` is `1.2.0`); other packages can have different versions.
 Check the package's release page or npm metadata rather than assuming one repository-wide version.
 
-These are versions in the reviewed SDK source (`06582535`, 2026-12-12), not a live npm-tag query.
-Durable is `1.1.0`, Azure is `1.1.0`, Jev is `1.1.0`, Client is `1.11.0`, and Server is `1.5.1`. Sandbox is
-`1.6.1`, Anthropic is `1.5.1`, CLI is `1.9.0`, React is `1.5.1`, and the headless primitives ship inside
-`@anvia/react`. Other provider baselines are `@anvia/openai` `1.5.0`, `@anvia/gemini` `1.3.0`,
-`@anvia/grok` `1.3.0`, and `@anvia/mistral` `1.4.0`. `@anvia/extensions` is `0.8.0` and `@anvia/rsi` is `0.4.0`: both are pre-1.0, outside the
+These are versions in the reviewed SDK source (`2c057ceb`, 2026-12-20), not a live npm-tag query.
+Durable is `1.1.0`, Azure is `1.1.1`, Jev is `1.1.0`, Client is `1.12.0`, and Server is `1.5.1`. Sandbox is
+`1.6.2`, Anthropic is `1.5.2`, CLI is `1.10.0`, React is `1.6.1`, and the headless primitives ship inside
+`@anvia/react`. Other provider baselines are `@anvia/openai` `1.6.0`, `@anvia/gemini` `1.3.0`,
+`@anvia/grok` `1.4.0`, and `@anvia/mistral` `1.4.0`. `@anvia/extensions` is `0.9.0` and `@anvia/rsi` is `0.4.0`: both are pre-1.0, outside the
 stable v1 boundary, and may change in minor releases. Pin exact versions in production environments when
 upgrades require deliberate review.
 
 ```json
 {
   "dependencies": {
-    "@anvia/core": "1.27.1",
-    "@anvia/openai": "1.5.0",
-    "@anvia/studio": "1.10.0"
+    "@anvia/core": "1.28.0",
+    "@anvia/openai": "1.6.0",
+    "@anvia/studio": "1.11.1"
   }
 }
 ```
@@ -45,7 +45,7 @@ public behavior did not change.
 
 ## Lens server versus SDK
 
-Lens server documentation has its own [source/release review](/lens/#reviewed-baselines) dated 2026-11-23, with deployment/startup guidance checked against v0.20.1. Evaluation guidance was rechecked on 2026-11-28 against Lens v0.22.1, which stores per-trial evaluation results (trial number, trial count, and cache status). The SDK inventory is reviewed at `06582535` with `@anvia/lens` source 1.3.3; npm’s 1.2.5 artifact was independently checked for prompt APIs, and later source releases add OpenTelemetry 3.x alignment. Server and adapter versions are not synchronized. Use release-matched Compose assets and verify declared SDK ranges rather than refreshing coverage snapshots solely for a newer server.
+Lens server documentation has its own [source/release review](/lens/#reviewed-baselines) dated 2026-11-23, with deployment/startup guidance checked against v0.20.1. Evaluation guidance was rechecked on 2026-11-28 against Lens v0.22.1, which stores per-trial evaluation results (trial number, trial count, and cache status). The SDK inventory is reviewed at `2c057ceb` with `@anvia/lens` source 1.3.4; npm’s 1.2.5 artifact was independently checked for prompt APIs, and later source releases add OpenTelemetry 3.x alignment. Server and adapter versions are not synchronized. Use release-matched Compose assets and verify declared SDK ranges rather than refreshing coverage snapshots solely for a newer server.
 
 ## Runtime compatibility
 

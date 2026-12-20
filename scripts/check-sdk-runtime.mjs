@@ -1011,3 +1011,53 @@ test('vector filters combine n-ary operators and metric scoring', async () => {
     assert.ok(results[0].score >= results[1].score)
   `)
 })
+
+test('generative UI data bindings resolve pointers and validate fields', async () => {
+  const example = (await blocks('sdk/tools/generative-ui.md')).find(block => block.flags.includes('data-binding-checks-example'))
+  assert.ok(example)
+  await runExample(example.code, '', `
+    assert.equal(title, 'Revenue')
+    assert.equal(region, 'APAC')
+    assert.equal(itemName, 'APAC')
+    assert.equal(nextTitle, 'Quarterly revenue')
+    assert.equal(missing, undefined)
+    assert.equal(error, 'This field is required.')
+  `)
+})
+
+test('generative UI surfaces emit and reduce mutable state', async () => {
+  const example = (await blocks('sdk/tools/generative-ui.md')).find(block => block.flags.includes('surface-reducer-example'))
+  assert.ok(example)
+  await runExample(example.code, '', `
+    assert.equal(emitted.length, 1)
+    assert.equal(emitted[0].name, ANVIA_UI_SURFACE_EVENT)
+    assert.equal(emitted[0].transient, true)
+    assert.equal(surfaces.get('job-1')?.data.pct, '100%')
+  `)
+})
+
+test('generative UI catalog negotiation filters UI tools', async () => {
+  const example = (await blocks('sdk/tools/generative-ui.md')).find(block => block.flags.includes('catalog-negotiation-example'))
+  assert.ok(example)
+  await runExample(example.code, '', `
+    assert.deepEqual(tools.map((tool) => tool.name), ['search_docs', 'show_chart'])
+    assert.equal(catalog.tools[0], 'show_chart')
+    assert.equal(catalog.surfaces, true)
+    assert.equal(readUICatalogFromMetadata({}), undefined)
+    assert.deepEqual(
+      filterToolsForUICatalog([searchTool, chartTool, profileTool], uiToolNames, undefined).map((tool) => tool.name),
+      ['search_docs'],
+    )
+  `)
+})
+
+test('A2UI messages round-trip through Anvia surfaces', async () => {
+  const example = (await blocks('sdk/tools/generative-ui.md')).find(block => block.flags.includes('a2ui-roundtrip-example'))
+  assert.ok(example)
+  await runExample(example.code, '', `
+    assert.equal(surface.data.guest.email, 'ada@example.com')
+    assert.equal(roundTripped.length, 1)
+    assert.ok(roundTripped[0].createSurface)
+    assert.ok(nodes.some((node) => node.id === 'heading'))
+  `)
+})

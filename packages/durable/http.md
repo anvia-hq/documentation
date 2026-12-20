@@ -5,7 +5,7 @@ Durable runs, static graphs, and custom tasks are exposed through two opt-in sub
 client uses the validated `@anvia/durable/protocol` entrypoint.
 
 ```sh
-pnpm add @anvia/durable @anvia/server @anvia/client
+bun add @anvia/durable @anvia/server @anvia/client
 ```
 
 ## Server handler

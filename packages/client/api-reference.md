@@ -10,7 +10,7 @@ import {
 } from '@anvia/client'
 ```
 
-These functions project native Core events into public `ClientStreamEvent` values. Configure explicit output and error mapping when application values are not safe JSON client data.
+These functions project native Core events into public `ClientStreamEvent` values. Configure explicit output and error mapping when application values are not safe JSON client data. `agentToClientStream()` also forwards Core agent `data` events, including payloads emitted with `context.emitData()` or `emitUISurface()`, as scoped client `data` events that preserve `name`, `data`, and optional `transient`.
 
 ## Validation
 
@@ -67,7 +67,7 @@ See [Durable chat transport](/packages/client/durable-chat) for setup, event map
 import { DurableClient, DurableHttpError } from '@anvia/client/durable'
 ```
 
-`DurableHttpError` exposes the HTTP failure as `status`, `code?`, `field?`, and `message`. `code` and `field` come from the server's `{ error, code, field? }` body when present; non-JSON, empty, or oversized bodies fall back to a status-based message. A `payload_too_large` response is HTTP 413; `capacity_exceeded` is HTTP 429. Both are best-effort: use `status` when an older server does not send the structured body.
+`DurableHttpError` exposes the HTTP failure as `status`, `code?`, `field?`, `message`, and `retryAfterSeconds?`. `code` and `field` come from the server's `{ error, code, field? }` body when present; non-JSON, empty, or oversized bodies fall back to a status-based message. `retryAfterSeconds` is read from an integer `Retry-After` header. A `payload_too_large` response is HTTP 413; `capacity_exceeded` is HTTP 429. Both are best-effort: use `status` when an older server does not send the structured body.
 
 `DurableClient` validates incoming snapshots and events and never retries mutations automatically. Request options accept `abortSignal`; aborting a stream detaches that subscriber without cancelling the run. See [HTTP server and client](/packages/durable/http#browser-client).
 
@@ -87,6 +87,102 @@ import {
 Public types include `ClientStreamRequest`, `ClientStreamEvent`, `ClientStreamFrame`, `ClientInteraction`, `ClientTransport`, `UIMessage`, `UIMessagePart`, attachments, errors, metadata, data maps, and cursors. `CLIENT_STREAM_PROTOCOL` is the current protocol identifier.
 
 The reducer keeps an optional, validated `contextBreakdown` from `message_end`, `turn_end`, and `run_end` events on the assistant message's `generation`, and `messagesToUIMessages()` restores it when hydrating history.
+
+## UI surfaces and catalog metadata
+
+```ts
+import {
+  A2UI_DATA_EVENT,
+  ANVIA_UI_CATALOG_METADATA_KEY,
+  ANVIA_UI_SURFACE_EVENT,
+  applyA2UIMessages,
+  applyClientStreamEventToSurfaces,
+  applyUISurfaceEvent,
+  applyUISurfaceEvents,
+  createUICatalogMetadata,
+  createUISurfaceDataEvent,
+  extractLiveUISurfaces,
+  extractToolOutputsFromMessages,
+  extractUISurfacesFromMessages,
+  isA2UIMessage,
+  isUISurfaceEvent,
+  readUICatalogFromMetadata,
+  type A2UIMessage,
+  type UIClientCatalog,
+  type UISurfaceEvent,
+  type UISurfaceState,
+} from '@anvia/client'
+```
+
+`ANVIA_UI_SURFACE_EVENT` (`'anvia.ui.surface'`) and `A2UI_DATA_EVENT` (`'a2ui'`) name the `data` events and data parts that carry mutable UI surfaces. `ANVIA_UI_CATALOG_METADATA_KEY` (`'anvia.ui.catalog'`) names the request-metadata key for client UI capabilities.
+
+- `extractUISurfacesFromMessages(messages)` reduces persisted surface and A2UI data parts in message order into a `Map<string, UISurfaceState>`. Invalid payloads and forbidden JSON Pointer paths are ignored.
+- `applyClientStreamEventToSurfaces(surfaces, event)` applies a single `data` event, persisted or transient, and returns the original map when the event is not a recognized surface update.
+- `extractLiveUISurfaces(messages, events)` combines persisted data parts with root-run `data` events in chronological order, skips non-transient events already present as persisted parts, and ignores child-agent-scoped events (`scope.parentToolCallId`).
+- `extractToolOutputsFromMessages(messages)` indexes completed `output-available` tool outputs by `toolCallId` for `{ $refToolCallId, path? }` bindings. Pending and error tool parts are not included.
+- `createUICatalogMetadata({ tools, components?, surfaces?, a2ui? })` builds request metadata advertising supported UI tools and capabilities. `readUICatalogFromMetadata(metadata)` validates that metadata and returns a frozen `UIClientCatalog`, or `undefined` when it is absent or malformed.
+- `applyUISurfaceEvent`, `applyUISurfaceEvents`, `isUISurfaceEvent`, `createUISurfaceDataEvent`, `applyA2UIMessages`, and `isA2UIMessage` are re-exported from `@anvia/core/ui` for surface and A2UI reduction. `filterToolsForUICatalog` also lives in `@anvia/core/ui` for server-side catalog filtering.
+
+```ts anvia-check
+import {
+  ANVIA_UI_SURFACE_EVENT,
+  applyClientStreamEventToSurfaces,
+  createUICatalogMetadata,
+  extractLiveUISurfaces,
+  extractToolOutputsFromMessages,
+  extractUISurfacesFromMessages,
+  readUICatalogFromMetadata,
+  type ClientStreamEvent,
+  type UIMessage,
+} from '@anvia/client'
+
+const messages: UIMessage[] = [
+  {
+    id: 'assistant-1',
+    role: 'assistant',
+    parts: [
+      {
+        id: 'tool-1',
+        type: 'tool',
+        toolName: 'run_report',
+        toolCallId: 'call-1',
+        state: 'output-available',
+        input: { region: 'APAC' },
+        output: { rows: [{ region: 'APAC', revenue: 42_000 }] },
+      },
+      {
+        id: 'surface-1',
+        type: 'data',
+        name: ANVIA_UI_SURFACE_EVENT,
+        data: {
+          op: 'create',
+          surfaceId: 'report',
+          rootId: 'root',
+          nodes: [{ id: 'root', kind: 'text', text: { $path: '/title' } }],
+          data: { title: 'Revenue' },
+        },
+      },
+    ],
+  },
+]
+
+const event: ClientStreamEvent = {
+  type: 'data',
+  runId: 'run-1',
+  name: ANVIA_UI_SURFACE_EVENT,
+  transient: true,
+  data: { op: 'update_data', surfaceId: 'report', path: '/title', value: 'Revenue (live)' },
+}
+
+const persisted = extractUISurfacesFromMessages(messages)
+const live = applyClientStreamEventToSurfaces(persisted, event)
+const merged = extractLiveUISurfaces(messages, [event])
+const outputs = extractToolOutputsFromMessages(messages)
+const metadata = createUICatalogMetadata({ tools: ['compose_ui'], surfaces: true })
+const catalog = readUICatalogFromMetadata(metadata)
+
+console.log(live.get('report')?.data.title, merged.size, outputs.get('call-1'), catalog?.tools)
+```
 
 ## Generic event transport reference
 

@@ -1,7 +1,11 @@
 # Releases
 
-The reviewed source release is `@anvia/sandbox` **1.6.1** (2026-12-12). The entries below preserve
+The reviewed source release is `@anvia/sandbox` **1.6.2** (2026-12-20). The entries below preserve
 notable v0 history.
+
+## Changes in 1.6.2
+
+Reviewed `1.6.1` → `1.6.2` against SDK source on 2026-12-20. Dependency-only: moves `ws` to `^8.23.3` as part of the SDK-wide dependency refresh. No Anvia API changed.
 
 ## Changes in 1.6.1
 

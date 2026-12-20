@@ -20,8 +20,8 @@ The client supports completion (Chat Completions or Responses), embeddings, imag
 
 ## Is it stable?
 
-`@anvia/azure` is on the stable v1 line (reviewed source `1.1.0`). Pin its version and review its [releases](/packages/azure/releases) before upgrading. The default provider reads credentials from environment variables; the client class requires explicit configuration. The package does not enumerate Azure deployments or provide Azure Speech adapters.
+`@anvia/azure` is on the stable v1 line (reviewed source `1.1.1`). Pin its version and review its [releases](/packages/azure/releases) before upgrading. The default provider reads credentials from environment variables; the client class requires explicit configuration. The package does not enumerate Azure deployments or provide Azure Speech adapters.
 
 See the [Azure provider guide](/sdk/providers/azure), [configuration](/packages/azure/configuration), and [migration from `@anvia/openai`](/packages/azure/migration).
 
-Reviewed against Anvia SDK `06582535` on 2026-12-12.
+Reviewed against Anvia SDK `2c057ceb` on 2026-12-20.

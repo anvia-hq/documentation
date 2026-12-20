@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/memory-prisma @anvia/core @prisma/client
+bun add @anvia/memory-prisma @anvia/core @prisma/client
 ```
 
 The package is ESM-only and should use a version compatible with its declared `@anvia/core`

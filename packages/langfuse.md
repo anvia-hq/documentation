@@ -5,7 +5,7 @@
 ## Install
 
 ```bash
-pnpm add @anvia/core @anvia/langfuse
+bun add @anvia/core @anvia/langfuse
 ```
 
 ```ts

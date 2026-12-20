@@ -7,7 +7,7 @@ Configure memory in three steps: create a store, attach it to the agent, and con
 Install memory-adapter and Core versions whose declared dependency ranges are compatible:
 
 ```bash
-pnpm add @anvia/core @anvia/memory-prisma @prisma/client
+bun add @anvia/core @anvia/memory-prisma @prisma/client
 ```
 
 Use the adapter that matches the database layer the application already operates. See [Store adapters](/sdk/memory/store-adapters) for Drizzle, direct Postgres, and SQLite alternatives.
@@ -17,7 +17,7 @@ Use the adapter that matches the database layer the application already operates
 `@anvia/cli` 1.6.0 and later can install the adapter and write a `createMemoryStore()` helper for you. It recommends a backend from your existing dependencies and, for Drizzle and Prisma, generates the memory schema without applying migrations:
 
 ```sh
-pnpm dlx @anvia/cli memory init
+bunx @anvia/cli memory init
 ```
 
 With Bun installed, `bunx @anvia/cli memory init` runs the same command.

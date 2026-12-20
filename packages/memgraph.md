@@ -8,7 +8,7 @@ Neo4j deployments.
 ## Install
 
 ```sh
-pnpm add @anvia/graph @anvia/memgraph @anvia/core zod
+bun add @anvia/graph @anvia/memgraph @anvia/core zod
 ```
 
 ## Registration modes

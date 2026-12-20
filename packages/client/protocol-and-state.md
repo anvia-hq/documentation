@@ -35,6 +35,25 @@ The stream adapters emit one `text_start`, its `text_delta` frames, and a `text_
 
 Errors are masked by default. Use `mapError` only at the trusted adapter boundary when the application intentionally exposes a safe public shape.
 
+## UI surfaces and data events
+
+`data` events carry named application or runtime payloads:
+
+```ts
+{ type: 'data', name: string, data: JsonValue, transient?: boolean }
+```
+
+`parseClientStreamEvent()` validates every `data` payload as strict JSON; optional `dataSchemas` validate named payloads with application schemas. `agentToClientStream()` forwards Core agent `data` events, including live surface events emitted from tools with `context.emitData()` or `emitUISurface()`, preserving `name`, `data`, `transient`, and child-agent scope.
+
+`applyClientStreamEvent()` ignores child-agent-scoped events (`scope.parentToolCallId`), does not persist `transient: true` data events into messages, and appends non-transient data events as a `data` part on the last assistant message. UI surface state is reduced separately so transient updates can appear while streaming and persisted updates can replay from history:
+
+- `extractUISurfacesFromMessages(messages)` reduces persisted `anvia.ui.surface` and `a2ui` data parts into active `UISurfaceState` values.
+- `applyClientStreamEventToSurfaces(surfaces, event)` applies one `data` event incrementally during a stream.
+- `extractLiveUISurfaces(messages, events)` combines persisted parts with root-run events in chronological order, skipping non-transient events already persisted as parts and ignoring child-agent-scoped events.
+- `extractToolOutputsFromMessages(messages)` indexes completed tool outputs by `toolCallId` for composed-UI bindings.
+
+Client UI capabilities can be advertised in request metadata under `ANVIA_UI_CATALOG_METADATA_KEY` (`'anvia.ui.catalog'`) with `createUICatalogMetadata({ tools, components?, surfaces?, a2ui? })`. The server reads it with `readUICatalogFromMetadata()` and can filter UI tools with `filterToolsForUICatalog()` from `@anvia/core/ui`. See [UI surfaces and catalog metadata](/packages/client/api-reference#ui-surfaces-and-catalog-metadata).
+
 ## Retries and message reset
 
 Protocol 1.6.0 adds the validated `message_reset` event:

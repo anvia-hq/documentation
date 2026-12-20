@@ -1,7 +1,7 @@
 # Get started
 
 ```sh
-pnpm add @anvia/core @anvia/chroma chromadb
+bun add @anvia/core @anvia/chroma chromadb
 ```
 
 Embed documents before writing them; the adapter deliberately disables Chroma's collection embedding function.

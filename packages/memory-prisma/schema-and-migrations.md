@@ -28,7 +28,7 @@ retain all required fields and unique constraints. Follow the [source changelog]
 Select Prisma 8 explicitly and provide one PSL contract path:
 
 ```sh
-pnpm exec anvia-memory-prisma init \
+bunx anvia-memory-prisma init \
   --prisma-version 8 \
   --contract src/prisma/contract.prisma \
   --write

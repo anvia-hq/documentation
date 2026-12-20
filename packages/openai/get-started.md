@@ -3,7 +3,7 @@
 Install the adapter with Core:
 
 ```sh
-pnpm add @anvia/core @anvia/openai
+bun add @anvia/core @anvia/openai
 ```
 
 Set `OPENAI_API_KEY` in the server environment and create models with the default `openai` provider:

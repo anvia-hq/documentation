@@ -5,7 +5,7 @@ Create sandboxes in trusted server or worker code, then give an agent only the r
 ## Install and create
 
 ```sh
-pnpm add @anvia/sandbox @anvia/core
+bun add @anvia/sandbox @anvia/core
 ```
 
 ```ts
@@ -47,7 +47,7 @@ To keep networked image acquisition a separate, reviewable step, leave the defau
 ## Build a custom image
 
 ```sh
-pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image \
+bunx -p @anvia/sandbox anvia-sandbox create-image \
   --name reports \
   --runtime python \
   --feature artifacts

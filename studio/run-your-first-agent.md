@@ -50,7 +50,7 @@ The key passed to `quickPrompts` must match the agent ID, `support`. Quick promp
 ## Start Studio
 
 ```sh
-pnpm studio
+bun run studio
 ```
 
 Open `http://127.0.0.1:4021/home`, then choose **Chat** in the sidebar (or open

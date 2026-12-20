@@ -3,7 +3,7 @@
 Use Postgres memory when multiple application processes need the same durable conversation store.
 
 ```sh
-pnpm add @anvia/core @anvia/memory-postgres pg
+bun add @anvia/core @anvia/memory-postgres pg
 ```
 
 ```ts
@@ -30,7 +30,7 @@ The client is lazy. `ensure()` provisions and verifies the extension, tables, an
 With `@anvia/cli` 1.6.0 or later, one command installs `@anvia/core` and `@anvia/memory-postgres`, writes a `createMemoryStore()` helper that reads the connection string from `DATABASE_URL`, and adds a placeholder entry to `.env.example`:
 
 ```sh
-pnpm dlx @anvia/cli memory init postgres --env-var DATABASE_URL
+bunx @anvia/cli memory init postgres --env-var DATABASE_URL
 ```
 
 It does not connect to the database. See [CLI session memory](/packages/cli/memory) for options and the files it changes.

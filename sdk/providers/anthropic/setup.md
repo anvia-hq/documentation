@@ -3,7 +3,7 @@
 Install the Anthropic adapter next to the core runtime:
 
 ```bash
-pnpm add @anvia/core @anvia/anthropic
+bun add @anvia/core @anvia/anthropic
 ```
 
 ## Configure the direct API

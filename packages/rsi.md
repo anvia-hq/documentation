@@ -18,7 +18,7 @@ production and review upgrades deliberately. See [Releases](/packages/rsi/releas
 ## Install
 
 ```sh
-pnpm add @anvia/rsi @anvia/core zod
+bun add @anvia/rsi @anvia/core zod
 ```
 
 Add a provider package such as `@anvia/openai` for the model the agent and the Coach use. The package is
@@ -28,7 +28,7 @@ requires Bun 1.3.14 or newer or Node.js 22.16 or newer.
 
 | Peer | Range | Notes |
 | --- | --- | --- |
-| `@anvia/core` | Matching release (`workspace:^` in-repo; `1.27.1` reviewed) | Agents, observability, redaction, and `@anvia/core/evals`. |
+| `@anvia/core` | Matching release (`workspace:^` in-repo; `1.28.0` reviewed) | Agents, observability, redaction, and `@anvia/core/evals`. |
 | `zod` | `^4.6.7` | Harness, custom-surface, and Coach proposal schemas. |
 | `pg` | `^8.23.1` | Optional; required only by `@anvia/rsi/postgres`. |
 | `drizzle-orm` | `>=0.45.4 <1.0.0` | Optional; required only by `@anvia/rsi/drizzle`. |

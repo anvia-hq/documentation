@@ -6,11 +6,11 @@ output small, and reports usage after each run.
 ## Install
 
 ```sh
-pnpm add @anvia/core @anvia/openai @anvia/extensions zod
+bun add @anvia/core @anvia/openai @anvia/extensions zod
 ```
 
 Any provider package works; this example uses OpenAI. Run it on Node.js 20.3 or newer with
-`@anvia/extensions` 0.8.0.
+`@anvia/extensions` 0.9.0.
 
 ## Build the agent
 
@@ -64,8 +64,9 @@ The toolkit's built-in instructions are appended to the agent's instructions. Pa
 
 - Pick more [toolkits](/packages/extensions/toolkits), such as the keyless `arxiv`, `wikipedia`, and
   `weather` toolkits, or wrap one with `withToolRetry` or `withToolCache`.
-- Add `userFeedback()` to pause for structured questions, `reasoning()` to record a plan, or `sql()`
-  to query a database through a driver you own.
+- Add `userFeedback()` to pause for structured questions, `reasoning()` to record a plan, `sql()`
+  to query a database through a driver you own, or `ui({ compose: true })` to render composed UI
+  layouts with charts and tables.
 - Add [guardrails, middlewares, and hooks](/packages/extensions/guardrails-middlewares-hooks).
 - Read [Security](/packages/extensions/security) before enabling `shell`, write access, network
   tools, `email`, `codeInterpreter`, `codeMode`, or the vendor toolkits.

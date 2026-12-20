@@ -9,7 +9,7 @@ answer. Use this for current-information research where citation provenance is p
 
 ## Prerequisites
 
-- `pnpm add @anvia/core @anvia/grok`
+- `bun add @anvia/core @anvia/grok`
 - A server-side `XAI_API_KEY` with the required xAI features
 - An allow-list of acceptable domains or X handles
 
@@ -44,7 +44,7 @@ if (response.type === 'response') {
 
 ## Run and expected behavior
 
-Run `pnpm tsx grok-search.ts`. Grok may invoke one or both provider tools. Anvia exposes the answer,
+Run `bunx tsx grok-search.ts`. Grok may invoke one or both provider tools. Anvia exposes the answer,
 normalized URL sources where supplied, and provider tool-call metadata. Search results change over
 time, so exact output is intentionally not fixed.
 

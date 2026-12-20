@@ -84,8 +84,9 @@ Core rejects missing, duplicate, or undeclared choice answers when custom input 
 ## Collect a user-submitted tool response
 
 A response tool suspends the call before any handler runs and resumes with the value the user
-submitted. `requiresResponse` lives on `createUITool` from `@anvia/core/ui`; `Tool.requiresResponse`
-and `Tool.parseOutput` in `@anvia/core/tool` are the runtime contract behind it.
+submitted. `requiresResponse` lives on `createUITool` and `createComposeUITool` from
+`@anvia/core/ui`; `Tool.requiresResponse` and `Tool.parseOutput` in `@anvia/core/tool` are the
+runtime contract behind it.
 
 ```ts
 import { Agent } from '@anvia/core/agent'
@@ -104,7 +105,8 @@ const agent = new Agent({ id: 'onboarding', model, tools: [planTool] })
 ```
 
 `requiresResponse` cannot be combined with a `handler` or with `requiresApproval`: the option types
-set both to `never`, and `createUITool` throws a `TypeError` if either is supplied at runtime. With the tool registered on the
+set both to `never`, and `createUITool` throws a `TypeError` if either is supplied at runtime
+(including `requiresApproval` inherited from the declaration). With the tool registered on the
 agent, `generate()` returns `type: 'interaction'` whose `interaction.type` is `'tool-response'`, with
 the validated arguments as `interaction.input` for the application to render:
 
@@ -133,10 +135,13 @@ In the browser, `chat.interactions.pending` and `useHumanInput().responses.pendi
 response requests, and `chat.respondToInteraction({ interactionId, response })` with
 `{ type: 'tool-response', output }` sends one. `chat.status` is `waiting` while the run is suspended,
 and `chat.respondingInteractions` holds the IDs currently in flight.
-`HumanInputPrimitive.Panel` and `HumanInputPrimitive.Status` cover only approvals and questions, so
-render a response request from `responses` in your own component. The server still owns
-authorization and the continuation. See [generative UI](/sdk/tools/generative-ui) for the complete
-widget example.
+`HumanInputPrimitive.Responses` and `HumanInputPrimitive.Response` render pending or all response
+interactions, `HumanInputPrimitive.Panel` includes them alongside approvals and questions, and
+`HumanInputPrimitive.Status` counts them in its pending total. `useToolUIResponse(definition,
+toolCallId)` from `@anvia/react/ui` correlates a response tool part with its interaction, validates
+the submitted output against the declaration's `outputSchema`, and submits it. You can still render
+a custom form from `responses` directly. The server still owns authorization and the continuation.
+See [generative UI](/sdk/tools/generative-ui) for the complete widget example.
 
 ## Continue a stream
 

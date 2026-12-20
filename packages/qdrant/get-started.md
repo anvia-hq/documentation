@@ -1,7 +1,7 @@
 # Get started
 
 ```sh
-pnpm add @anvia/core @anvia/qdrant @qdrant/js-client-rest
+bun add @anvia/core @anvia/qdrant @qdrant/js-client-rest
 ```
 
 ```ts

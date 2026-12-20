@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/qdrant @anvia/core @anvia/openai @qdrant/js-client-rest
+bun add @anvia/qdrant @anvia/core @anvia/openai @qdrant/js-client-rest
 ```
 
 The ESM package includes the Qdrant REST client and should use a version compatible with its declared `@anvia/core` dependency range.

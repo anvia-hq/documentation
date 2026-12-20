@@ -5,7 +5,7 @@ Use Node.js 22 or later. `@anvia/pinecone` uses Pinecone SDK 9 and targets Pinec
 Provision a Pinecone index with the embedding model's dimension before connecting.
 
 ```sh
-pnpm add @anvia/core @anvia/pinecone @pinecone-database/pinecone
+bun add @anvia/core @anvia/pinecone @pinecone-database/pinecone
 ```
 
 ```ts

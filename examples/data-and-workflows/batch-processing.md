@@ -21,7 +21,7 @@ items[] -> bounded worker pool -> pipeline.run({ input }) -> ordered settled res
 ## Setup and implementation
 
 ```sh
-pnpm add @anvia/core zod
+bun add @anvia/core zod
 ```
 
 ```ts
