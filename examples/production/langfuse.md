@@ -43,7 +43,7 @@ const tracing = langfuse.observer({ captureMode: "safe" });
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 const agent = new Agent({
   id: "support",
-  model: openai("gpt-5.6-sol"),
+  model: openai("gpt-6.3-astra"),
   instructions: "Answer with verified support policy only.",
   observability: { observers: { tracing } },
 });

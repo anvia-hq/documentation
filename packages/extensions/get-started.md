@@ -26,7 +26,7 @@ const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'workspace-reader',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   instructions: 'Answer questions about the project using the files in the workspace.',
   tools: [filesystem({ rootDir: './workspace', readOnly: true })],
   guardrails: [secretLeakGuardrail()],

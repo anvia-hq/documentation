@@ -20,7 +20,7 @@ const add = createTool({
 
 const agent = new Agent({
   id: 'calculator',
-  model: createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })('gpt-5.6-sol'),
+  model: createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })('gpt-6.3-astra'),
   instructions: 'Use add for arithmetic, then explain the result briefly.',
   maxTurns: 2,
   tools: [add],

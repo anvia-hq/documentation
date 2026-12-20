@@ -38,7 +38,7 @@ export function createSupportModel(
     apiKey: process.env.OPENAI_API_KEY!,
   })
 
-  return openai('gpt-5.6-sol')
+  return openai('gpt-6.3-astra')
 }
 ```
 

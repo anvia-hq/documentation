@@ -25,7 +25,7 @@ new Studio([agent], {
   models: {
     defaultModelRef: {
       providerId: 'openai',
-      modelId: 'gpt-5.6-luna',
+      modelId: 'gpt-6.3-astra',
     },
     providers: [
       {
@@ -58,13 +58,13 @@ Add static definitions for the models you want to describe precisely in Studio:
 {
   id: 'openai',
   name: 'OpenAI',
-  defaultModelId: 'gpt-5.6-luna',
+  defaultModelId: 'gpt-6.3-astra',
   createCompletionModel: ({ modelId }) => openai(modelId),
   listModels: () => openai.listModels(),
   models: [
     {
-      id: 'gpt-5.6-luna',
-      name: 'GPT-5.6 Luna',
+      id: 'gpt-6.3-astra',
+      name: 'GPT-6.3 Astra',
       description: 'General-purpose model for interactive development.',
       modalities: {
         input: ['text', 'image', 'document'],
@@ -115,18 +115,18 @@ new Studio([supportAgent, researchAgent], {
   models: {
     defaultModelRef: {
       providerId: 'openai',
-      modelId: 'gpt-5.6-luna',
+      modelId: 'gpt-6.3-astra',
     },
     providers: [openaiProvider, anthropicProvider],
     agents: {
       'support': {
         defaultModelRef: {
           providerId: 'openai',
-          modelId: 'gpt-5.6-luna',
+          modelId: 'gpt-6.3-astra',
         },
         allowed: [
-          { providerId: 'openai', modelId: 'gpt-5.6-luna' },
-          { providerId: 'anthropic', modelId: 'claude-opus-4-8' },
+          { providerId: 'openai', modelId: 'gpt-6.3-astra' },
+          { providerId: 'anthropic', modelId: 'claude-opus-5-5' },
         ],
       },
       'research': {

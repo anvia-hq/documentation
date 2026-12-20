@@ -10,7 +10,7 @@ A provider package creates a model that implements Anvia's completion contract. 
 import { createOpenAI } from '@anvia/openai'
 
 const client = createOpenAI({ apiKey })
-const model = client('gpt-5.6-sol')
+const model = client('gpt-6.3-astra')
 ```
 
 Agents, extractors, and pipelines depend on that model interface. Switching providers does not require moving provider-specific configuration into those higher-level primitives.

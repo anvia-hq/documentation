@@ -40,7 +40,7 @@ const getOrder = createTool({
 
 const agent = new Agent({
   id: 'support-operations',
-  model: client.chat('gpt-5.6-luna'),
+  model: client.chat('gpt-6.3-astra'),
   name: 'Support Operations',
   description: 'Answers operational questions with concise summaries.',
   instructions: 'Use tools when useful. Keep answers action-oriented.',

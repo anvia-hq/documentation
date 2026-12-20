@@ -30,7 +30,7 @@ import { telegram } from '@anvia/telegram'
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 const agent = new Agent({
   id: 'support-agent',
-  model: openai('gpt-5.6-sol'),
+  model: openai('gpt-6.3-astra'),
   instructions: 'Answer concisely and do not disclose secrets.',
 })
 

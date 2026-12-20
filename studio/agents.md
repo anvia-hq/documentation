@@ -20,7 +20,7 @@ const client = createOpenAI({
 
 const supportAgent = new Agent({
   id: 'support-operations',
-  model: client('gpt-5.6-luna'),
+  model: client('gpt-6.3-astra'),
   name: 'Support operations',
   description: 'Looks up tickets and prepares support actions.',
   maxTurns: 4,

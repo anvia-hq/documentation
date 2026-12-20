@@ -30,7 +30,7 @@ if (!apiKey) {
 }
 
 const openai = createOpenAI({ apiKey })
-const model = openai('gpt-5.6-sol')
+const model = openai('gpt-6.3-astra')
 ```
 
 Calling the provider selects the Responses API. Use `openai.chat(modelId)` for Chat Completions. The package also exports a default `openai` provider that reads `OPENAI_API_KEY` and optional `OPENAI_BASE_URL` from the environment, so applications that manage configuration through environment variables can call `openai(modelId)` directly.

@@ -72,7 +72,7 @@ if (!apiKey) throw new Error('Set OPENAI_API_KEY.')
 
 const agent = new Agent({
   id: 'order-status',
-  model: createOpenAI({ apiKey })('gpt-5.6-sol'),
+  model: createOpenAI({ apiKey })('gpt-6.3-astra'),
   instructions: 'Use lookup_order before answering. Never invent order data.',
   maxTurns: 3,
   tools: [lookupOrder],

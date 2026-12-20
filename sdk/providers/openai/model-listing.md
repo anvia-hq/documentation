@@ -28,8 +28,7 @@ Do not expose the complete provider inventory as an unrestricted user-controlled
 
 ```ts
 const allowedModels = new Set([
-  'gpt-5',
-  'gpt-5-mini',
+  'gpt-6.3-astra',
 ])
 
 export function selectCompletionModel(modelId: string) {

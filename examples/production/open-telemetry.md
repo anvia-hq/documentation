@@ -66,7 +66,7 @@ const tracing = createOtelObserver({
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 export const agent = new Agent({
   id: "support",
-  model: openai("gpt-5.6-sol"),
+  model: openai("gpt-6.3-astra"),
   instructions: "Answer support questions concisely.",
   observability: { observers: { tracing } },
 });

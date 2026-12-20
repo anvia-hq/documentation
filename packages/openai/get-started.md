@@ -14,7 +14,7 @@ import { openai } from '@anvia/openai'
 
 const agent = new Agent({
   id: 'support',
-  model: openai('gpt-5.6-luna'),
+  model: openai('gpt-6.3-astra'),
   instructions: 'Answer support questions clearly.',
   maxTurns: 4,
 })
@@ -46,7 +46,7 @@ const client = createOpenAI({
 
 const agent = new Agent({
   id: 'support',
-  model: client('gpt-5.6-luna'),
+  model: client('gpt-6.3-astra'),
   instructions: 'Answer support questions clearly.',
   maxTurns: 4,
 })

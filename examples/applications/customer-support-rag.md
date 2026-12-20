@@ -28,7 +28,7 @@ escalation path.
 ## Prerequisites and packages
 
 - Node.js 22 or newer and Bun 1.3.14 or newer.
-- OpenAI access to `gpt-5.6-sol` and `text-embedding-3-small`.
+- OpenAI access to `gpt-6.3-astra` and `text-embedding-3-small`.
 - Two independently generated bearer tokens for the example roles.
 
 ```sh
@@ -232,7 +232,7 @@ const { documents: embedded } = await embedDocuments({
         visibility: document.visibility,
     })
 });
-export const completionModel = openai("gpt-5.6-sol");
+export const completionModel = openai("gpt-6.3-astra");
 export const knowledgeStore = InMemoryVectorStore.fromDocuments<KnowledgeDocument>({
     documents: embedded
 });

@@ -29,7 +29,7 @@ const openai = createOpenAI({
 
 const supportAgent = new Agent({
   id: 'support-operations',
-  model: openai('gpt-5.6-luna'),
+  model: openai('gpt-6.3-astra'),
   name: 'Support operations',
   description: 'Investigates tickets and recommends the next action.',
   instructions: 'Use available evidence and keep recommendations concise.',

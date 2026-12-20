@@ -24,7 +24,7 @@ const anthropic = createAnthropic({
 
 const agent = new Agent({
   id: 'model-router',
-  model: openai.chat('gpt-5.6-luna'),
+  model: openai.chat('gpt-6.3-astra'),
   name: 'Model Router',
   instructions: 'Answer clearly and concisely.',
 })
@@ -33,18 +33,18 @@ new Studio([agent], {
   models: {
     defaultModelRef: {
       providerId: 'openai',
-      modelId: 'gpt-5.6-luna',
+      modelId: 'gpt-6.3-astra',
     },
     providers: [
       {
         id: 'openai',
         name: 'OpenAI',
-        defaultModelId: 'gpt-5.6-luna',
+        defaultModelId: 'gpt-6.3-astra',
         createCompletionModel: ({ modelId }) => openai.chat(modelId),
         listModels: () => openai.listModels(),
         models: [
           {
-            id: 'gpt-5.6-luna',
+            id: 'gpt-6.3-astra',
             modalities: {
               input: ['text', 'image', 'document'],
               output: ['text'],
@@ -61,7 +61,7 @@ new Studio([agent], {
       {
         id: 'anthropic',
         name: 'Anthropic',
-        defaultModelId: 'claude-opus-4-8',
+        defaultModelId: 'claude-opus-5-5',
         createCompletionModel: ({ modelId }) => anthropic(modelId),
         listModels: () => anthropic.listModels(),
       },
@@ -70,11 +70,11 @@ new Studio([agent], {
       'model-router': {
         defaultModelRef: {
           providerId: 'openai',
-          modelId: 'gpt-5.6-luna',
+          modelId: 'gpt-6.3-astra',
         },
         allowed: [
-          { providerId: 'openai', modelId: 'gpt-5.6-luna' },
-          { providerId: 'anthropic', modelId: 'claude-opus-4-8' },
+          { providerId: 'openai', modelId: 'gpt-6.3-astra' },
+          { providerId: 'anthropic', modelId: 'claude-opus-5-5' },
         ],
       },
     },
@@ -114,7 +114,7 @@ If you call Studio’s HTTP runtime yourself, send a `type`-discriminated `messa
       "content": [{ "type": "text", "text": "Summarize the attached incident report." }]
     }
   ],
-  "model": { "providerId": "anthropic", "modelId": "claude-opus-4-8" },
+  "model": { "providerId": "anthropic", "modelId": "claude-opus-5-5" },
   "stream": true
 }
 ```

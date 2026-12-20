@@ -84,7 +84,7 @@ const openai = createOpenAI({ apiKey });
 
 export const supportAgent = new Agent({
   id: "support",
-  model: openai("gpt-5.6-sol"),
+  model: openai("gpt-6.3-astra"),
   instructions: "Answer support questions clearly and concisely.",
 });
 ```

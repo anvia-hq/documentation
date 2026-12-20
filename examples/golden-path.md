@@ -103,7 +103,7 @@ that project is the copy to build on.
 OPENAI_API_KEY=sk-replace-me
 # Optional: point the OpenAI adapter at a gateway, proxy, or local mock.
 # OPENAI_BASE_URL=https://gateway.example.com/v1
-OPENAI_MODEL_ID=gpt-5.6-sol
+OPENAI_MODEL_ID=gpt-6.3-astra
 
 DISCORD_BOT_TOKEN=replace-me
 # Channel that receives proactive reports. The bot answers direct messages and

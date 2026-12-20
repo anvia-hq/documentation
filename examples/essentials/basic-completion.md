@@ -34,7 +34,7 @@ if (!apiKey) {
 }
 
 const openai = createOpenAI({ apiKey })
-const model = openai('gpt-5.6-sol')
+const model = openai('gpt-6.3-astra')
 
 const result = await generateCompletion({
   model,

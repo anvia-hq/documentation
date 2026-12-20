@@ -12,9 +12,9 @@ const openai = createOpenAI({
 })
 
 // Chat Completions handle.
-const chatModel = openai.chat('gpt-5.6-sol')
+const chatModel = openai.chat('gpt-6.3-astra')
 
-const responsesModel = openai('gpt-5.6-sol')
+const responsesModel = openai('gpt-6.3-astra')
 ```
 
 One provider can create both model handles. A custom `baseUrl` changes where requests go; it does not choose the API.

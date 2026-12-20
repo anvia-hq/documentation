@@ -131,7 +131,7 @@ const apiKey = process.env.OPENAI_API_KEY;
 if (!apiKey) throw new Error("Set OPENAI_API_KEY before running this example.");
 
 const openai = createOpenAI({ apiKey });
-const model = openai("gpt-5.6-sol");
+const model = openai("gpt-6.3-astra");
 
 export const invoicePipeline = new Pipeline({
   id: "invoice-extraction",

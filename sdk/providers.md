@@ -37,7 +37,7 @@ const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-export const supportModel = openai('gpt-5.6-sol')
+export const supportModel = openai('gpt-6.3-astra')
 ```
 
 Calling the provider selects the Responses API; `openai.chat(modelId)` selects Chat Completions. Pass `api` to the direct call or use `.chat()` and `.responses()` when the API choice is explicit.
@@ -64,7 +64,7 @@ Keep provider factories, API keys, endpoints, and custom headers in server or wo
 A provider can expose several independent contracts:
 
 ```ts
-const chat = openai.chat('gpt-5.6-sol')
+const chat = openai.chat('gpt-6.3-astra')
 const embeddings = openai.embedding('text-embedding-3-small')
 ```
 

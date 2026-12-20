@@ -87,7 +87,7 @@ const finding = z.object({
 });
 const report = z.object({ title: z.string(), findings: z.array(finding) });
 const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! });
-const model = client("gpt-5.6-sol");
+const model = client("gpt-6.3-astra");
 
 export const analysis = new Pipeline({
   id: "document-analysis",

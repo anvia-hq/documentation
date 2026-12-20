@@ -48,7 +48,7 @@ function completionModel(provider: string): StreamingCompletionModel {
   }
   if (provider === 'openai') {
     return createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })(
-      process.env.OPENAI_MODEL ?? 'gpt-5.6-luna'
+      process.env.OPENAI_MODEL ?? 'gpt-6.3-astra'
     )
   }
   throw new Error(`Unsupported provider: ${provider}`)

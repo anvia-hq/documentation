@@ -56,7 +56,7 @@ const client = createOpenAI({
 
 const agent = new Agent({
   id: 'support',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   name: 'Support',
   description: 'Answers product support questions.',
   instructions: 'Answer clearly. Ask for missing details before making assumptions.',

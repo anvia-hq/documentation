@@ -9,7 +9,7 @@ import { GPT_IMAGE_1, TTS_1_HD, WHISPER_1, createOpenAI } from '@anvia/openai'
 
 const openai = createOpenAI({ apiKey })
 
-const completion = openai('gpt-5.6-sol')
+const completion = openai('gpt-6.3-astra')
 const embeddings = openai.embedding('text-embedding-3-small')
 const images = openai.image(GPT_IMAGE_1)
 const speech = openai.speech(TTS_1_HD)

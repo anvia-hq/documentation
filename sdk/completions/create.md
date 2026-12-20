@@ -21,7 +21,7 @@ if (!apiKey) {
 }
 
 const client = createOpenAI({ apiKey })
-const model = client('gpt-5.6-luna')
+const model = client('gpt-6.3-astra')
 
 const result = await generateCompletion({
     prompt: 'Summarize Anvia in one sentence.',

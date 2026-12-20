@@ -24,7 +24,7 @@ import { z } from 'zod'
 
 const model = createOpenAI({
     apiKey: process.env.OPENAI_API_KEY!,
-})('gpt-5.6-sol')
+})('gpt-6.3-astra')
 
 const lookupOrder = createTool({
   name: 'lookup_order',

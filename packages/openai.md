@@ -25,7 +25,7 @@ import { openai } from '@anvia/openai'
 
 const agent = new Agent({
   id: 'assistant',
-  model: openai('gpt-5.6-sol'),
+  model: openai('gpt-6.3-astra'),
   instructions: 'Answer clearly and concisely.',
 })
 
@@ -54,7 +54,7 @@ const client = createOpenAI({
 
 const agent = new Agent({
   id: 'assistant',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   instructions: 'Answer clearly and concisely.',
 })
 ```
@@ -109,7 +109,7 @@ const openai = createOpenAI({
 ### Use one provider for several model capabilities
 
 ```ts
-const completion = openai('gpt-5.6-sol')
+const completion = openai('gpt-6.3-astra')
 const embeddings = openai.embedding('text-embedding-3-small', {
   dimensions: 1536,
   maxBatchSize: 64

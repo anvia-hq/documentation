@@ -18,7 +18,7 @@ import { Agent } from '@anvia/core'
 import { createOpenAI } from '@anvia/openai'
 
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
-const model = openai('gpt-5.6-sol')
+const model = openai('gpt-6.3-astra')
 
 const agent = new Agent({
   id: 'support',
