@@ -10,7 +10,7 @@ Use it when application code should describe agent behavior without depending on
 ## Install
 
 ```sh
-pnpm add @anvia/core zod
+bun add @anvia/core zod
 ```
 
 Core declares `zod` as a required peer, so install it alongside Core; application code imports it when defining tool inputs and structured outputs.

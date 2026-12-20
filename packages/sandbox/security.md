@@ -35,7 +35,7 @@ const tools = createDockerSandboxTools({
   sandbox: sandbox.runtime,
   tools: ['read_file', 'write_file', 'list_files', 'exec_command'],
   exec: {
-    commands: { mode: 'allow', values: ['node', 'pnpm'] },
+    commands: { mode: 'allow', values: ['node', 'bun'] },
     maxTimeoutMs: 20_000,
   },
   readFile: { maxBytes: 200_000, maxLineCount: 400 },

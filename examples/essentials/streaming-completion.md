@@ -41,7 +41,7 @@ for await (const event of stream) {
 ## 2. Run it
 
 ```sh
-pnpm tsx stream-text.ts
+bunx tsx stream-text.ts
 ```
 
 Visible text arrives through `text_delta`. The terminal event is either `final`, whose `result` has the same shape as a `generateCompletion(...)` result, or `error`, which carries the failure and the usage accumulated before it. Provider and stream failures end the iteration with that `error` event instead of rejecting the loop, so handle it explicitly; only setup errors, such as a model without streaming support, throw from `streamCompletion(...)` itself. Other event types can represent reasoning, tool-call deltas, or sources, so do not assume every event contains text.

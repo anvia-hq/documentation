@@ -7,10 +7,11 @@ CLI `1.6.0` removed the root `init`, `add`, and `update` aliases, `ui add --over
 `anvia ui update`, `ui add --force`, and `--apply`. Options are parsed strictly, so an unknown flag
 fails instead of being ignored. See [Releases](/packages/cli/releases#changes-in-1-6-0).
 
-## `memory` or `sandbox` is unknown
+## `memory`, `sandbox`, or `generative-ui` is unknown
 
-The `memory` commands were added in CLI `1.6.0` and the `sandbox` commands in `1.7.0`. Check
-`anvia --version` and upgrade with `pnpm dlx @anvia/cli@latest` or `bunx @anvia/cli@latest` if the group is missing.
+The `memory` commands were added in CLI `1.6.0`, the `sandbox` commands in `1.7.0`, and the
+`generative-ui` registry item in `1.10.0`. Check `anvia --version` and upgrade with
+`bunx @anvia/cli@latest` if the group or item is missing.
 
 ## `sandbox check` fails
 
@@ -37,7 +38,7 @@ Cancelling a prompt exits with code `130`.
 ## Grouped commands or `--apply` are unknown
 
 You are running a CLI release older than `1.4.0`, which introduced the grouped UI commands and
-`--apply`. Run the latest release with `pnpm dlx @anvia/cli@latest` or `bunx @anvia/cli@latest`, or upgrade a
+`--apply`. Run the latest release with `bunx @anvia/cli@latest`, or upgrade a
 pinned development dependency. On an older release, use the
 [root commands](/packages/cli/releases#upgrading-from-cli-1-3-0-or-earlier).
 
@@ -53,8 +54,8 @@ Upgrade the CLI, or, if you must stay on an older release, follow the
 Check the versions of the packages you intend to install:
 
 ```sh
-pnpm view @anvia/cli version
-pnpm view @anvia/react version
+bun pm view @anvia/cli version
+bun pm view @anvia/react version
 ```
 
 ## Missing or unreadable `components.json`

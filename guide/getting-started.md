@@ -1,13 +1,13 @@
 # Getting started
 
-This tutorial verifies a provider model, wraps it in reusable agent behavior, and runs both a complete and streaming response. You need an ESM-compatible TypeScript project, `pnpm`, and an OpenAI API key.
+This tutorial verifies a provider model, wraps it in reusable agent behavior, and runs both a complete and streaming response. You need an ESM-compatible TypeScript project, `bun`, and an OpenAI API key.
 
 ## 1. Install Anvia
 
 Install the provider-neutral runtime and the OpenAI adapter from the stable release line.
 
 ```bash
-pnpm add @anvia/core @anvia/openai
+bun add @anvia/core @anvia/openai
 ```
 
 Keep the provider credential in your application's environment:

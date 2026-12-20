@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/pgvector @anvia/core @anvia/openai pg pgvector
+bun add @anvia/pgvector @anvia/core @anvia/openai pg pgvector
 ```
 
 The ESM package includes `pg` and `pgvector` and should use a version compatible with its declared `@anvia/core` dependency range.

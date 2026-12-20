@@ -3,7 +3,7 @@
 Use the Drizzle adapter when your PostgreSQL schema and migrations already belong to Drizzle.
 
 ```sh
-pnpm add @anvia/core @anvia/memory-drizzle drizzle-orm
+bun add @anvia/core @anvia/memory-drizzle drizzle-orm
 ```
 
 Preview the canonical schema exports, then write them:
@@ -35,7 +35,7 @@ The package's tables use Drizzle's PostgreSQL core. It does not create database 
 With `@anvia/cli` 1.6.0 or later, one command installs `@anvia/core` and `@anvia/memory-drizzle`, writes a `createMemoryStore(db)` helper, and runs this package's schema generator; install `drizzle-orm` and run Drizzle Kit yourself:
 
 ```sh
-pnpm dlx @anvia/cli memory init drizzle --schema src/db/schema.ts
+bunx @anvia/cli memory init drizzle --schema src/db/schema.ts
 ```
 
 It does not connect to the database. See [CLI session memory](/packages/cli/memory) for options and the files it changes.

@@ -1,7 +1,7 @@
 # Anvia Agents, Tools, and MCP
 
-> Current stable v1 implementation context for coding agents. Updated 2026-12-12; reviewed against
-> Anvia SDK `06582535` (`@anvia/core` 1.27.1, `@anvia/extensions` 0.8.0, `@anvia/cli` 1.9.0).
+> Current stable v1 implementation context for coding agents. Updated 2026-12-20; reviewed against
+> Anvia SDK `2c057ceb` (`@anvia/core` 1.28.0, `@anvia/extensions` 0.9.0, `@anvia/cli` 1.10.0).
 
 Anvia is a provider-neutral TypeScript runtime. The host application owns authentication,
 authorization, tenant scope, business services, persistence policy, deployment, and the response
@@ -10,7 +10,7 @@ shown to users.
 ## Install and create an agent
 
 ```sh
-pnpm add @anvia/core @anvia/openai zod
+bun add @anvia/core @anvia/openai zod
 ```
 
 ```ts
@@ -108,7 +108,9 @@ handlers run in order per event, and a throw fails the run and skips later handl
 
 ## Ready-made extensions (pre-1.0)
 
-`@anvia/extensions` 0.8.0 ships toolkits, wrappers, guardrails, middleware, and hooks on subpaths.
+`@anvia/extensions` 0.9.0 ships toolkits, wrappers, guardrails, middleware, and hooks on subpaths.
+Its `ui({ compose: true })` toolkit adds the `compose_ui` tool, and tool wrappers preserve
+`formatModelOutput`.
 Recent toolkits cover arXiv papers, Wikipedia, YouTube metadata, weather and geocoding, and a Code Mode
 that runs TypeScript over MCP servers and tools in an isolated executor. Most subpaths use Node built-ins (Node 20.3+). It is outside the stable v1 boundary.
 
@@ -157,7 +159,7 @@ MCP clients and transports live in the dedicated package. Core keeps only lightw
 registration contracts.
 
 ```sh
-pnpm add @anvia/core @anvia/mcp
+bun add @anvia/core @anvia/mcp
 ```
 
 ```ts
@@ -231,7 +233,7 @@ tool arguments, tool results, or secrets.
 
 Session memory is opt-in through the Agent `memory` option. `InMemoryMemoryStore` suits tests and
 single processes; `@anvia/memory-postgres`, `@anvia/memory-sqlite`, `@anvia/memory-drizzle`, and
-`@anvia/memory-prisma` persist history in the application's database; `pnpm dlx @anvia/cli memory init <backend>`
+`@anvia/memory-prisma` persist history in the application's database; `bunx @anvia/cli memory init <backend>`
 (CLI 1.6.0+) installs the package, writes a helper, and generates Drizzle/Prisma schema, without running
 migrations. Configure compaction under
 `memory: { store, compaction: { trigger: { afterTokens }, retention, compactor } }`. `compactor` is
@@ -253,6 +255,7 @@ token use, and latency.
 - Guardrails: https://docs.anvia.dev/sdk/guardrails
 - Tools: https://docs.anvia.dev/sdk/tools
 - Toolkits: https://docs.anvia.dev/sdk/tools/toolkits
+- Generative UI: https://docs.anvia.dev/sdk/tools/generative-ui
 - Extensions (pre-1.0): https://docs.anvia.dev/packages/extensions
 - Extensions security: https://docs.anvia.dev/packages/extensions/security
 - Interactions: https://docs.anvia.dev/sdk/agents/interactions

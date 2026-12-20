@@ -5,14 +5,14 @@ Anthropic’s provider adapter supplies streaming Claude completion models for A
 | | |
 | --- | --- |
 | Support | First-party |
-| Version | `1.5.1` |
+| Version | `1.5.2` |
 | Runtime | ESM, server-side JavaScript |
 | Peer | Matching `@anvia/core` stable release |
 
 ## Install
 
 ```bash
-pnpm add @anvia/anthropic @anvia/core
+bun add @anvia/anthropic @anvia/core
 ```
 
 ## Create a Claude agent

@@ -3,7 +3,7 @@
 Install the adapter with Core:
 
 ```sh
-pnpm add @anvia/core @anvia/gemini
+bun add @anvia/core @anvia/gemini
 ```
 
 Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) in the server environment for the Gemini Developer API, then pass a model from the default `gemini` provider into an agent:

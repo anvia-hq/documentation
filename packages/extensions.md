@@ -17,14 +17,14 @@ version and read the [release notes](/packages/extensions/releases) before upgra
 ## Install
 
 ```sh
-pnpm add @anvia/core @anvia/extensions zod
+bun add @anvia/core @anvia/extensions zod
 ```
 
-The reviewed release is **0.8.0**. It declares peer dependencies on `@anvia/core` and `zod`
+The reviewed release is **0.9.0**. It declares peer dependencies on `@anvia/core` and `zod`
 `^4.6.7`, an **optional** peer dependency on `quickjs-emscripten` `^0.32.0` that only
 `tools/code-mode/quickjs` uses, and no other runtime dependencies. It is ESM-only and requires
 **Node.js 20.3 or newer**. Inside the SDK monorepo the `@anvia/core` peer is declared as
-`workspace:^` and resolves to the reviewed core release, **1.27.1**. The manifest publishes 32 entry
+`workspace:^` and resolves to the reviewed core release, **1.28.0**. The manifest publishes 32 entry
 points. Toolkits are built on core's [`createToolkit`](/sdk/tools/toolkits), so the toolkit options
 `include`, `exclude`, `prefix`, `requiresApproval`, `timeoutMs`, and `instructions` work the same way
 here.

@@ -17,7 +17,7 @@ Schemas protect the shape of the boundary. They do not replace authentication, a
 Install Zod alongside the v1 runtime if it is not already in the project:
 
 ```bash
-pnpm add @anvia/core zod
+bun add @anvia/core zod
 ```
 
 Use `inputSchema` for model-supplied arguments and `outputSchema` when the returned value should also be validated.
@@ -129,8 +129,14 @@ const chartTool = createUITool(showChart) // tool name: show_chart
 
 Declare the tool once for the server and browser bundles with `defineUITool`, build the runtime
 tool with `createUITool`, and render the tool part with `createToolUIRenderer` from
-`@anvia/react/ui`. Both entry points are experimental; [generative UI](/sdk/tools/generative-ui)
-covers declarations, starter components, composed layouts, and forms that resume the run.
+`@anvia/react/ui`. UI tools can split a compact model-facing result from the full UI payload with
+`formatModelOutput`, and `defineComposeUITool` / `createComposeUITool` build a `compose_ui` layout
+tool with expanded primitives, JSON Pointer data bindings, declarative field checks, progressive
+partial-JSON streaming, and interactive forms. Tool handlers can also emit live mutable UI
+surfaces through `emitUISurface` / `context.emitData` during streaming. Both entry points are
+experimental; [generative UI](/sdk/tools/generative-ui) covers declarations, starter components,
+composed layouts, bindings, surfaces, catalog negotiation, A2UI interop, and forms that resume the
+run.
 
 ## Explore tools
 

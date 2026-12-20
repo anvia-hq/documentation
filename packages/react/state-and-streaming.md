@@ -33,4 +33,12 @@ The hook stores v3 state containing `streamId`, the latest event ID, messages, i
 
 When an agent suspends, the hook enters `waiting` and adds the request to `chat.interactions.pending`. Calling `respondToInteraction()` sends a discriminated `interaction_response` request. The application server resolves that ID to its trusted continuation and begins a linked stream phase; the continuation itself never belongs in browser state.
 
+## UI surfaces
+
+Data events reduce into `data` message parts, and `@anvia/client` can extract mutable UI surfaces
+from persisted `anvia.ui.surface` and `a2ui` parts. `useChatUISurfaces()` combines those persisted
+surfaces with transient live updates in `chat.events` in chronological order, while
+`useUISurfaces(messages)` and `useToolOutputs(messages)` reduce a message list directly. Render the
+resulting surfaces with `UISurfaceRenderer` or `A2UISurfaceRenderer` from `@anvia/react/ui`.
+
 Smoothing hooks only buffer displayed values. They do not change source messages, events, or persistence.

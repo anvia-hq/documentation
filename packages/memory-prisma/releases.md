@@ -1,9 +1,10 @@
 # Releases
 
-Reviewed source release: `1.5.0`. The entries below preserve notable v0 history.
+Reviewed source release: `1.5.1`. The entries below preserve notable v0 history.
 
 Notable package releases include:
 
+- `1.5.1` is a dependency-only patch: moves the optional `temporal-polyfill` peer to `^1.0.9` as part of the SDK-wide dependency refresh. No Anvia API changed.
 - `1.5.0` moved the Prisma 8 PostgreSQL target to `@prisma/orm-postgres 8.0.0-rc.28`, which requires the `prisma 8.0.0-rc.42` CLI and renames the client option `verifyMarker` to `verifyContractSignature`, and declared `temporal-polyfill ^1.0.8` as an optional peer. The reviewed package manifest also declares `@prisma/client >=7.10.1 <8.0.0`.
 - `1.3.0` moved the Prisma 8 PostgreSQL target to `@prisma/orm-postgres 8.0.0-rc.20` with the `prisma 8.0.0-rc.27` CLI, and raised the Prisma 7 peer floor to `@prisma/client >=7.10.0 <8.0.0`.
 - `1.2.1` fixed schema CLI invocation through package-manager symlinks and paths containing spaces or URL-special characters.

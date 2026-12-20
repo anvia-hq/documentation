@@ -1,6 +1,6 @@
 # Anvia RAG, Knowledge, and Retrieval
 
-> Current stable v1 context for ingestion, embeddings, vector stores, GraphRAG, and retrieval policy. Updated 2026-12-12; reviewed against Anvia SDK revision `06582535`.
+> Current stable v1 context for ingestion, embeddings, vector stores, GraphRAG, and retrieval policy. Updated 2026-12-20; reviewed against Anvia SDK revision `2c057ceb`.
 
 Anvia calls its retrieval layer knowledge. Ingest outside the request path; at runtime search a
 prepared index and send only relevant, authorized evidence to the model.
@@ -18,7 +18,7 @@ is conversation history, not a factual corpus.
 ## Install
 
 ```sh
-pnpm add @anvia/core @anvia/openai
+bun add @anvia/core @anvia/openai
 ```
 
 Add one embedding adapter and one durable vector adapter for production. The in-memory store is

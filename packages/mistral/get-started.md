@@ -3,7 +3,7 @@
 Install the adapter with Core:
 
 ```sh
-pnpm add @anvia/core @anvia/mistral
+bun add @anvia/core @anvia/mistral
 ```
 
 Set `MISTRAL_API_KEY` on the server and create a model with the callable provider:

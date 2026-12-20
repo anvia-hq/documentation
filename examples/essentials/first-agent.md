@@ -42,7 +42,7 @@ console.log(result.output)
 ## 2. Run it
 
 ```sh
-pnpm tsx first-agent.ts
+bunx tsx first-agent.ts
 ```
 
 `Agent` snapshots stable configuration. `generate(options)` takes one object with the input (`prompt` or `messages`) and optional per-run settings such as `maxTurns` or `abortSignal`, then runs a fresh execution. Its result `type` is `response` with the final `output`, `blocked` by a guardrail, or `interaction` with a JSON-safe approval or question request and a `continuation`.

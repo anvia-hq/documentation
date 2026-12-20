@@ -8,7 +8,7 @@ Anvia packages release independently. Install current stable versions whose decl
 peer-dependency ranges are compatible:
 
 ```bash
-pnpm add @anvia/core @anvia/client @anvia/openai @anvia/server @anvia/react
+bun add @anvia/core @anvia/client @anvia/openai @anvia/server @anvia/react
 ```
 
 `@anvia/client` defines the public protocol and transport, `@anvia/server` returns its HTTP stream, and `@anvia/react` maintains UI state.

@@ -3,7 +3,7 @@
 Install the Mistral adapter beside Anvia core:
 
 ```sh
-pnpm add @anvia/core @anvia/mistral
+bun add @anvia/core @anvia/mistral
 ```
 
 Set `MISTRAL_API_KEY` in the server environment and use the default callable provider:
@@ -44,7 +44,7 @@ An alternate endpoint may support basic completions but differ for streaming, to
 Install the Mistral SDK directly when another infrastructure module constructs it:
 
 ```sh
-pnpm add @mistralai/mistralai
+bun add @mistralai/mistralai
 ```
 
 ```ts

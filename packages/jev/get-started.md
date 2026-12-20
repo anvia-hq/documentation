@@ -3,7 +3,7 @@
 Install the adapter with Core:
 
 ```sh
-pnpm add @anvia/core @anvia/jev
+bun add @anvia/core @anvia/jev
 ```
 
 The official SDK it wraps requires Node.js 20 or newer. Create the client on the server:

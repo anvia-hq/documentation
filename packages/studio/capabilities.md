@@ -5,7 +5,7 @@ Studio discovers its surfaces from registered targets and configured stores.
 | Surface | Package behavior |
 | --- | --- |
 | Home | Lands the console on `/home` with recents, snapshot sparklines for sessions, runs, and tokens, runs by agent, and the latest runs and sessions |
-| Chat | Runs real agents at `/playground`, with a toolbar for the agent selector, the Sessions toggle, and New session; streams JSONL events, stores transcripts, supports cancel, approvals, questions, attachments, and model selection |
+| Chat | Runs real agents at `/playground`, with a toolbar for the agent selector, the Sessions toggle, and New session; streams JSONL events, stores transcripts, supports cancel, approvals, questions, attachments, and model selection; renders `show_chart`, `show_table`, and `compose_ui` tool calls with Studio styling and layout overrides |
 | Agents | Reports identity, model, tools, context, memory, middleware, lifecycle configuration, limits, and runtime metadata |
 | Tools | Shows schemas and metadata and can invoke registered tools directly |
 | MCP | Shows server/tool origin and can invoke MCP-backed tools |
@@ -16,7 +16,7 @@ Studio discovers its surfaces from registered targets and configured stores.
 | Knowledge | Inspects static context, dynamic context, dynamic tools, and retrieval evidence |
 | Memory | Uses an agent's read-only `MemoryInspector` when available, otherwise Studio session storage |
 | Sandboxes | Discovers sandboxes attached to agent sandbox tools, accepts explicit registrations, and exposes a read-only workbench with files, previews, ports, processes, and bounded logs |
-| Team runs | Serves registered AgentTeam definitions with attributed JSONL run streams, steering, cancellation, and application-only interaction responses |
+| Team runs | Serves registered AgentTeam definitions with attributed JSONL run streams, steering, cancellation, and application-only interaction responses, including approval, question, and interactive JSON `tool-response` submission in the team playground |
 | Status | Reports enabled capabilities, stores, registered targets, and available record counts |
 | Evaluations | Registers typed suites and exposes evaluation configuration/run HTTP routes |
 

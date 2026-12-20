@@ -33,7 +33,7 @@ if (result.status === 'exited') console.log(result.stdout.trim())
 const decoder = new TextDecoder()
 
 for await (const event of sandbox.runtime.execStream({
-  command: 'pnpm',
+  command: 'bun',
   args: ['test'],
   timeoutMs: 60_000,
 })) {
@@ -54,7 +54,7 @@ const commandTools = createDockerSandboxTools({
   sandbox,
   tools: ['exec_command'],
   exec: {
-    commands: { mode: 'allow', values: ['node', 'pnpm'] },
+    commands: { mode: 'allow', values: ['node', 'bun'] },
     defaultTimeoutMs: 10_000,
     maxTimeoutMs: 30_000,
   },

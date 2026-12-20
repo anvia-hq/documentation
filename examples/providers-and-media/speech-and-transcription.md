@@ -48,7 +48,7 @@ console.log(transcript.text)
 
 ## Run and expected behavior
 
-Run `pnpm tsx audio.ts`. It writes `speech.mp3`, then prints a transcript close to the source text.
+Run `bunx tsx audio.ts`. It writes `speech.mp3`, then prints a transcript close to the source text.
 Exact punctuation can vary. The two calls are billed and fail independently.
 
 ## Boundaries

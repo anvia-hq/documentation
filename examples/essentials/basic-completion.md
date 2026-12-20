@@ -5,10 +5,10 @@ This recipe sends one text request through an Anvia completion model and prints 
 ## 1. Install the packages
 
 ```sh
-pnpm init
-pnpm pkg set type=module
-pnpm add @anvia/core @anvia/openai zod
-pnpm add --save-dev tsx typescript @types/node
+bun init
+bun pm pkg set type=module
+bun add @anvia/core @anvia/openai zod
+bun add -d tsx typescript @types/node
 ```
 
 The other essentials recipes reuse this setup. `type=module` lets the examples use top-level `await`, and `zod` is needed by the structured output and tool recipes.
@@ -51,7 +51,7 @@ console.log(result.usage)
 ## 3. Run it
 
 ```sh
-pnpm tsx basic-completion.ts
+bunx tsx basic-completion.ts
 ```
 
 The wording can vary, but the response should be short. Missing credentials, an unavailable model, invalid input, or a provider failure rejects the promise.

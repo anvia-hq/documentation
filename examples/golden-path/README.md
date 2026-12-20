@@ -12,7 +12,7 @@ A runnable, production-shaped Anvia application used by the
 ## Requirements
 
 - Node.js 24 or newer (the memory and interaction stores use `node:sqlite`).
-- pnpm 11 or newer.
+- Bun 1.3.14 or newer.
 - A Discord application with a bot token and the **Message Content Intent** enabled.
 - An OpenAI API key, or any OpenAI-compatible endpoint through `OPENAI_BASE_URL`.
 - A reachable Lens deployment with a project ingestion key pair.
@@ -20,9 +20,9 @@ A runnable, production-shaped Anvia application used by the
 ## Run it
 
 ```sh
-pnpm install
+bun install
 cp .env.example .env      # then fill in the values
-pnpm start
+bun run start
 ```
 
 Send a direct message to the bot, or mention it in the configured channel, and the bridge
@@ -31,7 +31,7 @@ streams an answer back. The trace is exported to Lens in the background.
 Proactive delivery, with no receive loop and no gateway connection:
 
 ```sh
-pnpm monitor
+bun run monitor
 ```
 
 ## Validate it
@@ -40,8 +40,8 @@ The smoke test runs the complete path in-process: a scripted OpenAI-compatible e
 Discord gateway, and a local OTLP receiver. It needs no credentials and no network access.
 
 ```sh
-pnpm test
-pnpm typecheck
+bun run test
+bun run typecheck
 ```
 
 It asserts that an inbound message reaches the agent, that the typed tool runs, that the answer is

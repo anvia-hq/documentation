@@ -1,5 +1,5 @@
 {
-  "reviewedSdkRevision": "065825350d1eacc0d03aa6c8c87f34c2786d3252",
+  "reviewedSdkRevision": "2c057cebff1c9f5e73269e4fab38a79065e7db11",
   "entries": [
     {
       "module": "@anvia/cli",
@@ -12,8 +12,8 @@
       "module": "@anvia/client",
       "guide": "packages/client/get-started.md",
       "reference": "packages/client/api-reference.md",
-      "exportCount": 53,
-      "exportNamesHash": "45f16677ad194110dd55be942b6ef74d3056c1fb5c9808155fe662f1b3d28114"
+      "exportCount": 72,
+      "exportNamesHash": "52b5b756058658215f44bc1eaeb6778c51a95ef142e6c57cef0cddd8cd292bc3"
     },
     {
       "module": "@anvia/client/transport",
@@ -26,8 +26,8 @@
       "module": "@anvia/core",
       "guide": "sdk/index.md",
       "reference": "packages/core/api-reference.md",
-      "exportCount": 305,
-      "exportNamesHash": "f91f72d5ec82325cbba38b38ab112dd5e61121995564f6246a42c88d4a8866b7"
+      "exportCount": 306,
+      "exportNamesHash": "4818e42a8fb1ee1fb35fb6432eaaaee51e9bf22a07cd182ea489321802aa1610"
     },
     {
       "module": "@anvia/core/agent",
@@ -159,8 +159,8 @@
       "module": "@anvia/core/tool",
       "guide": "sdk/tools.md",
       "reference": "packages/core/api-reference.md",
-      "exportCount": 58,
-      "exportNamesHash": "e504b9f0e4631df975e42e04c04436f74b4188bd33f473b5d19f6a5fa1913332"
+      "exportCount": 59,
+      "exportNamesHash": "0246bcc2a760b22c6cae43cf23f9bae70cc96387627a1de86073148ae36970e9"
     },
     {
       "module": "@anvia/core/transcription",
@@ -404,8 +404,8 @@
       "module": "@anvia/grok",
       "guide": "packages/grok/get-started.md",
       "reference": "packages/grok/api-reference.md",
-      "exportCount": 46,
-      "exportNamesHash": "850ec224add086cb50d29efe5b29dbc95f3f1a3bc459540a095e557b4e252f2c"
+      "exportCount": 47,
+      "exportNamesHash": "1077635477e90dcc264ac9fd4e25669aae1526e191e922909222d560950d29f3"
     },
     {
       "module": "@anvia/mistral",
@@ -425,8 +425,8 @@
       "module": "@anvia/react",
       "guide": "packages/react/get-started.md",
       "reference": "packages/react/api-reference.md",
-      "exportCount": 141,
-      "exportNamesHash": "c349fc3083f3c21d0955e2f49239790f1ca445d2b199680d19519448b438cf05"
+      "exportCount": 178,
+      "exportNamesHash": "ec77c93e8e6af63f2ffa304e2173d2203d149692fc7b5176a21e8956b8e47a3a"
     },
     {
       "module": "@anvia/react/graph-explorer",
@@ -719,15 +719,15 @@
       "module": "@anvia/core/ui",
       "guide": "sdk/tools/generative-ui.md",
       "reference": "packages/core/api-reference.md",
-      "exportCount": 28,
-      "exportNamesHash": "4bcfdef70ce4b3139f54d114adce692d68a09480f3bd4b7e2302d8b159c76390"
+      "exportCount": 91,
+      "exportNamesHash": "183fb755d42c3fb3e1590e59be0d91da437b458ac1fea01693e1035efa69c47e"
     },
     {
       "module": "@anvia/react/ui",
       "guide": "sdk/tools/generative-ui.md",
       "reference": "packages/react/primitives-api-reference.md",
-      "exportCount": 31,
-      "exportNamesHash": "3ca202bfc18c99deadfcb4a95dc49eea501939b81cb5917bf85470c7562c7902"
+      "exportCount": 68,
+      "exportNamesHash": "eb42760c7fe659d2e9b76ccd6072cdffe3b70c8c6c18c32f5e062785b0bb0a36"
     },
     {
       "module": "@anvia/extensions/tools/reasoning",
@@ -1160,6 +1160,56 @@
       "page": "sdk/memory/versioned-writes.md",
       "marker": "memory-versioned-example",
       "runtimeTest": "versioned memory example commits once and reports duplicates and conflicts"
+    },
+    {
+      "title": "Generative UI data bindings",
+      "module": "@anvia/core/ui",
+      "symbols": [
+        "resolveBoundValue",
+        "resolveJsonPointer",
+        "setJsonPointer",
+        "evaluateFieldChecks"
+      ],
+      "page": "sdk/tools/generative-ui.md",
+      "marker": "data-binding-checks-example",
+      "runtimeTest": "generative UI data bindings resolve pointers and validate fields"
+    },
+    {
+      "title": "Generative UI surfaces",
+      "module": "@anvia/core/ui",
+      "symbols": [
+        "emitUISurface",
+        "applyUISurfaceEvent",
+        "ANVIA_UI_SURFACE_EVENT"
+      ],
+      "page": "sdk/tools/generative-ui.md",
+      "marker": "surface-reducer-example",
+      "runtimeTest": "generative UI surfaces emit and reduce mutable state"
+    },
+    {
+      "title": "Generative UI catalog negotiation",
+      "module": "@anvia/core/ui",
+      "symbols": [
+        "createUICatalogMetadata",
+        "readUICatalogFromMetadata",
+        "filterToolsForUICatalog"
+      ],
+      "page": "sdk/tools/generative-ui.md",
+      "marker": "catalog-negotiation-example",
+      "runtimeTest": "generative UI catalog negotiation filters UI tools"
+    },
+    {
+      "title": "A2UI v1.0 adapter",
+      "module": "@anvia/core/ui",
+      "symbols": [
+        "applyA2UIMessages",
+        "anviaSurfaceToA2UIMessages",
+        "composedNodesToA2UIComponents",
+        "a2uiComponentsToComposedNodes"
+      ],
+      "page": "sdk/tools/generative-ui.md",
+      "marker": "a2ui-roundtrip-example",
+      "runtimeTest": "A2UI messages round-trip through Anvia surfaces"
     }
   ],
   "utilities": [

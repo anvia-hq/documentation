@@ -56,7 +56,7 @@ if (response.type === 'response') {
 
 ## Run and expected behavior
 
-Replace the URL, run `pnpm tsx pdf-analysis.ts`, and expect a model-generated summary grounded in
+Replace the URL, run `bunx tsx pdf-analysis.ts`, and expect a model-generated summary grounded in
 the PDF. A URL the provider cannot fetch, a file over provider limits, or unsupported document input
 causes failure.
 

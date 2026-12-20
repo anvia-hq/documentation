@@ -12,7 +12,7 @@ Transformers.js provides local dense embeddings through Hugging Face feature-ext
 ## Install
 
 ```bash
-pnpm add @anvia/transformers @anvia/core
+bun add @anvia/transformers @anvia/core
 ```
 
 `@huggingface/transformers` is a runtime dependency of the adapter. Model assets are resolved by Transformers.js when the model is first initialized.

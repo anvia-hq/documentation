@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/client @anvia/core
+bun add @anvia/client @anvia/core
 ```
 
 ## Connect a typed transport

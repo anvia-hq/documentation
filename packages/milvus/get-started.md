@@ -1,7 +1,7 @@
 # Get started
 
 ```sh
-pnpm add @anvia/core @anvia/milvus @zilliz/milvus2-sdk-node
+bun add @anvia/core @anvia/milvus @zilliz/milvus2-sdk-node
 ```
 
 ```ts

@@ -5,14 +5,14 @@ Grok’s provider adapter connects Anvia to xAI completions, provider-executed s
 | | |
 | --- | --- |
 | Support | First-party |
-| Version | `1.3.0` |
+| Version | `1.4.0` |
 | Runtime | ESM, server-side JavaScript with `fetch` |
 | Peer | Matching `@anvia/core` stable release |
 
 ## Install
 
 ```bash
-pnpm add @anvia/grok @anvia/core
+bun add @anvia/grok @anvia/core
 ```
 
 ## Create a Grok agent

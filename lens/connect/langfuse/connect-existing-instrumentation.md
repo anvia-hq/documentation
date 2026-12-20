@@ -7,7 +7,7 @@ You do not need to replace existing `@langfuse/tracing` observations to send the
 If the application is not already on the 6.0.2 OpenTelemetry integration, install the packages used by the supported path:
 
 ```sh
-pnpm add --save-prefix= @langfuse/otel@6.0.2 @langfuse/tracing@6.0.2 @opentelemetry/sdk-node@0.300.0
+bun add --save-prefix= @langfuse/otel@6.0.2 @langfuse/tracing@6.0.2 @opentelemetry/sdk-node@0.300.0
 ```
 
 Lens’s compatibility contract is tested against the 6.0.2 package generation. Older Langfuse SDKs that send data through a different ingestion API are not covered by this integration.

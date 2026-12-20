@@ -15,7 +15,7 @@ The runner reports input, file, extraction, and unexpected runtime failures sepa
 ## Prerequisites
 
 - Node.js 22 or newer
-- pnpm 11 or newer
+- Bun 1.3.14 or newer
 - An OpenAI API key
 - A UTF-8 invoice saved as a `.txt` or `.md` file
 
@@ -194,10 +194,10 @@ Create an empty directory, add the packages, and create the file tree shown abov
 ```sh
 mkdir anvia-document-extraction
 cd anvia-document-extraction
-pnpm init
-pnpm pkg set type=module
-pnpm add @anvia/core @anvia/openai zod
-pnpm add --save-dev tsx typescript @types/node
+bun init
+bun pm pkg set type=module
+bun add @anvia/core @anvia/openai zod
+bun add -d tsx typescript @types/node
 export OPENAI_API_KEY="your-api-key"
 ```
 
@@ -217,13 +217,13 @@ Amount due: 250.00
 Run the pipeline:
 
 ```sh
-pnpm tsx src/cli.ts ./invoice.txt
+bunx tsx src/cli.ts ./invoice.txt
 ```
 
 You can also verify an input failure without making a model call:
 
 ```sh
-pnpm tsx src/cli.ts ./invoice.pdf
+bunx tsx src/cli.ts ./invoice.pdf
 ```
 
 ## Expected behavior

@@ -4,9 +4,8 @@
 application, session-memory setup for your database, and sandbox scaffolding for
 `@anvia/sandbox`. It runs on Bun 1.3.14 or newer or Node.js **20.18.1 or newer**.
 
-Examples use `anvia` as shorthand for the published CLI. Run it with `pnpm dlx @anvia/cli` or
-`bunx @anvia/cli`, or install `@anvia/cli` as a development dependency. The reviewed source release is
-`1.9.0` (2026-12-12). Packages publish independently, so check `anvia --version` for the release you
+Examples use `anvia` as shorthand for the published CLI. Run it with `bunx @anvia/cli` or install `@anvia/cli` as a development dependency. The reviewed source release is
+`1.10.0` (2026-12-20). Packages publish independently, so check `anvia --version` for the release you
 have.
 
 | Group | What it manages | Start here |
@@ -17,7 +16,7 @@ have.
 | `anvia sandbox` | Docker or remote-daemon sandbox setup, custom image builds, and Docker diagnostics | [Sandbox commands](#set-up-a-sandbox) |
 
 ```sh
-pnpm dlx @anvia/cli
+bunx @anvia/cli
 bunx @anvia/cli
 ```
 

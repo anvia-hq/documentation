@@ -15,7 +15,7 @@ fact.
 ## Prerequisites
 
 - Node.js 22.13 or newer, with the built-in `node:sqlite` `DatabaseSync` API
-- pnpm 11 or newer
+- Bun 1.3.14 or newer
 - An OpenAI API key
 - A model available to your OpenAI account
 
@@ -108,7 +108,7 @@ import { memory, scope } from "./memory.js";
 async function main(): Promise<void> {
   const command = process.argv[2];
   if (command !== "write" && command !== "recall") {
-    throw new Error("Usage: pnpm tsx src/cli.ts <write|recall>");
+    throw new Error("Usage: bunx tsx src/cli.ts <write|recall>");
   }
 
   await mkdir("data", { recursive: true });
@@ -149,23 +149,23 @@ Create an empty directory, install the packages, and create the file tree above:
 ```sh
 mkdir anvia-persistent-memory
 cd anvia-persistent-memory
-pnpm init
-pnpm pkg set type=module
-pnpm add @anvia/core @anvia/openai @anvia/memory-sqlite
-pnpm add --save-dev tsx typescript @types/node
+bun init
+bun pm pkg set type=module
+bun add @anvia/core @anvia/openai @anvia/memory-sqlite
+bun add -d tsx typescript @types/node
 export OPENAI_API_KEY="your-api-key"
 ```
 
 Run the write phase:
 
 ```sh
-pnpm tsx src/cli.ts write
+bunx tsx src/cli.ts write
 ```
 
 After that process exits, run the recall phase:
 
 ```sh
-pnpm tsx src/cli.ts recall
+bunx tsx src/cli.ts recall
 ```
 
 ## Expected behavior

@@ -1,6 +1,10 @@
 # Releases
 
-Reviewed source release: `1.5.0`. The entries below summarize the 1.x line and preserve notable v0 history.
+Reviewed source release: `1.6.0`. The entries below summarize the 1.x line and preserve notable v0 history.
+
+## Changes in 1.6.0
+
+Reviewed `1.5.0` → `1.6.0` against SDK source on 2026-12-20. Added `gpt-6.3-astra` to the known completion model IDs with a 1M context window and 128K output limit; reasoning-effort controls apply through the existing `gpt-6*` handling (`low`, `medium`, `high`, `xhigh`, and `max`, defaulting to `medium`). Refreshed dependencies, including the `openai` SDK range `^7.72.0` → `^7.77.0`. See [Models and media](/packages/openai/models-and-media) and [Capabilities](/packages/openai/capabilities).
 
 ## Changes in 1.5.0
 
@@ -28,12 +32,13 @@ Reviewed `1.3.1` → `1.3.7` against SDK source on 2026-11-04. Accepted repeated
 
 Reviewed `1.2.0` → `1.3.0` against SDK source on 2026-10-15. Added `OpenAIClient.decisionModel()`, `GPT_6_LUNA`, decision model types, native choice/score/check mappings, composed multi-label checks, and typed refusal handling. Requires OpenAI SDK 7.30.0 or newer. See [OpenAI decisions](/packages/openai/decisions).
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/provider-openai/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/2c057cebff1c9f5e73269e4fab38a79065e7db11/packages/provider-openai/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 ## Recent changes
 
 | Version | Type | Summary |
 | --- | --- | --- |
+| `1.6.0` | Minor | Added the `gpt-6.3-astra` known completion model with a 1M context window and 128K output limit, using the existing `gpt-6*` reasoning-effort controls, and updated the OpenAI SDK dependency to `^7.77.0`. |
 | `1.5.0` | Minor | Added callable provider factories `openai`, `createOpenAI`, and `createOpenAICompatible`, defaulting the OpenAI providers to the Responses API, with `OpenAIClient` and namespace exports preserved and a custom `fetch` accepted by `OpenAIClient`. |
 | `1.4.3` | Patch | Updated upstream runtime dependencies within their current majors, including the OpenAI SDK to `^7.72.0`. |
 | `1.4.2` | Patch | Tagged Responses API `text_delta` events with their output item and content index so text from separate messages in one response stays in separate parts. |

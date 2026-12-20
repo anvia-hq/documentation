@@ -54,7 +54,7 @@ if (response.type === 'response') {
 
 ## Run and expected behavior
 
-Replace the URL with an accessible image, save the file, and run it with `pnpm tsx`. The response
+Replace the URL with an accessible image, save the file, and run it with `bunx tsx`. The response
 describes the visible content; wording and accuracy vary by model. An unsupported model is rejected
 by the explicit capability check or request validation.
 

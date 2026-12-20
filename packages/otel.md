@@ -7,7 +7,7 @@ vendor-neutral OTel pipeline.
 ## Install
 
 ```bash
-pnpm add @anvia/core @anvia/otel @opentelemetry/api zod
+bun add @anvia/core @anvia/otel @opentelemetry/api zod
 ```
 
 Configure the OpenTelemetry SDK and exporters in the host application, then attach the observer:

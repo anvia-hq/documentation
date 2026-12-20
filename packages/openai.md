@@ -5,14 +5,14 @@ OpenAI’s provider adapter covers the broadest set of Anvia model contracts: co
 | | |
 | --- | --- |
 | Support | First-party |
-| Version | `1.5.0` |
+| Version | `1.6.0` |
 | Runtime | ESM, server-side JavaScript |
 | Peer | Matching `@anvia/core` stable release |
 
 ## Install
 
 ```bash
-pnpm add @anvia/openai @anvia/core
+bun add @anvia/openai @anvia/core
 ```
 
 ## Create a completion model

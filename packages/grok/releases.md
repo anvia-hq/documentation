@@ -1,6 +1,10 @@
 # Releases
 
-Reviewed source release: `1.3.0`. The entries below summarize the 1.0 line and preserve notable v0 history.
+Reviewed source release: `1.4.0`. The entries below summarize the 1.0 line and preserve notable v0 history.
+
+## Changes in 1.4.0
+
+Reviewed `1.3.0` → `1.4.0` against SDK source on 2026-12-20. Added `grok-imagine-image-2.0` to the known image-generation model IDs and exported the `GROK_IMAGINE_IMAGE_2_0` constant. Refreshed dependencies: the `openai` SDK moves to `^7.77.0` and `@anvia/openai` to `1.6.0`. No other adapter behavior changed. See [Models and media](/packages/grok/models-and-media) and the [API reference](/packages/grok/api-reference).
 
 ## Changes in 1.3.0
 
@@ -26,12 +30,13 @@ Reviewed `1.1.11` → `1.2.0` against SDK source on 2026-11-23. Aligns model IDs
 
 Reviewed `1.1.9` → `1.1.10` against SDK source on 2026-10-15. Aligned the OpenAI dependency with its Decisions-capable release. Grok retains its documented completion API; use the OpenAI package for OpenAI Decisions.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/provider-grok/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/2c057cebff1c9f5e73269e4fab38a79065e7db11/packages/provider-grok/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 ## Recent changes
 
 | Version | Type | Summary |
 | --- | --- | --- |
+| `1.4.0` | Minor | Added `grok-imagine-image-2.0` and the `GROK_IMAGINE_IMAGE_2_0` constant, updated the OpenAI SDK dependency to `^7.77.0`, and updated `@anvia/openai` to `1.6.0`. |
 | `1.3.0` | Minor | Added the callable `grok` provider, which defaults to the Responses API and exposes `chat()`, `responses()`, `image()`, `speech()`, `transcription()`, `listModels()`, and `tools`, plus `createGrok`; `GrokClient` still defaults to Chat Completions. |
 | `1.2.3` | Patch | Updated the `openai` SDK to 7.72 and `@anvia/openai` to 1.4.3; no Grok adapter changes. |
 | `1.2.2` | Patch | Follows `@anvia/openai` 1.4.2, which tags Responses `text_delta` events with their output item and content index; no Grok adapter changes. |

@@ -3,7 +3,7 @@
 Install Core with one provider adapter. Core supplies contracts and orchestration; the provider package supplies runnable model objects.
 
 ```sh
-pnpm add @anvia/core @anvia/openai zod
+bun add @anvia/core @anvia/openai zod
 ```
 
 ```ts

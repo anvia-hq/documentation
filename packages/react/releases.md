@@ -1,8 +1,51 @@
 # Releases
 
-The reviewed source release is `@anvia/react` **1.5.1**. The entries below preserve notable v0
+The reviewed source release is `@anvia/react` **1.6.1**. The entries below preserve notable v0
 protocol milestones and the primitive history the package inherited when `@anvia/react-ui` was
 merged into it.
+
+## Changes in 1.6.1
+
+Reviewed `1.6.0` → `1.6.1` against SDK source on 2026-12-20. Refreshes upstream runtime dependencies
+within their current major versions — including `marked` for this package — and provider model lists
+in sibling packages such as `@anvia/openai` and `@anvia/grok`. No React API changed.
+
+## Changes in 1.6.0
+
+Reviewed `1.5.1` → `1.6.0` against SDK source on 2026-12-20. The release upgrades the experimental
+generative UI stack on `@anvia/react/ui`, also re-exported from the root:
+
+- Error isolation: `ToolUIErrorBoundary` catches generative UI widget render errors, and
+  `createComposedUIRenderer` and `UISurfaceRenderer` wrap rendered trees in it by default.
+  `createToolUIRenderer` accepts `errorBoundary`, `errorFallback`, and `onWidgetError` options and
+  catches synchronous renderer throws.
+- Composed UI: `ComposedUITree` and `createComposedUIRenderer` accept `layouts`
+  (`ComposedLayoutOverrides`) to replace built-in layouts and controls with application components,
+  validate component props through `componentSchemas`, resolve `$path` and `$refToolCallId` data
+  bindings, and support list templates, tabs, metrics, badges, dividers, buttons, and interactive
+  form controls (`UIInput`, `UISelect`, `UICheckbox`, `UIButton`, `UITabs`, `UIMetric`, `UIBadge`,
+  `UIDivider`).
+- Progressive streaming: `createComposedUIRenderer` parses partial `compose_ui` JSON while input
+  streams and renders completed nodes progressively by default; set `progressive: false` to show only
+  the loading fallback until the payload parses.
+- Interactive forms: input, select, and checkbox nodes carry declarative validation checks,
+  validate reachable fields on `submit_form`, switch to the first tab containing an invalid field,
+  preserve dirty edits across data patches, and call `onSubmitForm` and `onAction` with the
+  originating tool part.
+- Chat-wired hooks: `useComposedUIRenderer`, `useGenerativeUI`, `useChatUISurfaces`,
+  `useToolUIResponse`, `useUISurfaces`, and `useToolOutputs`; `useToolUIResponse` correlates a pending
+  `tool-response` interaction by `toolCallId`, validates the output, and prevents duplicate submits.
+- Human input: `HumanInputPrimitive.Responses` and `HumanInputPrimitive.Response` render
+  `tool-response` interactions, and `HumanInputPrimitive.Panel` and `Status` now include responses in
+  their default output and pending counts.
+- Surfaces: `UISurfaceRenderer` renders live mutable Anvia UI surfaces and `A2UISurfaceRenderer`
+  renders A2UI v1.0 wire messages through `ComposedUITree` with layout overrides and error-boundary
+  isolation.
+
+Companion `@anvia/core` and `@anvia/client` releases add the matching `formatModelOutput` split,
+`parsePartialComposedUITree`, data bindings, field checks, mutable UI surfaces, catalog metadata,
+A2UI adapter, data-event forwarding, and surface/tool-output extraction. See
+[generative UI](/sdk/tools/generative-ui).
 
 ## Changes in 1.5.1
 
@@ -63,10 +106,12 @@ Reviewed `1.1.4` → `1.1.5` against SDK source on 2026-11-04. Preserved detaile
 
 Reviewed `1.1.3` → `1.1.4` against SDK source on 2026-10-15. Refreshed package READMEs with current overviews, quickstarts, and links to the detailed guides. Review the source changelog for any dependency changes included in your upgrade.
 
-See the [source changelog](https://github.com/anvia-hq/anvia/blob/065825350d1eacc0d03aa6c8c87f34c2786d3252/packages/react/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
+See the [source changelog](https://github.com/anvia-hq/anvia/blob/2c057cebff1c9f5e73269e4fab38a79065e7db11/packages/react/CHANGELOG.md) for individual release entries. The reviewed version is a source baseline; consult npm for the currently published tag.
 
 | Version | Summary |
 | --- | --- |
+| `1.6.1` | Refreshed upstream runtime dependencies and provider model lists. No React API changed. |
+| `1.6.0` | Upgraded experimental generative UI: `ToolUIErrorBoundary`, overridable `layouts`, progressive partial-JSON streaming, interactive form controls with declarative validation, chat-wired hooks (`useComposedUIRenderer`, `useGenerativeUI`, `useChatUISurfaces`, `useToolUIResponse`, `useUISurfaces`, `useToolOutputs`), `HumanInputPrimitive.Responses`/`Response`, and `UISurfaceRenderer`/`A2UISurfaceRenderer`. |
 | `1.5.1` | Refreshed upstream runtime dependencies within their current major versions. No React API changed. |
 | `1.5.0` | Added experimental generative UI: `@anvia/react/ui` tool renderers (`createToolUIRenderer`, `composeToolUIRenderers`, `createComposedUIRenderer`), styled `UIChart`, `UITable`, `UIStack`, `UIGrid`, `UICard`, `UIText`, and `ComposedUITree`, plus `useHumanInput().responses` for `tool-response` interactions. |
 | `1.4.0` | `ChatProvider` accepts `transport` and `useChat` options as an alternative to `controller`; `useChat` exposes `contextBreakdown` and `ContextMeterPrimitive` passes `breakdown` to its render prop. |
@@ -106,7 +151,11 @@ The last React UI changelog is available in the
 - Remove `@anvia/react-ui` and rename its imports to `@anvia/react` and its subpaths, then delete the duplicate dependency.
 - Align `@anvia/core`, `@anvia/server`, and `@anvia/react` when adopting protocol changes.
 - Replace `approveTool()`, `rejectTool()`, and `answerToolQuestion()` calls with `respondToInteraction({ interactionId, response })`.
-- On 1.5.0, render `tool-response` interactions from `useHumanInput().responses`; `HumanInputPrimitive.Panel` and `Status` do not cover them.
+- On 1.6.0, `HumanInputPrimitive.Panel` and `Status` include `tool-response` interactions; use
+  `HumanInputPrimitive.Responses` or `useHumanInput().responses` for custom rendering, and
+  `useToolUIResponse()` for validated submission.
+- Re-test custom composed UI renderers when adopting layout overrides, progressive streaming, or
+  interactive forms; the server-side composed tool schema still owns tree depth and node limits.
 - Re-test custom event mappers whenever Core adds a stream event type.
 - Verify stop behavior for custom transports; they must honor `AbortSignal`.
 - When enabling resume, test reload, reconnect, terminal cleanup, and expired/missing server state.

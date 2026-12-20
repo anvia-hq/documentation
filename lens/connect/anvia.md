@@ -31,7 +31,7 @@ The public and secret ingestion keys select the destination project. Keep the in
 Install the package alongside Anvia Core:
 
 ```sh
-pnpm add @anvia/lens @anvia/core
+bun add @anvia/lens @anvia/core
 ```
 
 Add the connection details shown on the Lens project's **Connect** page:

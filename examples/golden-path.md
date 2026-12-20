@@ -15,8 +15,8 @@ key, or Lens deployment required:
 
 ```sh
 cd examples/golden-path
-pnpm install
-pnpm test
+bun install
+bun run test
 ```
 
 **Difficulty:** Intermediate
@@ -51,7 +51,7 @@ Three properties matter more than the wiring:
 ## Prerequisites
 
 - Node.js 24 or newer for the runnable application and Channels dependencies. The memory and interaction stores use `node:sqlite` here; the SDK stores also support `bun:sqlite` in Bun applications.
-- pnpm 11 or newer.
+- Bun 1.3.14 or newer.
 - A running Lens deployment with a project ingestion key pair. See
   [Install and setup](/lens/install-and-setup).
 - A Discord application with a bot token. Enable **Message Content Intent** for the bot, invite it
@@ -79,10 +79,10 @@ in browser code, screenshots, or committed files.
 ```sh
 mkdir anvia-golden-path
 cd anvia-golden-path
-pnpm init
-pnpm pkg set type=module
-pnpm add @anvia/core @anvia/openai @anvia/memory-sqlite @anvia/discord @anvia/channel @anvia/channel-agent @anvia/lens zod
-pnpm add --save-dev @types/node tsx typescript
+bun init
+bun pm pkg set type=module
+bun add @anvia/core @anvia/openai @anvia/memory-sqlite @anvia/discord @anvia/channel @anvia/channel-agent @anvia/lens zod
+bun add -d @types/node tsx typescript
 ```
 
 `@anvia/lens` brings its own OpenTelemetry dependencies. Do not add a global OpenTelemetry SDK to
@@ -460,7 +460,7 @@ message ids you received and make retries idempotent.
 
 ```sh
 cp .env.example .env      # fill in the values
-pnpm start
+bun run start
 ```
 
 Expected startup output:
@@ -477,7 +477,7 @@ answers from the tool result — for the seeded data, `Order A-1042 is shipped w
 Deliver the proactive report:
 
 ```sh
-pnpm monitor
+bun run monitor
 ```
 
 ## 8. Find the trace in Lens
@@ -537,7 +537,7 @@ no exporter errors before it exited.
 
 ```sh
 cd examples/golden-path
-pnpm test
+bun run test
 ```
 
 The smoke test replaces the three external systems with in-process doubles — a scripted

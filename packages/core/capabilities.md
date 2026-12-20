@@ -6,7 +6,8 @@ Core is split into focused package entry points. The root export contains common
 | --- | --- | --- |
 | Agents | `@anvia/core/agent` | Bounded model/tool loops, sessions, typed interactions and continuations, observability, dynamic context, agent-as-tool |
 | Completions | `@anvia/core/completion` | Provider-neutral requests, streams, messages, usage, documents, structured parsing, typed model controls |
-| Tools | `@anvia/core/tool` | Zod validation, approvals, structured questions, middleware, dynamic discovery, result normalization |
+| Tools | `@anvia/core/tool` | Zod validation, approvals, structured questions, middleware, dynamic discovery, result normalization, `emitData` context, model/UI output formatting |
+| Generative UI | `@anvia/core/ui` | Browser-safe UI tool declarations, composed `compose_ui` layouts, JSON Pointer bindings and field checks, progressive partial-JSON parsing, mutable surface events, catalog negotiation, A2UI v1.0 adapter |
 | Documents | `@anvia/core/documents` | Shared text-document records and deterministic single/batch text chunking |
 | Lifecycle | `@anvia/core/agent` | Typed run, turn, generation, tool, finish, and error observation |
 | Guardrails | `@anvia/core/guardrails` | Input/final-output allow, block, and rewrite policies |
@@ -22,12 +23,12 @@ Core is split into focused package entry points. The root export contains common
 
 ## Capability boundaries
 
-Core does not call a model without an injected model implementation. It does not ship durable database or vector infrastructure, authenticate users, authorize tools, schedule background jobs, or host a browser UI.
+Core does not call a model without an injected model implementation. It does not ship durable database or vector infrastructure, authenticate users, authorize tools, schedule background jobs, or host a browser UI. Core's `@anvia/core/ui` entry point provides browser-safe declarations, schemas, reducers, and A2UI conversion; React components and chat-wired hooks live in `@anvia/react/ui`.
 
 Provider support also varies. A completion adapter may not implement embeddings, images, audio, transcription, model listing, provider tools, or every structured-output feature. Use the [provider capability matrix](/sdk/providers/capability-matrix) before assuming parity.
 
 MCP connections and transports live in the optional Node.js package [`@anvia/mcp`](/packages/mcp).
-Client messages, the framed wire protocol, and UI conversion live in
+Client messages, the framed wire protocol, UI surface reduction, and catalog metadata helpers live in
 [`@anvia/client`](/packages/client). Core's document helpers accept app-supplied text and do not
 discover, read, or parse files. Local skill loading still belongs on a server with filesystem access;
 `ReadableStream` helpers need Web Streams support.

@@ -29,7 +29,7 @@ source credentials, authorization, freshness, citations, storage, and request-le
 ## Setup
 
 ```sh
-pnpm add @anvia/core @anvia/openai zod
+bun add @anvia/core @anvia/openai zod
 ```
 
 ## Implementation by boundary

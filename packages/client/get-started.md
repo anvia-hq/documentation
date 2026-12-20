@@ -3,7 +3,7 @@
 Install the framework-neutral client with Core and Server:
 
 ```sh
-pnpm add @anvia/client @anvia/core @anvia/server
+bun add @anvia/client @anvia/core @anvia/server
 ```
 
 Create a server route that validates the public request and returns framed client events:
@@ -68,3 +68,7 @@ When a server retries an unfinished generation, it sends `message_reset` with th
 ## Chat over durable runs
 
 For a durable backend, `@anvia/client/durable-chat` adapts `DurableClient` to the same `useChat` transport contract. It submits only the last user message, maps durable journal events to v3 frames, routes interactions, and resumes by run ID and sequence. See [Durable chat transport](/packages/client/durable-chat).
+
+## Generative UI surfaces
+
+`agentToClientStream()` forwards agent `data` events, so live UI surface updates emitted by tools reach the browser without custom mapping. Reduce persisted and live surfaces with `extractUISurfacesFromMessages()`, `applyClientStreamEventToSurfaces()`, and `extractLiveUISurfaces()`, and resolve `$refToolCallId` bindings with `extractToolOutputsFromMessages()`. Advertise client UI support with `createUICatalogMetadata()`. See [UI surfaces and catalog metadata](/packages/client/api-reference#ui-surfaces-and-catalog-metadata) and [protocol and state](/packages/client/protocol-and-state#ui-surfaces-and-data-events).

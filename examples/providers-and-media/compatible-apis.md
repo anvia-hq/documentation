@@ -50,7 +50,7 @@ supported for class-based use.
 
 ## Run and expected behavior
 
-Save as `compatible.ts` and run `pnpm tsx compatible.ts`. A compatible endpoint should return the
+Save as `compatible.ts` and run `bunx tsx compatible.ts`. A compatible endpoint should return the
 requested text. Select `responses` only when the endpoint implements the OpenAI Responses API.
 
 ## Boundaries

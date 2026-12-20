@@ -6,7 +6,7 @@ evaluations, runtime scoring, and managed datasets.
 ## Install
 
 ```bash
-pnpm add @anvia/core @anvia/lens zod
+bun add @anvia/core @anvia/lens zod
 ```
 
 Set server-only project credentials:

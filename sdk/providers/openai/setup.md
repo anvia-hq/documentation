@@ -3,7 +3,7 @@
 Install the provider adapter beside Anvia core:
 
 ```sh
-pnpm add @anvia/core @anvia/openai
+bun add @anvia/core @anvia/openai
 ```
 
 Set `OPENAI_API_KEY` in the server environment and import the default provider in server-only code:

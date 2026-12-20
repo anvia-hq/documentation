@@ -1,7 +1,11 @@
 # Releases
 
-Reviewed source release: `1.4.3`. The entries below summarize recent v1 changes and preserve notable
+Reviewed source release: `1.4.4`. The entries below summarize recent v1 changes and preserve notable
 v0 history.
+
+## Changes in 1.4.4
+
+Reviewed `1.4.3` → `1.4.4` against SDK source on 2026-12-20. Dependency-only: moves `@langfuse/otel` and `@langfuse/tracing` to `^6.2.0` as part of the SDK-wide dependency refresh. No Anvia API changed.
 
 ## Changes in 1.4.3
 

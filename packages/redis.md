@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/redis @anvia/core @anvia/openai redis
+bun add @anvia/redis @anvia/core @anvia/openai redis
 ```
 
 The ESM package includes the Redis client and should use a version compatible with its declared `@anvia/core` dependency range. The target Redis deployment must support the `FT.*` search commands used by the adapter.

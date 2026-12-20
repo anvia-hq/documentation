@@ -52,7 +52,7 @@ const response = await agent.generate({
 For durable product chat, the first-class path is Prisma:
 
 ```bash
-pnpm add @anvia/memory-prisma @prisma/client
+bun add @anvia/memory-prisma @prisma/client
 npx @anvia/memory-prisma init --write
 npx prisma validate
 npx prisma migrate dev --name add_anvia_memory

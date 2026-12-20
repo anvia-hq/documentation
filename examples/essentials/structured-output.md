@@ -35,7 +35,7 @@ console.log(result.output.priority)
 console.log(result.output.summary)
 ```
 
-Run it with `pnpm tsx structured-output.ts`.
+Run it with `bunx tsx structured-output.ts`.
 
 ## How validation works
 

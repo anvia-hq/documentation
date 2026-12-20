@@ -87,6 +87,8 @@ This single program already provides: default filtering, streaming edits with a 
 
 Slash commands and acknowledgement reactions are opt-in. Set `commands` (and authorize with `commands.shouldHandle`, because commands skip the top-level message filter) and `acknowledge` with a `completeReaction` when you want them. See [Commands](/channels/channel-agent/commands).
 
+Replies are delivered from final assistant output by default. For explicit agent-controlled messaging, set `deliveryMode: 'tools'` and register `createChannelTools({ channel })` on the agent; see [Tool-driven delivery](/channels/channel-agent/delivery#tool-driven-delivery).
+
 `SqliteChannelAgentInteractionStore` persists paused continuations across restarts. It is separate from the agent's conversation-memory store; configure agent memory through `@anvia/core` when history must also survive restarts (see [Memory](/sdk/memory)).
 
 ## 4. Choose conversation scope

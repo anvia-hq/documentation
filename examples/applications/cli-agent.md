@@ -31,8 +31,8 @@ Create an application and install the runtime plus your preferred terminal UI fr
 
 ```sh
 mkdir anvia-cli-agent && cd anvia-cli-agent
-pnpm init
-pnpm add @anvia/core @anvia/openai ink react
+bun init
+bun add @anvia/core @anvia/openai ink react
 ```
 
 Set `OPENROUTER_API_KEY`; `ANVIA_MODEL` and `TAVILY_API_KEY` are optional.
@@ -64,7 +64,7 @@ loses the tool history the next model turn needs.
 
 ## Run and expected behavior
 
-`pnpm dev` opens the Ink interface. Text grows as deltas arrive; reasoning appears only when the
+`bun run dev` opens the Ink interface. Text grows as deltas arrive; reasoning appears only when the
 model emits it; Tavily search is disabled without its key. Local tools are scoped to `.tmp`, and
 conversation history disappears when the process exits.
 

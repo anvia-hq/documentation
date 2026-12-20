@@ -3,7 +3,7 @@
 Install the provider with Core:
 
 ```sh
-pnpm add @anvia/core @anvia/anthropic
+bun add @anvia/core @anvia/anthropic
 ```
 
 Set `ANTHROPIC_API_KEY` in the server environment, then pass the default provider's completion model into an agent:

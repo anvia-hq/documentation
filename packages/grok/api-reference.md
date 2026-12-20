@@ -159,6 +159,7 @@ Typed reasoning controls: `GROK_REASONING_EFFORTS` enumerates `none | low | medi
 | `GROK_4_20_NON_REASONING` | `grok-4.20-non-reasoning` |
 | `GROK_BUILD_0_1` | `grok-build-0.1` |
 | `GROK_IMAGINE_IMAGE` | `grok-imagine-image` |
+| `GROK_IMAGINE_IMAGE_2_0` | `grok-imagine-image-2.0` |
 | `GROK_IMAGINE_IMAGE_QUALITY` | `grok-imagine-image-quality` |
 
 Constants are source identifiers, not a live availability check. Select models explicitly and

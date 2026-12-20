@@ -7,7 +7,7 @@ Channels are a separate workspace from the [Anvia SDK](/sdk/). The SDK owns the 
 The five libraries are published on npm and require Node.js 24 or later. Install the channel contract and the adapters your application uses. `@anvia/channel-agent` declares `@anvia/core` `^1.21.0` as a peer dependency, so install Core alongside it:
 
 ```sh
-pnpm add @anvia/core @anvia/channel @anvia/channel-agent @anvia/discord @anvia/slack @anvia/telegram
+bun add @anvia/core @anvia/channel @anvia/channel-agent @anvia/discord @anvia/slack @anvia/telegram
 ```
 
 ## Packages
@@ -25,7 +25,7 @@ pnpm add @anvia/core @anvia/channel @anvia/channel-agent @anvia/discord @anvia/s
 | Platform | Receive transport | Files | Native actions | Replies and threads | Typing |
 | --- | --- | --- | --- | --- | --- |
 | Discord | Gateway | Yes | Buttons | Yes | Yes |
-| Slack | Socket Mode | Yes | Block Kit buttons | Yes | No |
+| Slack | Socket Mode | Yes | Block Kit buttons | Yes | Opt-in thread status |
 | Telegram | Long polling or webhook | Yes | Inline keyboard | Yes | Yes |
 
 All three adapters expose message edits, deletion, and reactions. Optional operations are advertised through `channel.capabilities`.
@@ -54,13 +54,14 @@ process.once('SIGTERM', () => {
 
 The bridge handles default message filtering, stable conversation sessions, multimodal prompts, streaming edits, long-message splitting, native actions, and paused approval or question flows.
 
-Three behaviors are off until you configure them:
+Four behaviors are off until you configure them:
 
+- **Tool-driven delivery:** set `deliveryMode: 'tools'` and register `createChannelTools()` on the agent so it sends explicit messages, edits or deletes its own messages, reacts, or stays silent. Response-driven delivery remains the default.
 - **Slash commands:** set `commands`. `commands: true` accepts every command name, and commands skip the top-level `shouldHandle` message filter, so authorize them with `commands.shouldHandle` or a per-command `shouldHandle`.
 - **Acknowledgement reactions:** set `acknowledge` to a reaction (or an options object) to react while the agent works.
 - **Reaction cleanup:** set `acknowledge.completeReaction`. Only then does the bridge remove the acknowledgement reaction (unless `clearOnCompletion: false`) and add the completion reaction.
 
-See [Channel-agent bridge](/channels/channel-agent).
+See [Channel-agent bridge](/channels/channel-agent) and [Tool-driven delivery](/channels/channel-agent/delivery#tool-driven-delivery).
 
 ## Send proactively
 
@@ -96,6 +97,7 @@ await sendChannelMessage({
 | Create a Slack adapter | `slack()` | `@anvia/slack` |
 | Create a Telegram adapter | `telegram()` | `@anvia/telegram` |
 | Connect an adapter to an existing Anvia agent | `createChannelAgent()` | `@anvia/channel-agent` |
+| Send explicit replies from agent tools | `createChannelTools()` | `@anvia/channel-agent` |
 | Preserve incoming attachments in a custom prompt | `channelMessagePrompt()` | `@anvia/channel-agent` |
 | Keep approvals/questions across restarts | `SqliteChannelAgentInteractionStore` | `@anvia/channel-agent` |
 

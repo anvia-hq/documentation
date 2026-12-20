@@ -3,7 +3,7 @@
 Install the Gemini adapter next to the core runtime:
 
 ```bash
-pnpm add @anvia/core @anvia/gemini
+bun add @anvia/core @anvia/gemini
 ```
 
 ## Configure the Gemini API

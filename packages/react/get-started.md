@@ -3,7 +3,7 @@
 Install the package with its controller and transport peers:
 
 ```sh
-pnpm add @anvia/client @anvia/core @anvia/react react react-dom
+bun add @anvia/client @anvia/core @anvia/react react react-dom
 ```
 
 ## Chat hook
@@ -101,10 +101,10 @@ only the peers for the viewer you use:
 
 ```sh
 # @anvia/react/sandbox-terminal
-pnpm add @xterm/xterm @xterm/addon-fit
+bun add @xterm/xterm @xterm/addon-fit
 
 # @anvia/react/sandbox-desktop
-pnpm add @novnc/novnc
+bun add @novnc/novnc
 ```
 
 Import xterm's stylesheet once in the application:

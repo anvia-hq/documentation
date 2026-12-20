@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/lancedb @anvia/core @anvia/openai @lancedb/lancedb
+bun add @anvia/lancedb @anvia/core @anvia/openai @lancedb/lancedb
 ```
 
 The ESM package includes `@lancedb/lancedb` and should use a version compatible with its declared `@anvia/core` dependency range.

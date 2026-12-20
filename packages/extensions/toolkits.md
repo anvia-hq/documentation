@@ -40,7 +40,7 @@ next to ordinary tools. Every factory accepts the toolkit options `include`, `ex
 | `codeInterpreter({ sandbox })` | `run_code` | none | `languages: DEFAULT_CODE_LANGUAGES` (`python` → `python3`, `javascript` → `node`), `maxCodeChars: 50_000`, `maxOutputChars: 16_000`, `timeoutMs: 30_000`, `scriptDir: '.anvia-code'` |
 | `codeMode({ executor })` | `execute_code`; plus `search_tools` when `discovery` is `'search'` or the catalog has more than `inlineThreshold` tools | `execute_code`, only with `approvalPolicy: 'require_execution_approval'` and an approval-gated bound tool | `discovery: 'auto'`, `inlineThreshold: 15`, `searchTopK: 8`, `approvalPolicy: 'reject'`, `maxCodeChars: 50_000`, `maxToolCalls: 25`, `timeoutMs: 15_000`, `maxOutputChars: 16_000`, `maxLogs: 50`, `maxLogChars: 1_000` |
 | `email({ provider, from })` | `send_email` | `send_email` | `maxRecipients: 10`, `maxSubjectChars: 200`, `maxBodyBytes: 100_000`, any recipient when no allowlist is set |
-| `ui()` | `show_chart`, `show_table` | none | rendered by core's UI tools and shown in Studio transcripts |
+| `ui()` | `show_chart`, `show_table`; plus `compose_ui` when `compose: true` | none | `compose: false`; rendered by core's UI tools and shown in Studio transcripts |
 
 ### Files
 
@@ -560,9 +560,21 @@ if (response.type === 'response') console.log(response.output)
 
 ### UI
 
-`ui()` adds `show_chart` and `show_table`, built on core's UI tools. The run returns a tool-response
-interaction carrying the chart or table, and Studio renders it in the transcript with a Rendered/Raw
-toggle. Neither tool requires approval, and neither writes to your data.
+`ui()` adds `show_chart` and `show_table`, built on core's UI tools. Pass `compose: true` to also
+register `compose_ui`, a composed-layout tool built with core's `defineComposeUITool({ components:
+[showChart, showTable] })` and `createComposeUITool`; passing `include: ['compose_ui']` also enables
+it. When `compose_ui` is enabled, the toolkit's default instructions mention it. The run returns a
+tool-response interaction carrying the chart, table, or composed tree; Studio renders `compose_ui`
+tool calls in the Playground with Studio layout overrides, and shows chart and table responses in
+the transcript with a Rendered/Raw toggle. No UI tool requires approval, and none writes to your
+data.
+
+```ts anvia-check
+import { ui } from '@anvia/extensions/tools/ui'
+
+const analyticsUi = ui({ compose: true })
+console.log(analyticsUi.tools.map((tool) => tool.name))
+```
 
 ## `timeoutMs` on shell, git, HTTP, and fetch
 
@@ -581,9 +593,10 @@ calls as described above.
 
 The wrappers in `@anvia/extensions/tools` accept a single tool or a toolkit and return the same
 type. When wrapping a toolkit, `tools` limits the wrapper to specific tool names. Approval settings of
-the wrapped tools are preserved, and `withToolCache` and `withToolSummary` also keep a tool's
-`requiresResponse` flag and `parseOutput`, so wrapping an interaction or UI tool does not change how
-its result is handled.
+the wrapped tools are preserved, and every wrapper also keeps a tool's `requiresResponse`,
+`parseInput`, `parseOutput`, and `formatModelOutput`, so wrapping an interaction or UI tool does not
+change how its result is handled or summarized for the model. `withToolSummary` removes its injected
+summary field before calling `formatModelOutput`, so the formatter sees the tool's own arguments.
 
 | Wrapper | Required options | Defaults and behavior |
 | --- | --- | --- |
@@ -598,6 +611,31 @@ import { withToolRetry, withToolSummary } from '@anvia/extensions/tools'
 import { webFetch } from '@anvia/extensions/tools/web-fetch'
 
 const fetchTools = withToolSummary(withToolRetry(webFetch(), { maxAttempts: 2 }))
+```
+
+```ts anvia-check
+import { createUITool, defineUITool } from '@anvia/core/ui'
+import { withToolCache, withToolSummary } from '@anvia/extensions/tools'
+import { z } from 'zod'
+
+const queryDefinition = defineUITool({
+  name: 'run_query',
+  description: 'Run a read-only query.',
+  inputSchema: z.object({ sql: z.string() }),
+  outputSchema: z.object({ rows: z.array(z.string()) }),
+})
+
+const queryTool = createUITool(queryDefinition, {
+  handler: () => ({ rows: ['a', 'b'] }),
+  formatModelOutput: (output, args) => `${args.sql}: ${output.rows.length} rows`,
+})
+
+const wrapped = withToolSummary(withToolCache(queryTool, { ttlMs: 1_000 }))
+await wrapped.definition('')
+const parsed = wrapped.parseInput?.({ sql: 'SELECT 1', summary: 'Count rows' })
+if (parsed !== undefined) {
+  console.log(wrapped.formatModelOutput?.({ rows: ['a', 'b'] }, parsed))
+}
 ```
 
 Use retries only for idempotent tools. A cache is shared by every caller of the wrapped instance, so

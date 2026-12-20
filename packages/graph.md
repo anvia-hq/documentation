@@ -8,15 +8,15 @@ Database connections, provisioning, persistence, and query execution stay in an 
 ## Install
 
 ```sh
-pnpm add @anvia/graph @anvia/core zod
+bun add @anvia/graph @anvia/core zod
 ```
 
 Install one graph adapter alongside it:
 
 ```sh
-pnpm add @anvia/neo4j
+bun add @anvia/neo4j
 # or
-pnpm add @anvia/memgraph
+bun add @anvia/memgraph
 ```
 
 ## Portable workflow

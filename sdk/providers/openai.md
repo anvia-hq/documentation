@@ -24,7 +24,7 @@ Use `openai.listModels()` for administrative [model inventory](/sdk/providers/op
 
 `openai('gpt-5.6-sol')` uses the Responses API. Pass `api: 'chat'`, or call `openai.chat(modelId)`, for Chat Completions. The `OpenAIClient` factories take the same model IDs and expose the media factories as methods; its `completionModel({ modelId, api })` defaults to `'chat'`. `OPENAI_BASE_URL` or a `baseUrl` changes only the endpoint, not the API. The differences are covered in [Responses and Chat](/sdk/providers/openai/responses-and-chat).
 
-`gpt-6-astra` is in the known model list with context limits and `reasoningEffort` controls restricted to its documented set (`low`, `medium`, `high`, `xhigh`, `max`).
+`gpt-6.3-astra` is in the known model list with a 1M context window and 128K output limit. Known `gpt-6*` IDs, including `gpt-6-astra`, `gpt-6.2-astra`, and `gpt-6.3-astra`, expose `reasoningEffort` controls restricted to `low`, `medium`, `high`, `xhigh`, and `max` (default `medium`).
 
 ## Compatible endpoints
 

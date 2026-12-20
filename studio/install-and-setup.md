@@ -7,7 +7,7 @@ Add Studio to the server-side TypeScript project that already contains your Anvi
 You need:
 
 - an ESM TypeScript project;
-- pnpm;
+- bun;
 - an Anvia completion model and its provider credentials;
 - an agent you can run on the server.
 
@@ -18,14 +18,14 @@ If you do not have an agent yet, complete the SDK's [Install and setup](/sdk/ins
 For an existing Anvia application, add the Studio package:
 
 ```sh
-pnpm add @anvia/studio
+bun add @anvia/studio
 ```
 
 For a new OpenAI-backed example, install the complete minimal runtime:
 
 ```sh
-pnpm add @anvia/core @anvia/openai @anvia/studio
-pnpm add -D dotenv tsx typescript @types/node
+bun add @anvia/core @anvia/openai @anvia/studio
+bun add -d dotenv tsx typescript @types/node
 ```
 
 `@anvia/core` is a peer dependency of Studio. Keep it on a compatible version in the application that owns the agents.
@@ -89,7 +89,7 @@ Add a script to `package.json`:
 Start the local console:
 
 ```sh
-pnpm studio
+bun run studio
 ```
 
 The process prints its browser address:

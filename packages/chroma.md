@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/chroma @anvia/core @anvia/openai chromadb
+bun add @anvia/chroma @anvia/core @anvia/openai chromadb
 ```
 
 The package is ESM-only, includes `chromadb`, and should use a version compatible with its declared `@anvia/core` dependency range.

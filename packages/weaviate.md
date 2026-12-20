@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/weaviate @anvia/core @anvia/openai weaviate-client
+bun add @anvia/weaviate @anvia/core @anvia/openai weaviate-client
 ```
 
 The ESM package includes `weaviate-client` and should use a version compatible with its declared `@anvia/core` dependency range.

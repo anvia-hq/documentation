@@ -3,7 +3,7 @@
 Use `@anvia/langfuse` when Anvia traces, evaluation scores, datasets, experiments, and managed prompts should integrate with a Langfuse project.
 
 ```bash
-pnpm add @anvia/core @anvia/langfuse
+bun add @anvia/core @anvia/langfuse
 ```
 
 ```bash

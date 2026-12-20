@@ -7,11 +7,11 @@ Build a React chat that streams an Anvia agent through an authenticated server r
 ## Install
 
 ```sh
-pnpm create vite@latest secure-anvia-chat --template react-ts
+bun create vite@latest secure-anvia-chat --template react-ts
 cd secure-anvia-chat
-pnpm add @anvia/core @anvia/client @anvia/openai @anvia/react @anvia/server \
+bun add @anvia/core @anvia/client @anvia/openai @anvia/react @anvia/server \
   @hono/node-server hono
-pnpm add -D @types/node tsx
+bun add -d @types/node tsx
 ```
 
 Keep `OPENAI_API_KEY` and the application's authentication secrets server-only. Never expose them through a `VITE_*` variable.

@@ -12,7 +12,7 @@ change between releases.
 :::
 
 ```sh
-pnpm add @anvia/durable @anvia/core zod
+bun add @anvia/durable @anvia/core zod
 ```
 
 ```text
@@ -99,7 +99,7 @@ indexes. See [durable capabilities](/packages/durable/capabilities) for each mar
 
 The [`@anvia/durable` package guide](/packages/durable) lists every entry point, and the
 [API reference](/packages/durable/api-reference) lists signatures. Coding agents can load the bundled
-`anvia-durable` skill with `pnpm dlx @anvia/cli skills init` or `bunx @anvia/cli skills init` (see [CLI](/packages/cli)).
+`anvia-durable` skill with `bunx @anvia/cli skills init` (see [CLI](/packages/cli)).
 
 ## Goals and live controls
 

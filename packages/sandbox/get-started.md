@@ -3,7 +3,7 @@
 `@anvia/sandbox` requires Node.js `>=20.12` and `@anvia/core`. Local sandboxes also require the Docker CLI and access to a compatible Docker daemon; the remote runtime runs the same interface behind a daemon and hub.
 
 ```sh
-pnpm add @anvia/sandbox @anvia/core
+bun add @anvia/sandbox @anvia/core
 ```
 
 Create and always destroy a sandbox:
@@ -81,7 +81,7 @@ The hub authorizes each daemon to one sandbox and routes calls; it does not crea
 For a virtual display that an agent can see and drive, generate an image with the desktop programs and daemon. `--feature desktop-shell` adds a dock, a terminal, a file manager, a dark theme, and a Chromium launcher; `--feature desktop` is the minimal image:
 
 ```sh
-pnpm dlx --package=@anvia/sandbox anvia-sandbox create-image --name desk --feature desktop-shell
+bunx -p @anvia/sandbox anvia-sandbox create-image --name desk --feature desktop-shell
 docker run --rm anvia-sandbox-desk:latest \
   /opt/anvia-daemon/node_modules/.bin/anvia-sandbox-daemon --check --require=desktop
 ```

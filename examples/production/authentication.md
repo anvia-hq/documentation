@@ -25,8 +25,8 @@ Install your chosen framework and authentication library alongside Anvia. The fo
 application interfaces so it is not coupled to a specific auth vendor.
 
 ```sh
-pnpm add @anvia/core @anvia/openai zod
-pnpm add --save-dev @types/node tsx typescript
+bun add @anvia/core @anvia/openai zod
+bun add -d @types/node tsx typescript
 ```
 
 ```text

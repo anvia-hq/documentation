@@ -1,7 +1,7 @@
 # Get started
 
 ```sh
-pnpm add @anvia/core @anvia/lancedb @lancedb/lancedb
+bun add @anvia/core @anvia/lancedb @lancedb/lancedb
 ```
 
 ```ts

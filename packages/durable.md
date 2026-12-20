@@ -15,7 +15,7 @@ for the exact scope.
 ## Install
 
 ```sh
-pnpm add @anvia/durable @anvia/core zod
+bun add @anvia/durable @anvia/core zod
 ```
 
 Add a provider package such as `@anvia/openai` for the model. SQLite storage runs on Bun's built-in
@@ -26,7 +26,7 @@ protocol version **5** and declares `@anvia/core` `>=1.19.1 <2`; older core vers
 runtime opens.
 
 To expose durable runs over HTTP, add `@anvia/server` (`@anvia/server/durable`) and `@anvia/client`
-(`@anvia/client/durable`). Reviewed Client 1.11.0 and Server 1.5.1 accept Durable `>=0.8.0 <2.0.0`. Steering
+(`@anvia/client/durable`). Reviewed Client 1.12.0 and Server 1.5.1 accept Durable `>=0.8.0 <2.0.0`. Steering
 requires Durable 0.8+, HTTP task agent binding requires 0.6+, and tracing requires 0.11+ (0.12+ for an
 observability session override). Remote memory-write reconciliation requires 0.14+; shared workers and the store-only client require 0.18+.
 

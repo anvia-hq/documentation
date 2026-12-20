@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/milvus @anvia/core @anvia/openai @zilliz/milvus2-sdk-node
+bun add @anvia/milvus @anvia/core @anvia/openai @zilliz/milvus2-sdk-node
 ```
 
 The ESM package includes the Milvus Node SDK and should use a version compatible with its declared `@anvia/core` dependency range.

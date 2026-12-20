@@ -3,7 +3,7 @@
 Install the provider adapter beside Anvia core:
 
 ```sh
-pnpm add @anvia/core @anvia/azure
+bun add @anvia/core @anvia/azure
 ```
 
 Set `AZURE_OPENAI_ENDPOINT` (or `AZURE_OPENAI_BASE_URL`) and `AZURE_OPENAI_API_KEY` in the server environment and import the default provider in server-only code:

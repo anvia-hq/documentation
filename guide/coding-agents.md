@@ -10,7 +10,7 @@ Run the CLI from your project directory. It copies the skills into `skills/<name
 the coding agents you select:
 
 ```sh
-pnpm dlx @anvia/cli skills init --claude --cursor --codex
+bunx @anvia/cli skills init --claude --cursor --codex
 ```
 
 With Bun installed, use `bunx @anvia/cli skills init --claude --cursor --codex` instead.
@@ -48,8 +48,8 @@ them. Since CLI 1.6.0, `update` detects the Claude Code, Cursor, and AGENTS.md i
 installed, so no target flags are needed:
 
 ```sh
-pnpm dlx @anvia/cli skills update
-pnpm dlx @anvia/cli skills update --apply
+bunx @anvia/cli skills update
+bunx @anvia/cli skills update --apply
 ```
 
 Review or commit local edits to skill files before applying an update. The comparison cannot

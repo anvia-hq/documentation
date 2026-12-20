@@ -1,19 +1,20 @@
 # `@anvia/cli` API reference
 
 Command-line and programmatic reference for `@anvia/cli`. This page describes the reviewed source
-release **1.8.1** (2026-12-05). Packages publish independently, so check
+release **1.10.0** (2026-12-20). Packages publish independently, so check
 `npm view @anvia/cli version` before relying on a specific release.
 
 ::: warning Stability
 The `anvia` command line is the primary interface. The root `@anvia/cli` export is supported for
 programmatic integration but is less stable: 1.6.0 removed and renamed exports and made several
-functions async in a minor release, and 1.7.0 added the `sandbox` exports. Pin an exact version if
-you import it, and read [Changes from 1.5.x](#changes-from-1-5-x) before upgrading.
+functions async in a minor release, 1.7.0 added the `sandbox` exports, 1.8.0 added the RSI registry
+items, and 1.10.0 added `generative-ui` to `RegistryItemName`. Pin an exact version if you import
+it, and read [Changes from 1.5.x](#changes-from-1-5-x) before upgrading.
 :::
 
 ## Commands
 
-Use `anvia` as shorthand for `pnpm dlx @anvia/cli`, `bunx @anvia/cli`, or an installed `@anvia/cli` binary. The command
+Use `anvia` as shorthand for `bunx @anvia/cli` or an installed `@anvia/cli` binary. The command
 groups are `memory`, `sandbox`, `ui`, and `skills`; task guides are [Memory setup](/packages/cli/memory),
 [Components](/packages/cli/components), and [Agent Skills](/packages/cli/agent-skills).
 
@@ -86,11 +87,13 @@ Cancelling a prompt exits `130`.
 | `ui update [items...]` | Preview differing and missing files in installed items (all items by default). `--apply` writes them directly without calling shadcn or installing packages. |
 
 Registry items are `chat`, `thread`, `message`, `composer`, `attachment`, `markdown`,
-`tool-fallback`, and the RSI components `rsi-feedback`, `rsi-diff`, `rsi-rollout`, `rsi-approvals`,
-and `rsi-console` (twelve in total). Items hold their dependency set, so `rsi-approvals` also writes
-`rsi-diff` and `rsi-console` writes `rsi-diff`, `rsi-rollout`, and `rsi-approvals`. `ui list` and
-`ui update` resolve the components directory from `components.json` and the `tsconfig.json` or
-`jsconfig.json` path aliases; see [Troubleshooting](/packages/cli/troubleshooting).
+`tool-fallback`, `generative-ui`, and the RSI components `rsi-feedback`, `rsi-diff`, `rsi-rollout`,
+`rsi-approvals`, and `rsi-console` (thirteen in total). `generative-ui` writes one editable
+`generative-ui.tsx` exporting `generativeUILayouts` and `<GenerativeUISurfaces />`. Items hold their
+dependency set, so `rsi-approvals` also writes `rsi-diff` and `rsi-console` writes `rsi-diff`,
+`rsi-rollout`, and `rsi-approvals`. `ui list` and `ui update` resolve the components directory from
+`components.json` and the `tsconfig.json` or `jsconfig.json` path aliases; see
+[Troubleshooting](/packages/cli/troubleshooting).
 
 ### `memory`
 

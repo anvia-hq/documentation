@@ -3,7 +3,7 @@
 Install the adapter beside Anvia core. The official SDK it uses requires Node.js 20 or newer.
 
 ```sh
-pnpm add @anvia/core @anvia/jev
+bun add @anvia/core @anvia/jev
 ```
 
 Set `TYPESAFE_API_KEY` in the server environment and create the client in a server-only module:

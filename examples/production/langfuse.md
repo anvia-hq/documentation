@@ -22,7 +22,7 @@ Anvia eval reporter ----------------> trace-correlated score
 ## Setup
 
 ```sh
-pnpm add @anvia/core @anvia/openai @anvia/langfuse
+bun add @anvia/core @anvia/openai @anvia/langfuse
 ```
 
 Set `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL`, and optionally environment,

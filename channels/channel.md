@@ -2,7 +2,7 @@
 
 `@anvia/channel` is the platform-neutral foundation for channels: it defines addresses, normalized events, portable messages, splitting, runtime validation, and the `Channel` interface every adapter implements, with no dependency on `@anvia/core` or a platform SDK.
 
-Install it from npm with `pnpm add @anvia/channel`. It requires Node.js 24 or later.
+Install it from npm with `bun add @anvia/channel`. It requires Node.js 24 or later.
 
 ## Pick the right utility
 

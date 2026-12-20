@@ -3,7 +3,7 @@
 Install Anvia Core and the OpenAI provider adapter:
 
 ```sh
-pnpm add @anvia/core @anvia/openai
+bun add @anvia/core @anvia/openai
 ```
 
 Create the provider in server-only code. Keep the endpoint and credential in deployment configuration:

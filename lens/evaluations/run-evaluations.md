@@ -5,7 +5,7 @@ Run evaluation suites with `@anvia/core`, then use one `LensClient` to create th
 ## Configure the project connection
 
 ```sh
-pnpm add @anvia/core @anvia/lens
+bun add @anvia/core @anvia/lens
 ```
 
 ```dotenv

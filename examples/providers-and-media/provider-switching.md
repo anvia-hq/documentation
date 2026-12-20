@@ -10,7 +10,7 @@ experiments—not unbounded fallback after a side effect.
 
 ## Prerequisites
 
-- `pnpm add @anvia/core @anvia/openai @anvia/anthropic @anvia/gemini @anvia/grok @anvia/mistral`
+- `bun add @anvia/core @anvia/openai @anvia/anthropic @anvia/gemini @anvia/grok @anvia/mistral`
 - Credentials only for providers enabled by deployment configuration
 - A live contract suite for every selected model
 
@@ -72,7 +72,7 @@ if (result.type === 'response') {
 
 ## Run and expected behavior
 
-Set `ANVIA_PROVIDER` and its matching key, then run the file with `pnpm tsx`. The same agent code
+Set `ANVIA_PROVIDER` and its matching key, then run the file with `bunx tsx`. The same agent code
 uses the selected provider factory; `openai` and `grok` default to the Responses API, and the other
 factories make the provider's own completion call. Model IDs are examples from the current cookbook;
 confirm availability for your account.

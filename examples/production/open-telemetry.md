@@ -26,7 +26,7 @@ Anvia eval -> OTel eval reporter -> OTel logs -> collector/backend
 ## Setup
 
 ```sh
-pnpm add @anvia/core @anvia/openai @anvia/otel \
+bun add @anvia/core @anvia/openai @anvia/otel \
   @opentelemetry/sdk-node @opentelemetry/exporter-trace-otlp-http \
   @opentelemetry/exporter-logs-otlp-http @opentelemetry/sdk-logs
 ```

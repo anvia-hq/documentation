@@ -14,7 +14,7 @@ This boundary keeps credentials and vendor configuration out of prompts, tools, 
 ## 1. Install only what the application uses
 
 ```sh
-pnpm add @anvia/core @anvia/openai
+bun add @anvia/core @anvia/openai
 ```
 
 Available provider guides cover:

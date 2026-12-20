@@ -3,7 +3,7 @@
 Install the adapter with Core:
 
 ```sh
-pnpm add @anvia/core @anvia/transformers
+bun add @anvia/core @anvia/transformers
 ```
 
 Initialize a local Transformers.js feature-extraction pipeline:

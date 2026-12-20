@@ -195,7 +195,7 @@ type OpenAISpeechGenerationModelHandle = SpeechGenerationModel<unknown>
 type OpenAITranscriptionModelHandle = TranscriptionModel<unknown>
 ```
 
-Known IDs provide autocomplete while `ModelId<Known>` still permits provider or gateway IDs that are not yet in the package.
+Known IDs provide autocomplete while `ModelId<Known>` still permits provider or gateway IDs that are not yet in the package. `KnownOpenAICompletionModelId` includes `gpt-6.3-astra`, which has a 1M context window and 128K output limit; `gpt-6*` IDs use reasoning-effort controls restricted to `low`, `medium`, `high`, `xhigh`, and `max` (default `medium`).
 
 ## Constants and namespace
 

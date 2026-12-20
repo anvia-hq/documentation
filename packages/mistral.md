@@ -12,7 +12,7 @@ Mistral’s provider adapter supplies completion, embeddings, OCR, and model lis
 ## Install
 
 ```bash
-pnpm add @anvia/mistral @anvia/core
+bun add @anvia/mistral @anvia/core
 ```
 
 ## Create a completion model

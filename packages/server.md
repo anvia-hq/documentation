@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pnpm add @anvia/core @anvia/client @anvia/server
+bun add @anvia/core @anvia/client @anvia/server
 ```
 
 ## Return an agent stream
