@@ -10,13 +10,10 @@ Pass the input and request options in one object:
 
 ```ts
 import { generateCompletion } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
-const model = client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
+const model = client('gpt-5.6-sol')
 
 const result = await generateCompletion({
     prompt: 'Explain provider-neutral AI in one sentence.',

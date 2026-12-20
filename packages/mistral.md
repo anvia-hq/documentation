@@ -37,16 +37,16 @@ if (result.type === 'response') {
 }
 ```
 
-`mistral(modelId, options?)` reads `MISTRAL_API_KEY` and the optional `MISTRAL_BASE_URL` when a model is first created. Use `createMistral({ apiKey, baseUrl })` for explicit configuration, or keep the `MistralClient` class when you prefer `completionModel({ modelId })`.
+`mistral(modelId, options?)` reads `MISTRAL_API_KEY` and the optional `MISTRAL_BASE_URL` when a model is first created. Use `createMistral({ apiKey, baseUrl })` for explicit configuration.
 
 ## Capabilities
 
-| Capability | Callable provider | Client class |
-| --- | --- | --- |
-| Streaming completion | `mistral(modelId)` | `completionModel({ modelId })` |
-| Dense embeddings | `mistral.embedding(modelId, options?)` | `embeddingModel({ modelId })` |
-| OCR | `mistral.ocr(modelId?)` | `ocrModel({ modelId })` |
-| Model inventory | `mistral.listModels()` | `listModels()` |
+| Capability | Callable provider |
+| --- | --- |
+| Streaming completion | `mistral(modelId)` |
+| Dense embeddings | `mistral.embedding(modelId, options?)` |
+| OCR | `mistral.ocr(modelId?)` |
+| Model inventory | `mistral.listModels()` |
 
 Completion supports text, streaming, tools, tool choice, and structured output. Chat image input, chat document input, transcription, audio generation, and image generation are not currently model factories in this package.
 

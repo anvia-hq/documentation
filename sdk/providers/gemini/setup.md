@@ -42,22 +42,6 @@ export const completionModel = geminiProvider('gemini-3.6-flash')
 
 `createGemini()` without `apiKey` falls back to `GEMINI_API_KEY` and then `GOOGLE_API_KEY`. It throws when no key is available. Validate environment configuration at startup so the deployment fails before it accepts traffic.
 
-## Use the class-based client
-
-`GeminiClient` remains supported with the same three options. It does not read environment variables, so `apiKey` is required unless `client` or `vertexAi` is supplied:
-
-```ts
-import { GeminiClient } from '@anvia/gemini'
-
-const client = new GeminiClient({
-  apiKey: process.env.GEMINI_API_KEY!,
-})
-
-export const completionModel = client.completionModel({
-    modelId: 'gemini-3.6-flash'
-})
-```
-
 ## Use the model with an agent
 
 ```ts

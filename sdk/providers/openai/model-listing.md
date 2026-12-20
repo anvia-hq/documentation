@@ -10,7 +10,7 @@ Use the result for an internal inventory, administration view, or startup diagno
 
 ## Read advertised metadata
 
-`ModelList.data` contains `ListedModel` entries from `@anvia/core/model-listing`. In addition to `id` and the normalized name, timestamp, owner, and context-length fields, `OpenAIClient.listModels()` preserves metadata the endpoint advertises:
+`ModelList.data` contains `ListedModel` entries from `@anvia/core/model-listing`. In addition to `id` and the normalized name, timestamp, owner, and context-length fields, `openai.listModels()` preserves metadata the endpoint advertises:
 
 | Field | Upstream field | Shape |
 | --- | --- | --- |
@@ -37,10 +37,7 @@ export function selectCompletionModel(modelId: string) {
     throw new Error('Unsupported model selection')
   }
 
-  return openai.completionModel({
-      modelId: modelId,
-      api: 'responses'
-  })
+  return openai(modelId)
 }
 ```
 

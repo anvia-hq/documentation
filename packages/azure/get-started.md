@@ -53,22 +53,6 @@ const agent = new Agent({
 })
 ```
 
-`AzureOpenAIClient` remains supported as the class-based form. It takes the same options, and its `completionModel()` still defaults to Chat Completions:
-
-```ts
-import { AzureOpenAIClient } from '@anvia/azure'
-
-const client = new AzureOpenAIClient({
-  endpoint: process.env.AZURE_OPENAI_ENDPOINT!,
-  apiKey: process.env.AZURE_OPENAI_API_KEY!,
-})
-
-const responsesModel = client.completionModel({
-  modelId: process.env.AZURE_OPENAI_DEPLOYMENT!,
-  api: 'responses',
-})
-```
-
 ## Stream a run
 
 ```ts
@@ -88,7 +72,7 @@ const speech = azure.speech('my-speech-deployment')
 const transcription = azure.transcription('my-transcription-deployment')
 ```
 
-These objects share the underlying SDK client but not request state, and each needs a matching deployment on your endpoint. The client classes expose the same handles as `embeddingModel()`, `imageGenerationModel()`, `speechGenerationModel()`, and `transcriptionModel()`.
+These objects share the underlying SDK client but not request state, and each needs a matching deployment on your endpoint.
 
 ## Before production
 

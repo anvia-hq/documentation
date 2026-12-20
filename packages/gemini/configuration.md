@@ -1,6 +1,6 @@
 # Configuration
 
-Start with the default `gemini` provider and `GEMINI_API_KEY`. Use `createGemini` when the application supplies credentials in code, selects Vertex AI, or injects a `GoogleGenAI` client. `GeminiClient` takes the same three forms as a class and does not read environment variables.
+Start with the default `gemini` provider and `GEMINI_API_KEY`. Use `createGemini` when the application supplies credentials in code, selects Vertex AI, or injects a `GoogleGenAI` client.
 
 ## Environment variables
 
@@ -23,7 +23,7 @@ const provider = createGemini({
 })
 ```
 
-`apiKey` is optional for `createGemini` and falls back to the environment variables above. It is required by `GeminiClient` unless `client` is supplied. Do not set `project` or `location` in this mode.
+`apiKey` is optional for `createGemini` and falls back to the environment variables above. Do not set `project` or `location` in this mode.
 
 ## Vertex AI
 
@@ -54,10 +54,6 @@ const provider = createGemini({ client: native })
 ```
 
 Injection is useful when application code also calls native files, caches, or live APIs. `client` cannot be combined with `apiKey` or `vertexAi`.
-
-## Class-based client
-
-`GeminiClient` remains supported with the same three forms: `new GeminiClient({ apiKey })`, `new GeminiClient({ vertexAi: { ... } })`, or `new GeminiClient({ client })`. Call `completionModel({ modelId })`, `embeddingModel({ modelId })`, `imageGenerationModel({ api, modelId })`, `transcriptionModel({ modelId })`, or `listModels()` on the instance.
 
 ## Embedding configuration
 

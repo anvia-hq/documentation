@@ -7,7 +7,7 @@ A production Anvia service keeps the runtime boundary explicit: the server authe
 Anvia clients receive credentials explicitly. Validate them once during server startup rather than discovering a missing secret during a user request.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const apiKey = process.env.OPENAI_API_KEY
 
@@ -15,11 +15,8 @@ if (!apiKey) {
   throw new Error('OPENAI_API_KEY is required')
 }
 
-const client = new OpenAIClient({ apiKey })
-const model = client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: 'responses'
-})
+const client = createOpenAI({ apiKey })
+const model = client('gpt-5.6-sol')
 ```
 
 Keep provider keys, database credentials, and observability secrets in the server configuration layer. Never send them to a browser or place them in client-visible errors.

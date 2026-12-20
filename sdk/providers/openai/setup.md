@@ -52,23 +52,6 @@ export const openai = createOpenAI({ client: sdk })
 
 An injected client keeps its own retry, timeout, and transport settings.
 
-## Class-based client
-
-`OpenAIClient` remains supported for applications that construct and inject a client. The constructor requires either `apiKey` or `client`, and `completionModel()` defaults to Chat Completions, so pass `api` explicitly:
-
-```ts
-import { OpenAIClient } from '@anvia/openai'
-
-export const client = new OpenAIClient({
-  apiKey: process.env.OPENAI_API_KEY!,
-})
-
-export const supportModel = client.completionModel({
-  modelId: 'gpt-5.6-sol',
-  api: 'responses',
-})
-```
-
 ## Compatible endpoints
 
 Compatible endpoints often share request shapes without supporting the same tools, schemas, reasoning fields, streaming chunks, or media behavior. Use `createOpenAICompatible` for them; it defaults to Chat Completions, accepts keyless servers, and labels telemetry with the `name` you supply:
@@ -85,7 +68,7 @@ const compatible = createOpenAICompatible({
 const compatibleModel = compatible('provider/model-name')
 ```
 
-`OpenAIClient` with `baseUrl` remains supported as a class-based alternative and requires an API key. Use the dedicated [Compatible APIs guide](/sdk/providers/compatible) and smoke test every required workflow. For Azure OpenAI and Azure AI Foundry, use the dedicated [`azure` provider from `@anvia/azure`](/sdk/providers/azure) instead of a custom `baseUrl`; it handles Azure endpoints, API-key or Microsoft Entra authentication, and Azure Responses stream differences.
+`createOpenAI` with `baseUrl` targets another OpenAI-shaped endpoint and requires an API key. Use the dedicated [Compatible APIs guide](/sdk/providers/compatible) and smoke test every required workflow. For Azure OpenAI and Azure AI Foundry, use the dedicated [`azure` provider from `@anvia/azure`](/sdk/providers/azure) instead of a custom `baseUrl`; it handles Azure endpoints, API-key or Microsoft Entra authentication, and Azure Responses stream differences.
 
 ## Export models, not credentials
 

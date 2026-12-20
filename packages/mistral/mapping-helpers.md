@@ -40,6 +40,6 @@ Use the helpers for:
 - tests around provider payload compatibility;
 - a gateway adapter that already returns Mistral chat shapes.
 
-Prefer `MistralClient.completionModel({ modelId })` for ordinary requests. The helpers are low-level and accept `unknown` provider responses; malformed payloads can throw or normalize to empty content depending on the missing field. Keep fixture coverage for every shape the custom transport emits.
+Prefer `mistral(modelId)` for ordinary requests. The helpers are low-level and accept `unknown` provider responses; malformed payloads can throw or normalize to empty content depending on the missing field. Keep fixture coverage for every shape the custom transport emits.
 
 The exact function signatures are in the [API reference](/packages/mistral/api-reference).

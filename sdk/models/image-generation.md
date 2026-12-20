@@ -7,11 +7,11 @@ Image generation models create image bytes from a text prompt through a provider
 The provider client owns the provider-specific model implementation.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey })
+const client = createOpenAI({ apiKey })
 
-export const imageModel = client.imageGenerationModel({ modelId: 'gpt-image-2' })
+export const imageModel = client.image('gpt-image-2')
 ```
 
 OpenAI, Gemini, and Grok provide v1 image-generation adapters. Each provider may support different dimensions, formats, and additional parameters.

@@ -8,7 +8,7 @@ import { azure } from '@anvia/azure'
 export const supportModel = azure(process.env.AZURE_OPENAI_DEPLOYMENT!)
 ```
 
-Set `AZURE_OPENAI_ENDPOINT` (or `AZURE_OPENAI_BASE_URL`) and `AZURE_OPENAI_API_KEY`. The default `azure` provider reads them when the first model is created. `createAzureOpenAI(options)` passes the endpoint, an API key or Microsoft Entra token provider, or an injected OpenAI SDK client explicitly, and `AzureOpenAIClient` remains supported as the class-based form. See [Setup](/sdk/providers/azure/setup).
+Set `AZURE_OPENAI_ENDPOINT` (or `AZURE_OPENAI_BASE_URL`) and `AZURE_OPENAI_API_KEY`. The default `azure` provider reads them when the first model is created. `createAzureOpenAI(options)` passes the endpoint, an API key or Microsoft Entra token provider, or an injected OpenAI SDK client explicitly. See [Setup](/sdk/providers/azure/setup).
 
 Azure owns endpoint, authentication, and deployment configuration here. Request and response mapping is shared with [`@anvia/openai`](/sdk/providers/openai), so agents, extractors, and pipelines receive the same Anvia model contracts.
 

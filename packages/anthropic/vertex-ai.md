@@ -1,6 +1,6 @@
 # Vertex AI
 
-`createAnthropicVertex` runs the shared Anthropic completion adapter through Anthropic’s official Vertex SDK. `AnthropicVertexClient` is the class-based form and returns the same models.
+`createAnthropicVertex` runs the shared Anthropic completion adapter through Anthropic’s official Vertex SDK.
 
 ```ts
 import { createAnthropicVertex } from '@anvia/anthropic'
@@ -13,20 +13,7 @@ const vertex = createAnthropicVertex({
 const model = vertex('claude-sonnet-5')
 ```
 
-```ts
-import { AnthropicVertexClient } from '@anvia/anthropic'
-
-const client = new AnthropicVertexClient({
-  projectId: 'my-gcp-project',
-  region: 'global',
-})
-
-const model = client.completionModel({
-    modelId: 'claude-sonnet-5'
-})
-```
-
-Both forms take the same options and both build the Vertex SDK client immediately.
+The provider takes the same options as the Vertex SDK client and builds it immediately.
 
 ## Authentication
 
@@ -58,7 +45,7 @@ The option type also permits an already configured `AnthropicVertex` client, whi
 
 - Every call requires an explicit model ID.
 - The returned completion model has the same Anvia request and stream contracts.
-- Neither `createAnthropicVertex` nor `AnthropicVertexClient` provides `listModels()`, because Vertex does not expose Anthropic’s Models API through this client.
+- `createAnthropicVertex` does not provide `listModels()`, because Vertex does not expose Anthropic’s Models API through this client.
 - Available IDs, regions, quotas, and authentication failures are governed by the Vertex deployment.
 - When the Google credential lookup fails during construction, the error surfaces as a rejected completion call. Since 1.5.1 it no longer also surfaces as an unhandled promise rejection.
 

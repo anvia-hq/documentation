@@ -1,6 +1,6 @@
 # Configuration
 
-Configure one provider at the server boundary, then create capability-specific model objects. The callable provider is the default form; `AzureOpenAIClient` accepts the same endpoint and credential options.
+Configure one provider at the server boundary, then create capability-specific model objects. Use the default `azure` provider or `createAzureOpenAI` for explicit configuration.
 
 ## Callable provider options
 
@@ -39,23 +39,11 @@ const model = azure('my-chat-deployment')
 
 `createAzureOpenAI` throws when both or neither of `endpoint` and `baseUrl` is given, or when both `apiKey` and `azureADTokenProvider` are given (`createAzureOpenAI requires exactly one of ...`). When neither option of a pair is given, the environment supplies it: the endpoint variables above, then `AZURE_OPENAI_API_KEY`. An injected `client` combined with a managed option throws `createAzureOpenAI cannot combine client with <option>.`
 
-## Client options
-
-`AzureOpenAIClient` takes the same options, requires `endpoint` or `baseUrl` and `apiKey` or `azureADTokenProvider` explicitly, and does not read environment variables:
-
-| Option | Purpose |
-| --- | --- |
-| `endpoint` | Azure resource origin, such as `https://example.openai.azure.com`. The client appends `/openai/v1/`. |
-| `baseUrl` | Full API URL or gateway, including Foundry project endpoints. Used instead of `endpoint`. |
-| `apiKey` | Azure API key. Must be a non-empty string. |
-| `azureADTokenProvider` | Asynchronous function returning a Microsoft Entra bearer token. Used instead of `apiKey`. |
-| `headers` | Default SDK headers for the managed client. |
-| `fetch` | Custom `fetch` for the managed client. |
-| `client` | Reuses an initialized official OpenAI SDK client. Cannot be combined with any option above. |
+## Validation
 
 Starting in `0.1.3`, `endpoint` and `baseUrl` require `https://` for non-loopback hosts. Plain `http://` is allowed only for loopback development hosts: `localhost`, `127.0.0.1`, or `[::1]`. For example, `endpoint: 'http://127.0.0.1:10000'` and `baseUrl: 'http://[::1]:10000/openai/v1/'` remain valid for local emulators. Remote gateways must use HTTPS.
 
-The constructor validates its input and throws a `TypeError` when:
+The provider constructor validates its input and throws a `TypeError` when:
 
 - both or neither of `endpoint` and `baseUrl` are given;
 - both or neither of `apiKey` and `azureADTokenProvider` are given;
@@ -124,7 +112,7 @@ Select the scope required by the endpoint you call.
 
 ## Deployments and models
 
-The callable provider and the client class return the same handles. The examples use `createAzureOpenAI`; replace `azure` with an `AzureOpenAIClient` instance to use the class factories:
+The default `azure` provider and providers created with `createAzureOpenAI` return the same handles:
 
 ```ts
 const responses = azure('my-chat-deployment')
@@ -135,7 +123,7 @@ const speech = azure.speech('my-speech-deployment')
 const transcription = azure.transcription('my-transcription-deployment')
 ```
 
-Use deployment names as `modelId`. `azure(...)` defaults to the Responses API; `AzureOpenAIClient.completionModel()` defaults to Chat Completions.
+Use deployment names as `modelId`. `azure(...)` defaults to the Responses API; use `azure.chat(modelId)` or `api: 'chat'` for Chat Completions.
 
 Known OpenAI model names retain their inferred reasoning controls and context limits. For a custom deployment name, declare them yourself and match them to the deployed model:
 
@@ -171,7 +159,7 @@ const azure = createAzureOpenAI({
 })
 ```
 
-Pass the same `client` to `new AzureOpenAIClient({ client })` for the class form. Install `openai` separately when importing the SDK directly, and choose an API version supported by the operations you use. An injected client owns endpoint, authentication, headers, transport, and retries; combining `client` with managed configuration is rejected with `createAzureOpenAI cannot combine client with <option>.` or `AzureOpenAIClient cannot combine client with <option>.`
+Install `openai` separately when importing the SDK directly, and choose an API version supported by the operations you use. An injected client owns endpoint, authentication, headers, transport, and retries; combining `client` with managed configuration is rejected with `createAzureOpenAI cannot combine client with <option>.`
 
 ## Live test
 

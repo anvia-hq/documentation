@@ -26,7 +26,7 @@ if (result.type === 'response') {
 }
 ```
 
-For explicit credentials or endpoints, use `createMistral({ apiKey, baseUrl })`. The default `mistral` reads `MISTRAL_API_KEY` and optional `MISTRAL_BASE_URL` lazily. `MistralClient` remains supported for class-based factories.
+For explicit credentials or endpoints, use `createMistral({ apiKey, baseUrl })`. The default `mistral` reads `MISTRAL_API_KEY` and optional `MISTRAL_BASE_URL` lazily.
 
 ## Create embeddings
 

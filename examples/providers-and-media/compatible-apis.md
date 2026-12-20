@@ -45,8 +45,8 @@ console.log(result.text)
 `createOpenAICompatible()` defaults to Chat Completions and disables SDK retries, so your retry and
 idempotency policy decides what repeats. `name` is stamped on models, traces, and listing errors.
 When `apiKey` is omitted the request carries no `Authorization` header, which suits local servers such
-as Ollama. `OpenAIClient` with `baseUrl` and `completionModel({ modelId, api: 'chat' })` remains
-supported for class-based use.
+as Ollama. `createOpenAI` with `baseUrl` remains supported when you need the `openai` provider
+identity and explicit API selection.
 
 ## Run and expected behavior
 
@@ -67,7 +67,7 @@ schema validity before shifting traffic.
 ## Source and extensions
 
 The behavior is grounded in the
-[`OpenAIClient` adapter](https://github.com/anvia-hq/anvia/blob/main/packages/provider-openai/src/openai/client.ts)
+[OpenAI adapter](https://github.com/anvia-hq/anvia/blob/main/packages/provider-openai/src/openai/client.ts)
 and its package tests. Next, add streaming, one tool round trip, and one schema test to the probe.
 
 - [Compatible APIs](/sdk/providers/compatible)

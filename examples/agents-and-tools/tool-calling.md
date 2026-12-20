@@ -4,7 +4,7 @@ Tools let a model request live application data or a capability that remains in 
 
 ```ts
 import { Agent, createTool } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { z } from 'zod'
 
 const add = createTool({
@@ -20,10 +20,7 @@ const add = createTool({
 
 const agent = new Agent({
   id: 'calculator',
-  model: new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! }).completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: 'responses',
-  }),
+  model: createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })('gpt-5.6-sol'),
   instructions: 'Use add for arithmetic, then explain the result briefly.',
   maxTurns: 2,
   tools: [add],

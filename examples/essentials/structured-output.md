@@ -8,7 +8,7 @@ Use the setup from [Text completion](./basic-completion), which installs `zod`, 
 
 ```ts
 import { generateCompletion } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { z } from 'zod'
 
 const apiKey = process.env.OPENAI_API_KEY
@@ -20,7 +20,7 @@ const ticketSchema = z.object({
   summary: z.string().min(1),
 })
 
-const model = new OpenAIClient({ apiKey }).completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' })
+const model = createOpenAI({ apiKey })('gpt-5.6-sol')
 
 const result = await generateCompletion({
   model,

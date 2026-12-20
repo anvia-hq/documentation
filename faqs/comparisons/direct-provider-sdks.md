@@ -76,19 +76,16 @@ Anvia provider clients accept an already initialized official client. In this ex
 
 ```ts
 import OpenAI from 'openai'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const native = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
   maxRetries: 2,
 })
 
-const anvia = new OpenAIClient({ client: native })
+const anvia = createOpenAI({ client: native })
 
-const agentModel = anvia.completionModel({
-  modelId: 'gpt-5.6-sol',
-  api: 'responses',
-})
+const agentModel = anvia('gpt-5.6-sol')
 
 const nativeFile = await native.files.create({
   file,
@@ -96,7 +93,7 @@ const nativeFile = await native.files.create({
 })
 ```
 
-`AzureOpenAIClient`, `AnthropicClient`, `GeminiClient`, `MistralClient`, `GrokClient`, and `JevClient` likewise accept their documented underlying client objects. This keeps credentials, transport, and connection configuration consistent while preserving native access.
+`createAzureOpenAI`, `createAnthropic`, `createGemini`, `createMistral`, and `createGrok` likewise accept their documented underlying client objects, as does `JevClient`. This keeps credentials, transport, and connection configuration consistent while preserving native access.
 
 When Anvia creates the native client itself from an API key, the OpenAI, Azure OpenAI, Anthropic, Grok, Mistral, and Jev clients turn off the SDK’s automatic retries. To use the vendor SDK’s retry policy, configure it on a client you inject, as above, or retry in application code. Jev model listing disables retries even on an injected client.
 

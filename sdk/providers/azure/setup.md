@@ -38,7 +38,7 @@ const projectAzure = createAzureOpenAI({
 })
 ```
 
-When `endpoint` and `baseUrl` are both omitted, the provider falls back to `AZURE_OPENAI_ENDPOINT`, then `AZURE_OPENAI_BASE_URL`. When `apiKey` is omitted and no token provider is given, it falls back to `AZURE_OPENAI_API_KEY`. `AzureOpenAIClient` reads none of these variables.
+When `endpoint` and `baseUrl` are both omitted, the provider falls back to `AZURE_OPENAI_ENDPOINT`, then `AZURE_OPENAI_BASE_URL`. When `apiKey` is omitted and no token provider is given, it falls back to `AZURE_OPENAI_API_KEY`.
 
 URLs must be HTTP(S) without embedded credentials, query strings, or fragments, and remote hosts must use HTTPS.
 
@@ -81,25 +81,5 @@ export const azure = createAzureOpenAI({
   }),
 })
 ```
-
-## Class-based client
-
-`AzureOpenAIClient` remains supported for applications that construct and inject a client. It takes the same options as `createAzureOpenAI`, but `endpoint` or `baseUrl` and the credential are required:
-
-```ts
-import { AzureOpenAIClient } from '@anvia/azure'
-
-export const azureClient = new AzureOpenAIClient({
-  endpoint: process.env.AZURE_OPENAI_ENDPOINT!,
-  apiKey: process.env.AZURE_OPENAI_API_KEY!,
-})
-
-export const supportModel = azureClient.completionModel({
-  modelId: process.env.AZURE_OPENAI_DEPLOYMENT!,
-  api: 'responses',
-})
-```
-
-`completionModel()` defaults to Chat Completions, so pass `api: 'responses'` for the Responses API that `azure(modelId)` uses by default.
 
 Do not place the provider, key, or token provider in a browser bundle.

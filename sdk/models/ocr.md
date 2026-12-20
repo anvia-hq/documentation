@@ -12,7 +12,7 @@ bun add @anvia/core @anvia/mistral
 ```
 
 ```ts
-import { MistralClient } from '@anvia/mistral'
+import { createMistral } from '@anvia/mistral'
 
 const apiKey = process.env.MISTRAL_API_KEY
 
@@ -20,12 +20,12 @@ if (!apiKey) {
   throw new Error('MISTRAL_API_KEY is required')
 }
 
-const client = new MistralClient({ apiKey })
+const client = createMistral({ apiKey })
 
-export const ocrModel = client.ocrModel({ modelId: 'mistral-ocr-latest' })
+export const ocrModel = client.ocr('mistral-ocr-latest')
 ```
 
-`ocrModel()` requires a model ID; use an ID supported by the current Mistral OCR API.
+`mistral.ocr(modelId)` requires a model ID; use an ID supported by the current Mistral OCR API.
 
 ## 2. Process a document URL
 

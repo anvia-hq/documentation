@@ -1,35 +1,19 @@
 # Models and media
 
-One OpenAI client creates independent model objects for different Anvia contracts.
+One OpenAI provider creates independent model objects for different Anvia contracts.
 
 ## Select explicit defaults
 
 ```ts
-import {
-  GPT_IMAGE_1,
-  TTS_1_HD,
-  WHISPER_1,
-  OpenAIClient,
-} from '@anvia/openai'
+import { GPT_IMAGE_1, TTS_1_HD, WHISPER_1, createOpenAI } from '@anvia/openai'
 
-const openai = new OpenAIClient({ apiKey })
+const openai = createOpenAI({ apiKey })
 
-const completion = openai.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: 'responses'
-})
-const embeddings = openai.embeddingModel({
-    modelId: 'text-embedding-3-small'
-})
-const images = openai.imageGenerationModel({
-    modelId: GPT_IMAGE_1
-})
-const speech = openai.speechGenerationModel({
-    modelId: TTS_1_HD
-})
-const transcription = openai.transcriptionModel({
-    modelId: WHISPER_1
-})
+const completion = openai('gpt-5.6-sol')
+const embeddings = openai.embedding('text-embedding-3-small')
+const images = openai.image(GPT_IMAGE_1)
+const speech = openai.speech(TTS_1_HD)
+const transcription = openai.transcription(WHISPER_1)
 ```
 
 The callable provider returns the same handles: `openai(modelId)`, `openai.embedding(modelId)`, `openai.image(modelId)`, `openai.speech(modelId)`, and `openai.transcription(modelId)`.

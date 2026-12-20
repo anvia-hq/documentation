@@ -39,7 +39,7 @@ First define the external contract and the evidence shape:
 ```ts
 import { Agent } from "@anvia/core/agent";
 import { Pipeline } from "@anvia/core/pipeline";
-import { OpenAIClient } from "@anvia/openai";
+import { createOpenAI } from "@anvia/openai";
 import { z } from "zod";
 
 const ResearchInput = z.object({
@@ -95,10 +95,10 @@ const metricsSearch = new Pipeline({ id: "metrics-search", inputSchema: Research
     run: ({ input: { topic, tenantId } }) => readMetrics(topic, tenantId),
   });
 
-const openai = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! });
+const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 const synthesizer = new Agent({
   id: "research-synthesizer",
-  model: openai.completionModel({ modelId: "gpt-5.6-sol", api: "responses" }),
+  model: openai("gpt-5.6-sol"),
   instructions: [
     "Use only the supplied evidence.",
     "Separate findings, uncertainty, and follow-up checks.",

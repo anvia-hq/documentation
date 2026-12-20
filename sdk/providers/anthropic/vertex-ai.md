@@ -1,6 +1,6 @@
 # Vertex AI
 
-Use `createAnthropicVertex(...)` when Claude is provisioned through Google Vertex AI. It returns the same Core streaming-completion contract as the direct provider, so agents and completions do not need Vertex-specific code. `AnthropicVertexClient` is the class-based alternative with the same options.
+Use `createAnthropicVertex(...)` when Claude is provisioned through Google Vertex AI. It returns the same Core streaming-completion contract as the direct provider, so agents and completions do not need Vertex-specific code.
 
 ## Configure Application Default Credentials
 
@@ -25,13 +25,13 @@ export const vertexAnthropic = createAnthropicVertex({
 export const model = vertexAnthropic('claude-sonnet-5')
 ```
 
-The class-based form takes the same options: `new AnthropicVertexClient({ projectId, region })` followed by `client.completionModel({ modelId })`.
+The class-based `AnthropicVertexClient` takes the same options; see the [API reference](/packages/anthropic/api-reference) for its client surface.
 
 The official Vertex SDK resolves Application Default Credentials. In Google-hosted environments, prefer the workload's attached service identity over a long-lived JSON key.
 
 ## Use explicit Google authentication
 
-`createAnthropicVertex` and `AnthropicVertexClient` also accept the official Vertex SDK's `googleAuth`, `authClient`, `accessToken`, and transport options. This is useful for service-account impersonation or an application-managed authentication client.
+`createAnthropicVertex` also accepts the official Vertex SDK's `googleAuth`, `authClient`, `accessToken`, and transport options. This is useful for service-account impersonation or an application-managed authentication client.
 
 ```ts
 import { GoogleAuth } from 'google-auth-library'

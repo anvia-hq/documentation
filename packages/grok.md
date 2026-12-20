@@ -39,31 +39,28 @@ if (result.type === 'response') {
 
 `grok(modelId, options?)` is the default provider. It reads `XAI_API_KEY`, which is required, and the optional `XAI_BASE_URL` each time a model is created or listed, and it defaults to the Responses API, so Grok provider tools work with it directly. A missing key throws when `grok(...)` is called, not when the package is imported.
 
-Pass explicit credentials with `createGrok({ apiKey, baseUrl })`, or keep the class-based form, which remains supported and still defaults to Chat Completions:
+Pass explicit credentials with `createGrok({ apiKey, baseUrl })`:
 
 ```ts
-import { GrokClient } from '@anvia/grok'
+import { createGrok } from '@anvia/grok'
 
-const client = new GrokClient({
+const client = createGrok({
   apiKey: process.env.XAI_API_KEY!,
 })
 
-const model = client.completionModel({
-  modelId: 'grok-4.5',
-  api: 'responses',
-})
+const model = client('grok-4.5')
 ```
 
 ## Capabilities
 
-| Capability | Callable provider | Class factory | Default |
-| --- | --- | --- | --- |
-| Streaming completion | `grok(modelId)`, `grok.responses(modelId)`, `grok.chat(modelId)` | `completionModel({ modelId, api })` | Explicit model. `grok(...)` uses the Responses API; `completionModel()` uses Chat Completions |
-| Server tools | `tools.*` | `tools` export | Responses API only |
-| Image generation | `grok.image(modelId)` | `imageGenerationModel({ modelId })` | Explicit model |
-| Text-to-speech | `grok.speech()` | `speechGenerationModel()` | Provider-selected |
-| Transcription | `grok.transcription()` | `transcriptionModel()` | Provider-selected |
-| Model inventory | `grok.listModels()` | `listModels()` | Provider model list |
+| Capability | Callable provider | Default |
+| --- | --- | --- |
+| Streaming completion | `grok(modelId)`, `grok.responses(modelId)`, `grok.chat(modelId)` | Explicit model. `grok(...)` uses the Responses API |
+| Server tools | `tools.*` | Responses API only |
+| Image generation | `grok.image(modelId)` | Explicit model |
+| Text-to-speech | `grok.speech()` | Provider-selected |
+| Transcription | `grok.transcription()` | Provider-selected |
+| Model inventory | `grok.listModels()` | Provider model list |
 
 The typed provider tools include web search, X search, code interpreter, xAI file search, and remote MCP. They run on xAI’s servers and are not local Anvia tools. The Chat Completions adapter does not support them.
 
@@ -99,7 +96,7 @@ Supported width/height ratios map to xAI aspect ratios; unsupported ratios becom
 
 ## Compatibility
 
-`@anvia/grok` is ESM, depends on `@anvia/openai` and the official `openai` SDK, and targets `https://api.x.ai/v1` by default (`XAI_BASE_URL` overrides it for `grok` and `createGrok`). Image URL responses and batch speech require a `fetch` implementation; pass one through the `fetch` option of `createGrok` or `GrokClient` on runtimes without global `fetch`.
+`@anvia/grok` is ESM, depends on `@anvia/openai` and the official `openai` SDK, and targets `https://api.x.ai/v1` by default (`XAI_BASE_URL` overrides it for `grok` and `createGrok`). Image URL responses and batch speech require a `fetch` implementation; pass one through the `fetch` option of `createGrok` on runtimes without global `fetch`.
 
 The package does not expose embeddings, video generation, realtime voice, streaming speech, file management, or collection management.
 

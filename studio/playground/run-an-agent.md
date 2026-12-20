@@ -9,11 +9,11 @@ This example gives the agent one local tool so the transcript has useful activit
 ```ts
 import { Agent } from '@anvia/core/agent'
 import { createTool } from '@anvia/core/tool'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { Studio } from '@anvia/studio'
 import { z } from 'zod'
 
-const client = new OpenAIClient({
+const client = createOpenAI({
   baseUrl: process.env.OPENAI_BASEURL,
   apiKey: process.env.OPENAI_API_KEY!,
 })
@@ -40,10 +40,7 @@ const getOrder = createTool({
 
 const agent = new Agent({
   id: 'support-operations',
-  model: client.completionModel({
-      modelId: 'gpt-5.6-luna',
-      api: "chat"
-  }),
+  model: client.chat('gpt-5.6-luna'),
   name: 'Support Operations',
   description: 'Answers operational questions with concise summaries.',
   instructions: 'Use tools when useful. Keep answers action-oriented.',

@@ -97,20 +97,17 @@ export const tracing = lens.observer({ captureMode: "safe" });
 
 ```ts [src/agent.ts]
 import { Agent } from "@anvia/core/agent";
-import { OpenAIClient } from "@anvia/openai";
+import { createOpenAI } from "@anvia/openai";
 import { tracing } from "./observability.js";
 
 const apiKey = process.env.OPENAI_API_KEY?.trim();
 if (!apiKey) throw new Error("Missing OPENAI_API_KEY.");
 
-const openai = new OpenAIClient({ apiKey });
+const openai = createOpenAI({ apiKey });
 
 export const supportAgent = new Agent({
   id: "support-summary",
-  model: openai.completionModel({
-      modelId: "gpt-5.6-sol",
-      api: "responses"
-  }),
+  model: openai("gpt-5.6-sol"),
   name: "Support summary agent",
   instructions: "Answer clearly and concisely. Do not include secrets in the response.",
   maxTurns: 4,

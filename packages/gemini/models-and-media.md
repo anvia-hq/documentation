@@ -1,6 +1,6 @@
 # Models and media
 
-Gemini exposes separate model factories for completion, embeddings, two image APIs, and transcription. On the callable provider they are `gemini(modelId)`, `gemini.embedding(modelId)`, `gemini.image(modelId)`, and `gemini.transcription(modelId)`; on `GeminiClient` they are `completionModel()`, `embeddingModel()`, `imageGenerationModel()`, and `transcriptionModel()`.
+Gemini exposes separate model factories for completion, embeddings, two image APIs, and transcription: `gemini(modelId)`, `gemini.embedding(modelId)`, `gemini.image(modelId)`, and `gemini.transcription(modelId)`.
 
 ## Native Gemini images
 
@@ -48,7 +48,7 @@ The adapter adds a transcription-specific system instruction and includes the op
 
 ## Model IDs
 
-Known unions are autocomplete lists, not an availability guarantee. The broader `ModelId` type accepts custom strings for new or platform-specific IDs. Use `gemini.listModels()` (or `listModels()` on `GeminiClient`) for inventory and an application allowlist for production selection.
+Known unions are autocomplete lists, not an availability guarantee. The broader `ModelId` type accepts custom strings for new or platform-specific IDs. Use `gemini.listModels()` for inventory and an application allowlist for production selection.
 
 ## Boundaries
 

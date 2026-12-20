@@ -10,8 +10,6 @@ Use the default `gemini` provider for the Gemini API. It reads `GEMINI_API_KEY`,
 
 Use `createGemini({ apiKey })` to supply a Gemini API key in code, `createGemini({ vertexAi: { projectId, location } })` for Vertex AI, or `createGemini({ client })` to inject an existing `GoogleGenAI` instance owned by the application. The three forms are mutually exclusive.
 
-`GeminiClient` is the class-based alternative and takes the same three forms.
-
 Start with the Gemini API for a simple API-key integration. Use Vertex AI when the application already relies on Google Cloud IAM, project-level quotas, or regional deployment controls.
 
 ## Create a completion model
@@ -27,8 +25,6 @@ Pass `model` to an agent, direct completion, extractor, or pipeline. Keep the pr
 ## Model factories
 
 Call `gemini(modelId)` for text, tools, schemas, and multimodal understanding. Call `gemini.embedding(modelId)` for vectors. Call `gemini.image(modelId)` for Gemini-native image models and Imagen; it picks the Google API from the model ID unless you pass `{ api: 'generateContent' }` or `{ api: 'generateImages' }`. Call `gemini.transcription(modelId)` for audio-to-text and `gemini.listModels()` for normalized inventory.
-
-On `GeminiClient`, the equivalents are `completionModel({ modelId })`, `embeddingModel({ modelId })`, `imageGenerationModel({ api, modelId })`, `transcriptionModel({ modelId })`, and `listModels()`.
 
 These factories share one connection, but they are different model contracts. For example, a completion model that understands an image cannot be passed where an image-generation model is required.
 

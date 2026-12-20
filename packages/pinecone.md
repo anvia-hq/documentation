@@ -19,13 +19,11 @@ The ESM package includes the Pinecone SDK and should use a version compatible wi
 import { retrieveDocuments } from "@anvia/core/vector-store";
 import { embedDocuments } from '@anvia/core/embeddings';
 import { PineconeVectorClient } from '@anvia/pinecone';
-import { OpenAIClient } from '@anvia/openai';
-const openai = new OpenAIClient({
+import { createOpenAI } from '@anvia/openai';
+const openai = createOpenAI({
     apiKey: process.env.OPENAI_API_KEY!,
 });
-const embeddings = openai.embeddingModel({
-    modelId: 'text-embedding-3-small'
-});
+const embeddings = openai.embedding('text-embedding-3-small');
 const sourceDocuments = [
     {
         id: 'password-reset',

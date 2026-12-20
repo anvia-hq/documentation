@@ -11,19 +11,16 @@ Pass one or more agents to `Studio`:
 
 ```ts
 import { Agent } from '@anvia/core/agent'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { Studio } from '@anvia/studio'
 
-const client = new OpenAIClient({
+const client = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
 const supportAgent = new Agent({
   id: 'support-operations',
-  model: client.completionModel({
-      modelId: 'gpt-5.6-luna',
-      api: "responses"
-  }),
+  model: client('gpt-5.6-luna'),
   name: 'Support operations',
   description: 'Looks up tickets and prepares support actions.',
   maxTurns: 4,

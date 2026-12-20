@@ -239,10 +239,10 @@ replaces the application's own OpenTelemetry setup.
     timeoutMs: 10_000,
   })
 
-  const model = new OpenAIClient({
+  const model = createOpenAI({
     apiKey: config.openai.apiKey,
     baseUrl: config.openai.baseUrl,
-  }).completionModel({ modelId: config.openai.modelId, api: 'chat' })
+  }).chat(config.openai.modelId)
 
   // Durable conversation memory also gives every channel conversation the
   // session identity that the Lens observer records.

@@ -1,19 +1,16 @@
 # Completions
 
-Use `completionModel(...)` for direct completions, agents, extractors, structured output, and model-driven pipeline stages.
+Use `openai(modelId)` for direct completions, agents, extractors, structured output, and model-driven pipeline stages.
 
 ```ts
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const openai = new OpenAIClient({
+const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-const model = openai.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+const model = openai('gpt-5.6-sol')
 
 export const supportAgent = new Agent({
   id: 'support',
@@ -76,7 +73,7 @@ Omitting `reasoningEffort` leaves the Agent default, or the provider default whe
 
 ## Supported contract features
 
-The Responses adapter (`api: 'responses'`) declares streaming, tools, tool choice, image input, file-document input, output schemas, reasoning content, and provider-executed tools. Chat is the default only for `OpenAIClient.completionModel()`; callable OpenAI providers default to Responses. Chat declares streaming, tools, tool choice, image input, output schemas, and reasoning, but not file documents or provider-executed tools.
+The Responses adapter (`api: 'responses'`) declares streaming, tools, tool choice, image input, file-document input, output schemas, reasoning content, and provider-executed tools. Callable OpenAI providers default to Responses; use `openai.chat(modelId)` or `api: 'chat'` for Chat Completions. Chat declares streaming, tools, tool choice, image input, output schemas, and reasoning, but not file documents or provider-executed tools.
 
 Support at the adapter level does not guarantee that every OpenAI model ID accepts every feature. Test the exact model and request shape used by the application, especially required tool calls, structured output, documents, and streamed tool arguments.
 

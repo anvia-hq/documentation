@@ -1,6 +1,6 @@
 # Configuration
 
-Start with the default `anthropic` provider and environment variables. Use `createAnthropic`, `createAnthropicVertex`, or the `AnthropicClient` and `AnthropicVertexClient` classes when the application should supply credentials and transport explicitly.
+Start with the default `anthropic` provider and environment variables. Use `createAnthropic` or `createAnthropicVertex` when the application should supply credentials and transport explicitly.
 
 ## Environment variables
 
@@ -9,7 +9,7 @@ Start with the default `anthropic` provider and environment variables. Use `crea
 | `ANTHROPIC_API_KEY` | `anthropic`, `createAnthropic` | Required when `apiKey` and `client` are not supplied. |
 | `ANTHROPIC_BASE_URL` | `anthropic`, `createAnthropic` | Optional. Targets Anthropic or a compatible Messages endpoint. |
 
-Both values are trimmed, and a blank value counts as unset. `anthropic` reads them each time a model is created or `listModels()` runs and reuses its client while they are unchanged. `createAnthropic()` reads them once, when it is called. `AnthropicClient` reads neither.
+Both values are trimmed, and a blank value counts as unset. `anthropic` reads them each time a model is created or `listModels()` runs and reuses its client while they are unchanged. `createAnthropic()` reads them once, when it is called.
 
 ## Anthropic API
 
@@ -26,7 +26,7 @@ const provider = createAnthropic({
 
 | Option | Purpose |
 | --- | --- |
-| `apiKey` | Optional for `createAnthropic`, which falls back to `ANTHROPIC_API_KEY`. Required by `AnthropicClient` when `client` is absent. |
+| `apiKey` | Optional for `createAnthropic`, which falls back to `ANTHROPIC_API_KEY`. Required when `client` is absent. |
 | `baseUrl` | Optional for `createAnthropic`, which falls back to `ANTHROPIC_BASE_URL`. Targets Anthropic or a compatible Messages endpoint. |
 | `client` | Reuses an initialized official `Anthropic` SDK client. Cannot be combined with `apiKey` or `baseUrl`. |
 
@@ -44,7 +44,7 @@ const native = new Anthropic({
 const provider = createAnthropic({ client: native })
 ```
 
-The class-based form takes the same three options: `new AnthropicClient({ apiKey, baseUrl })` or `new AnthropicClient({ client: native })`, followed by `client.completionModel({ modelId })`.
+The class-based `AnthropicClient` takes the same three options; see the [API reference](/packages/anthropic/api-reference) for its client surface.
 
 ## Completion options
 

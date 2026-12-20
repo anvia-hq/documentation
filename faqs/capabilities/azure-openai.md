@@ -12,7 +12,7 @@ const agent = new Agent({
 })
 ```
 
-The model ID is your Azure deployment name. The default `azure` provider reads `AZURE_OPENAI_ENDPOINT` (or `AZURE_OPENAI_BASE_URL`) and `AZURE_OPENAI_API_KEY`. It defaults to Responses; use `azure.chat(deployment)` for Chat Completions. For explicit configuration, use `createAzureOpenAI({ endpoint, apiKey })`, with `endpoint` as the resource origin or `baseUrl` as a full API URL. `AzureOpenAIClient.completionModel()` remains supported and defaults to Chat Completions.
+The model ID is your Azure deployment name. The default `azure` provider reads `AZURE_OPENAI_ENDPOINT` (or `AZURE_OPENAI_BASE_URL`) and `AZURE_OPENAI_API_KEY`. It defaults to Responses; use `azure.chat(deployment)` for Chat Completions. For explicit configuration, use `createAzureOpenAI({ endpoint, apiKey })`, with `endpoint` as the resource origin or `baseUrl` as a full API URL.
 
 ## What does it support?
 
@@ -20,7 +20,7 @@ The client supports completion (Chat Completions or Responses), embeddings, imag
 
 ## Is it stable?
 
-`@anvia/azure` is on the stable v1 line (reviewed source `1.1.1`). Pin its version and review its [releases](/packages/azure/releases) before upgrading. The default provider reads credentials from environment variables; the client class requires explicit configuration. The package does not enumerate Azure deployments or provide Azure Speech adapters.
+`@anvia/azure` is on the stable v1 line (reviewed source `1.1.1`). Pin its version and review its [releases](/packages/azure/releases) before upgrading. The default provider reads credentials from environment variables; `createAzureOpenAI` requires explicit configuration. The package does not enumerate Azure deployments or provide Azure Speech adapters.
 
 See the [Azure provider guide](/sdk/providers/azure), [configuration](/packages/azure/configuration), and [migration from `@anvia/openai`](/packages/azure/migration).
 

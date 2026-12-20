@@ -1,6 +1,6 @@
 # Completions
 
-Use `gemini(modelId)` for direct completions, agents, extractors, structured output, and model-driven pipeline stages. `completionModel({ modelId })` on `GeminiClient` returns the same model.
+Use `gemini(modelId)` for direct completions, agents, extractors, structured output, and model-driven pipeline stages. `createGemini()(modelId)` returns the same model with explicit configuration.
 
 ```ts
 import { Agent } from '@anvia/core'

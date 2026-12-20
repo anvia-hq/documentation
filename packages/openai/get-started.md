@@ -32,24 +32,21 @@ if (result.type === 'response') {
 
 `openai(...)` uses the Responses API. Pass `api: 'chat'`, or call `openai.chat(modelId)`, for Chat Completions; `openai.responses(modelId)` selects Responses explicitly.
 
-## Use a class-based client
+## Use explicit credentials
 
-`OpenAIClient` remains supported for applications that prefer to construct and inject a client. Construction requires `apiKey` unless an initialized OpenAI SDK client is supplied, and `completionModel()` still defaults to `'chat'`:
+`createOpenAI(options)` creates a provider with explicit configuration. Pass `apiKey` unless an initialized OpenAI SDK client is supplied, and use `.chat(modelId)` or `api: 'chat'` for Chat Completions:
 
 ```ts
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({
+const client = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
 const agent = new Agent({
   id: 'support',
-  model: client.completionModel({
-    modelId: 'gpt-5.6-luna',
-    api: 'responses',
-  }),
+  model: client('gpt-5.6-luna'),
   instructions: 'Answer support questions clearly.',
   maxTurns: 4,
 })
@@ -80,7 +77,7 @@ const speech = openai.speech('tts-1')
 const transcription = openai.transcription('whisper-1')
 ```
 
-These objects share the underlying OpenAI SDK client but do not share request state. The client classes expose the same handles as `embeddingModel()`, `imageGenerationModel()`, `speechGenerationModel()`, and `transcriptionModel()`.
+These objects share the underlying OpenAI SDK client but do not share request state.
 
 ## Before production
 

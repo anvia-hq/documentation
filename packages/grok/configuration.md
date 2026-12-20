@@ -1,6 +1,6 @@
 # Configuration
 
-Start with the default `grok` provider and environment variables. Use `createGrok` when the application should supply credentials, transport, or its own OpenAI SDK client in code. `GrokClient` takes the same options as a class and does not read environment variables.
+Start with the default `grok` provider and environment variables. Use `createGrok` when the application should supply credentials, transport, or its own OpenAI SDK client in code.
 
 ## Environment variables
 
@@ -28,14 +28,14 @@ const provider = createGrok({
 
 | Option | Purpose |
 | --- | --- |
-| `apiKey` | Credential for completion and media requests. Optional for `createGrok`, which falls back to `XAI_API_KEY`. Required by `GrokClient`. |
+| `apiKey` | Credential for completion and media requests. Optional for `createGrok`, which falls back to `XAI_API_KEY`. |
 | `baseUrl` | Defaults to `https://api.x.ai/v1`. Optional for `createGrok`, which falls back to `XAI_BASE_URL`. |
 | `headers` | Default SDK and media request headers. |
 | `fetch` | Supplies transport for SDK, image URLs, TTS, and STT. |
 | `client` | Reuses an initialized OpenAI-compatible SDK client. Requires `http` and excludes the four options above. |
 | `http` | Media credential (`apiKey`, required) and optional base URL, headers, and fetch for use with `client`. |
 
-`createGrok` accepts its options object as optional; the `GrokClient` constructor requires it.
+`createGrok` accepts its options object as optional.
 
 ## Inject a client
 
@@ -55,13 +55,9 @@ const provider = createGrok({
 
 When an injected client is used, pass the required `http` object with the media credential and optional base URL, headers, and fetch implementation. `http` cannot be supplied without `client`, and `client` cannot be combined with `apiKey`, `baseUrl`, `headers`, or `fetch`.
 
-## Class-based client
-
-`GrokClient` remains supported: `new GrokClient({ apiKey, baseUrl, headers, fetch })` or `new GrokClient({ client, http })`. Call `completionModel({ modelId })`, `imageGenerationModel({ modelId })`, `speechGenerationModel()`, `transcriptionModel()`, or `listModels()` on the instance.
-
 ## Completion options
 
-Both `completionModel({ modelId, api })` and the callable provider accept `api: 'responses' | 'chat'`. The default is `'chat'` on `GrokClient.completionModel()` and `'responses'` on `grok(...)` and `createGrok()(...)`. `grok.chat(modelId)` and `grok.responses(modelId)` fix the API.
+The callable provider accepts `api: 'responses' | 'chat'`. The default is `'responses'` on `grok(...)` and `createGrok()(...)`. `grok.chat(modelId)` and `grok.responses(modelId)` fix the API.
 
 Provider controls belong in `providerOptions`:
 

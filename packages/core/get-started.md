@@ -8,15 +8,12 @@ bun add @anvia/core @anvia/openai zod
 
 ```ts
 import { Agent, createTool } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { z } from 'zod'
 
-const model = new OpenAIClient({
+const model = createOpenAI({
     apiKey: process.env.OPENAI_API_KEY!,
-}).completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+})('gpt-5.6-sol')
 
 const currentTime = createTool({
   name: 'current_time',

@@ -20,7 +20,7 @@ Provider packages expose only the families supported by their APIs.
 Keep credentials and provider-specific configuration in server-side application code. A provider client creates the model objects passed to Anvia helpers and agents.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const apiKey = process.env.OPENAI_API_KEY
 
@@ -28,18 +28,13 @@ if (!apiKey) {
   throw new Error('OPENAI_API_KEY is required')
 }
 
-const openai = new OpenAIClient({ apiKey })
+const openai = createOpenAI({ apiKey })
 
-const completionModel = openai.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
-const embeddingModel = openai.embeddingModel({
-    modelId: 'text-embedding-3-small'
-})
-const imageModel = openai.imageGenerationModel({ modelId: 'gpt-image-2' })
-const audioModel = openai.speechGenerationModel({ modelId: 'tts-1' })
-const transcriptionModel = openai.transcriptionModel({ modelId: 'whisper-1' })
+const completionModel = openai('gpt-5.6-sol')
+const embeddingModel = openai.embedding('text-embedding-3-small')
+const imageModel = openai.image('gpt-image-2')
+const audioModel = openai.speech('tts-1')
+const transcriptionModel = openai.transcription('whisper-1')
 ```
 
 These objects contain the provider implementation. Core helpers receive them explicitly and coordinate the provider-neutral request.

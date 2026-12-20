@@ -3,7 +3,7 @@
 `@anvia/openai` reaches services that implement an OpenAI-compatible API through two routes:
 
 - `createOpenAICompatible(options)`, a callable provider for OpenRouter, Ollama, LM Studio, DeepSeek, Groq, vLLM, gateways, and local servers. It defaults to Chat Completions, accepts keyless endpoints, and labels telemetry with a name you choose.
-- `OpenAIClient` with `baseUrl`, the class-based route. It requires an API key and reports the `openai` provider identity.
+- `createOpenAI` with `baseUrl`. It requires an API key and reports the `openai` provider identity.
 
 ## Create a compatible provider
 
@@ -90,29 +90,26 @@ const model = ollama.chat('qwen3:32b', {
 
 `controls` replaces the control descriptors, so requests can pass `controls.reasoningEffort` and the Chat Completions adapter sends it as `reasoning_effort`.
 
-## Class-based alternative
+## Use `createOpenAI` with a custom endpoint
 
-`OpenAIClient` with `baseUrl` remains supported. It requires `apiKey`, applies the OpenAI known-model context limits and reasoning controls when the model ID matches an OpenAI model, and reports `provider: 'openai'`:
+`createOpenAI` with `baseUrl` requires `apiKey`, applies the OpenAI known-model context limits and reasoning controls when the model ID matches an OpenAI model, and reports `provider: 'openai'`:
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({
+const client = createOpenAI({
   apiKey: process.env.PROVIDER_API_KEY!,
   baseUrl: 'https://provider.example.com/v1',
 })
 
-const model = client.completionModel({
-    modelId: 'provider/model-name',
-    api: 'chat',
-})
+const model = client.chat('provider/model-name')
 ```
 
-`completionModel()` defaults to `api: 'chat'`. Select Responses with `api: 'responses'`. Image, speech, and transcription handles are available through the class (`imageGenerationModel()`, `speechGenerationModel()`, `transcriptionModel()`) and the `openai` provider, but not through the compatible provider. They work only where the endpoint implements the matching OpenAI API.
+Use `client.chat(modelId)` for Chat Completions and `client(modelId)` or `client.responses(modelId)` for Responses. Image, speech, and transcription handles are available through the `openai` provider, but not through the compatible provider. They work only where the endpoint implements the matching OpenAI API.
 
 ## Azure OpenAI and Foundry
 
-Use [`azure` or `AzureOpenAIClient` from `@anvia/azure`](/packages/azure) for Azure OpenAI and Azure AI Foundry endpoints. A custom `baseUrl` on `OpenAIClient` remains supported, but Azure Responses stream normalization (restoring a function name that Azure omits from the terminal tool-argument event) and Azure provider identities belong to `@anvia/azure`. See [Migrate from `@anvia/openai`](/packages/azure/migration).
+Use [`azure` from `@anvia/azure`](/packages/azure) for Azure OpenAI and Azure AI Foundry endpoints. A custom `baseUrl` on `createOpenAI` remains supported, but Azure Responses stream normalization (restoring a function name that Azure omits from the terminal tool-argument event) and Azure provider identities belong to `@anvia/azure`. See [Migrate from `@anvia/openai`](/packages/azure/migration).
 
 ## Compatibility is capability-specific
 

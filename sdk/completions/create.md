@@ -12,7 +12,7 @@ A `prompt` string becomes one user message:
 
 ```ts
 import { generateCompletion } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const apiKey = process.env.OPENAI_API_KEY
 
@@ -20,11 +20,8 @@ if (!apiKey) {
   throw new Error('OPENAI_API_KEY is required')
 }
 
-const client = new OpenAIClient({ apiKey })
-const model = client.completionModel({
-    modelId: 'gpt-5.6-luna',
-    api: "responses"
-})
+const client = createOpenAI({ apiKey })
+const model = client('gpt-5.6-luna')
 
 const result = await generateCompletion({
     prompt: 'Summarize Anvia in one sentence.',

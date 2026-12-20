@@ -7,13 +7,13 @@ For documents with reliable selectable text, prefer [text extraction](/sdk/knowl
 ## 1. Create the model
 
 ```ts
-import { MistralClient } from '@anvia/mistral'
+import { createMistral } from '@anvia/mistral'
 
-const mistral = new MistralClient({
+const mistral = createMistral({
   apiKey: process.env.MISTRAL_API_KEY!,
 })
 
-const ocr = mistral.ocrModel({ modelId: 'mistral-ocr-latest' })
+const ocr = mistral.ocr('mistral-ocr-latest')
 ```
 
 `modelId` is required. Pass a dated model ID instead of `mistral-ocr-latest` when the application must pin a version.

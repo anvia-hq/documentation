@@ -1,18 +1,16 @@
 # Completions
 
-Use `completionModel(...)` with an `Agent` when a workflow needs instructions, tools, memory, context, or multiple turns.
+Use `mistral(modelId)` or a configured provider with an `Agent` when a workflow needs instructions, tools, memory, context, or multiple turns.
 
 ```ts
 import { Agent } from '@anvia/core'
-import { MistralClient } from '@anvia/mistral'
+import { createMistral } from '@anvia/mistral'
 
-const mistral = new MistralClient({
+const mistral = createMistral({
   apiKey: process.env.MISTRAL_API_KEY!,
 })
 
-const model = mistral.completionModel({
-    modelId: 'mistral-large-latest'
-})
+const model = mistral('mistral-large-latest')
 
 export const supportAgent = new Agent({
   id: 'support',

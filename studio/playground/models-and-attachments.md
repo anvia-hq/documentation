@@ -7,27 +7,24 @@ Configure a Studio model catalog when you want to compare providers, constrain w
 Each provider tells Studio how to construct a completion model. Static model definitions give the UI readable names and capability metadata; `listModels` can supplement them with the provider’s live catalog.
 
 ```ts
-import { AnthropicClient } from '@anvia/anthropic'
+import { createAnthropic } from '@anvia/anthropic'
 import { Agent } from '@anvia/core/agent'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { Studio } from '@anvia/studio'
 
-const openai = new OpenAIClient({
+const openai = createOpenAI({
   baseUrl: process.env.OPENAI_BASEURL,
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-const anthropic = new AnthropicClient({
+const anthropic = createAnthropic({
   baseUrl: process.env.ANTHROPIC_BASEURL,
   apiKey: process.env.ANTHROPIC_API_KEY!,
 })
 
 const agent = new Agent({
   id: 'model-router',
-  model: openai.completionModel({
-      modelId: 'gpt-5.6-luna',
-      api: "chat"
-  }),
+  model: openai.chat('gpt-5.6-luna'),
   name: 'Model Router',
   instructions: 'Answer clearly and concisely.',
 })
@@ -43,10 +40,7 @@ new Studio([agent], {
         id: 'openai',
         name: 'OpenAI',
         defaultModelId: 'gpt-5.6-luna',
-        createCompletionModel: ({ modelId }) => openai.completionModel({
-            modelId,
-            api: 'chat',
-        }),
+        createCompletionModel: ({ modelId }) => openai.chat(modelId),
         listModels: () => openai.listModels(),
         models: [
           {
@@ -68,9 +62,7 @@ new Studio([agent], {
         id: 'anthropic',
         name: 'Anthropic',
         defaultModelId: 'claude-opus-4-8',
-        createCompletionModel: ({ modelId }) => anthropic.completionModel({
-            modelId,
-        }),
+        createCompletionModel: ({ modelId }) => anthropic(modelId),
         listModels: () => anthropic.listModels(),
       },
     ],

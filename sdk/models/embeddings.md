@@ -7,13 +7,11 @@ Embedding models turn text into numeric vectors. Retrieval systems compare those
 The provider client creates a model implementing Anvia's `EmbeddingModel` interface.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey })
+const client = createOpenAI({ apiKey })
 
-export const embeddingModel = client.embeddingModel({
-    modelId: 'text-embedding-3-small'
-})
+export const embeddingModel = client.embedding('text-embedding-3-small')
 ```
 
 OpenAI, Gemini, and Mistral provide hosted adapters. `@anvia/transformers` provides a local alternative.

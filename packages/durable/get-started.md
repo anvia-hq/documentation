@@ -7,12 +7,12 @@ store), resume unfinished work, then submit and observe a run.
 import { Agent } from '@anvia/core/agent'
 import { DurableRuntime } from '@anvia/durable'
 import { SqliteDurableStore } from '@anvia/durable/sqlite'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 const researcher = new Agent({
   id: 'researcher',
-  model: client.completionModel({ modelId: 'gpt-5.6', api: 'responses' }),
+  model: client('gpt-5.6'),
   instructions: 'Produce a concise research brief from the supplied material.',
 })
 

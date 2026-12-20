@@ -28,24 +28,16 @@ if (result.type === 'response') {
 
 ## Supply configuration in code
 
-`createGemini` returns the same kind of callable provider with explicit options. `GeminiClient` remains supported as the class-based form:
+`createGemini` returns the same kind of callable provider with explicit options:
 
 ```ts
-import { GeminiClient, createGemini } from '@anvia/gemini'
+import { createGemini } from '@anvia/gemini'
 
 const provider = createGemini({
   apiKey: process.env.GEMINI_API_KEY!,
 })
 
 const model = provider('gemini-3.6-flash')
-
-const client = new GeminiClient({
-  apiKey: process.env.GEMINI_API_KEY!,
-})
-
-const classModel = client.completionModel({
-  modelId: 'gemini-3.6-flash'
-})
 ```
 
 ## Add embeddings

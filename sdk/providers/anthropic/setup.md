@@ -41,24 +41,6 @@ export const completionModel = provider('claude-sonnet-5')
 
 `createAnthropic()` without `apiKey` falls back to `ANTHROPIC_API_KEY`, and `baseUrl` falls back to `ANTHROPIC_BASE_URL`. It throws when no key is available, and `{ client }` cannot be combined with either option. Fail during application startup instead of waiting for the first user request.
 
-## Use the class-based client
-
-`AnthropicClient` remains supported and returns the same completion models:
-
-```ts
-import { AnthropicClient } from '@anvia/anthropic'
-
-const client = new AnthropicClient({
-  apiKey: process.env.ANTHROPIC_API_KEY!,
-})
-
-export const completionModel = client.completionModel({
-    modelId: 'claude-sonnet-5'
-})
-```
-
-The constructor requires either `apiKey` or an existing Anthropic SDK `client` and does not read environment variables.
-
 ## Use it with an agent
 
 ```ts

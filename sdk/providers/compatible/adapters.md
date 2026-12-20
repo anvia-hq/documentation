@@ -1,6 +1,6 @@
 # Chat or Responses
 
-A compatible provider normalizes Chat Completions or Responses into the same Anvia completion contract. Choose the API your compatible endpoint actually implements when creating the model. `OpenAIClient` offers the same choice through `completionModel({ modelId, api })`.
+A compatible provider normalizes Chat Completions or Responses into the same Anvia completion contract. Choose the API your compatible endpoint actually implements when creating the model. `createOpenAI` offers the same choice through `provider(modelId, { api })`, `.chat(modelId)`, or `.responses(modelId)`.
 
 ## Chat is the default
 

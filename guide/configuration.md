@@ -5,16 +5,13 @@ Anvia configuration is application code. Create concrete dependencies at the edg
 ## Provider model
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({
+const client = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-const model = client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+const model = client('gpt-5.6-sol')
 ```
 
 Keep provider credentials on the server. To change vendors, create a model from another provider package and pass it through the same core APIs.

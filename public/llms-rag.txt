@@ -24,8 +24,8 @@ bun add @anvia/core @anvia/openai
 Add one embedding adapter and one durable vector adapter for production. The in-memory store is
 appropriate for learning and tests.
 
-Embedding models come from `client.embeddingModel({ modelId })` on `@anvia/openai`, `@anvia/azure`,
-`@anvia/gemini`, and `@anvia/mistral`, or from `loadTransformersEmbeddingModel()` in
+Embedding models come from `openai.embedding(modelId)` on `@anvia/openai`, `azure.embedding(modelId)` on `@anvia/azure`,
+`gemini.embedding(modelId)` on `@anvia/gemini`, and `mistral.embedding(modelId)` on `@anvia/mistral`, or from `loadTransformersEmbeddingModel()` in
 `@anvia/transformers` for local inference. In the snippets below, `embeddingModel` (an embedding
 model) and `model` (a completion model) are application-owned values created this way.
 

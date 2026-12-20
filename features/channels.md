@@ -24,13 +24,13 @@ Create one adapter, pass it and an existing agent to `createChannelAgent()`, and
 ```ts
 import { createChannelAgent } from '@anvia/channel-agent'
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { telegram } from '@anvia/telegram'
 
-const openai = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 const agent = new Agent({
   id: 'support-agent',
-  model: openai.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  model: openai('gpt-5.6-sol'),
   instructions: 'Answer concisely and do not disclose secrets.',
 })
 
