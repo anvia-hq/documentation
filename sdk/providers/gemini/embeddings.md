@@ -1,6 +1,6 @@
 # Embeddings
 
-Use `gemini.embedding(...)` to create vectors for retrieval, semantic similarity, classification, clustering, and related workloads. `embeddingModel(...)` on `GeminiClient` returns the same model.
+Use `gemini.embedding(...)` to create vectors for retrieval, semantic similarity, classification, clustering, and related workloads. `createGemini().embedding(...)` returns the same model with explicit configuration.
 
 ```ts
 import { gemini } from '@anvia/gemini'

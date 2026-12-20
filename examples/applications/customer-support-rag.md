@@ -214,16 +214,14 @@ its filter is principal-specific; the shared models and index are created once.
 import { readFile } from "node:fs/promises";
 import { embedDocuments } from "@anvia/core/embeddings";
 import { InMemoryVectorStore } from "@anvia/core/vector-store";
-import { OpenAIClient } from "@anvia/openai";
+import { createOpenAI } from "@anvia/openai";
 import { env } from "./config.js";
 import { knowledgeDocumentSchema, type KnowledgeDocument } from "./types.js";
 import { z } from "zod";
 const raw = JSON.parse(await readFile(new URL("../knowledge/support-handbook.json", import.meta.url), "utf8"));
 export const documents = z.array(knowledgeDocumentSchema).min(1).parse(raw);
-const openai = new OpenAIClient({ apiKey: env.OPENAI_API_KEY });
-export const embeddingModel = openai.embeddingModel({
-    modelId: "text-embedding-3-small"
-});
+const openai = createOpenAI({ apiKey: env.OPENAI_API_KEY });
+export const embeddingModel = openai.embedding("text-embedding-3-small");
 const { documents: embedded } = await embedDocuments({
     model: embeddingModel,
     documents: documents,
@@ -234,10 +232,7 @@ const { documents: embedded } = await embedDocuments({
         visibility: document.visibility,
     })
 });
-export const completionModel = openai.completionModel({
-    modelId: "gpt-5.6-sol",
-    api: "responses"
-});
+export const completionModel = openai("gpt-5.6-sol");
 export const knowledgeStore = InMemoryVectorStore.fromDocuments<KnowledgeDocument>({
     documents: embedded
 });

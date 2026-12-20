@@ -73,7 +73,7 @@ import { createKnowledgeGraph } from '@anvia/graph'
 const products = createKnowledgeGraph({
   graph: neo4jGraph,
   embeddingModel,
-  extractionModel: openai.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  extractionModel: openai('gpt-5.6-sol'),
   chunking: { strategy: 'recursive', maxSize: 1_000, overlap: 100 },
   onProgress: (event) => console.log(event.stage),
 })

@@ -6,14 +6,14 @@ through `rsi.generate()`, record feedback, then run an evolution cycle and resol
 ```ts
 import { createTool } from '@anvia/core/tool'
 import { EvalOutcome, agentEvalTarget, defineMetric } from '@anvia/core/evals'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { createRsi, defineEvolvableAgent } from '@anvia/rsi'
 import { createSqliteRsiStore } from '@anvia/rsi/sqlite'
 import { z } from 'zod'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
-const fastModel = client.completionModel({ modelId: 'gpt-5.6-luna', api: 'responses' })
-const strongModel = client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
+const fastModel = client('gpt-5.6-luna')
+const strongModel = client('gpt-5.6-sol')
 
 // Application-owned tool: replace with your own order lookup.
 const searchOrders = createTool({

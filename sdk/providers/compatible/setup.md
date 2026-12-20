@@ -115,22 +115,19 @@ export const supportModel = compatible(modelId)
 
 Agents now depend on an Anvia completion model rather than credentials or endpoint configuration.
 
-## Class-based alternative
+## Use `createOpenAI` with a custom endpoint
 
-`OpenAIClient` with `baseUrl` remains supported. It requires an API key, applies OpenAI's known-model context limits and reasoning controls when the model ID matches an OpenAI model, and reports `openai` as the provider instead of your own name:
+`createOpenAI` with `baseUrl` requires an API key, applies OpenAI's known-model context limits and reasoning controls when the model ID matches an OpenAI model, and reports `openai` as the provider instead of your own name:
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({
+const client = createOpenAI({
   apiKey: process.env.COMPATIBLE_API_KEY!,
   baseUrl: process.env.COMPATIBLE_BASE_URL!,
 })
 
-export const supportModel = client.completionModel({
-  modelId: modelId,
-  api: 'chat',
-})
+export const supportModel = client.chat(modelId)
 ```
 
 For Azure OpenAI and Azure AI Foundry, use the [`azure` provider from `@anvia/azure`](/sdk/providers/azure) instead; it handles Azure endpoints, API-key or Microsoft Entra authentication, and Azure Responses stream differences.

@@ -33,20 +33,17 @@ release, and service-name variables in server secrets.
 ```ts
 import { Agent } from "@anvia/core/agent";
 import { LangfuseClient } from "@anvia/langfuse";
-import { OpenAIClient } from "@anvia/openai";
+import { createOpenAI } from "@anvia/openai";
 
 const langfuse = new LangfuseClient({
   serviceName: "support-api",
 });
 const tracing = langfuse.observer({ captureMode: "safe" });
 
-const openai = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! });
+const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 const agent = new Agent({
   id: "support",
-  model: openai.completionModel({
-      modelId: "gpt-5.6-sol",
-      api: "responses"
-  }),
+  model: openai("gpt-5.6-sol"),
   instructions: "Answer with verified support policy only.",
   observability: { observers: { tracing } },
 });

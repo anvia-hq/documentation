@@ -20,19 +20,16 @@ Give the agent a stable ID and useful display metadata when you build it:
 
 ```ts
 import { Agent } from '@anvia/core/agent'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { Studio } from '@anvia/studio'
 
-const openai = new OpenAIClient({
+const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
 const supportAgent = new Agent({
   id: 'support-operations',
-  model: openai.completionModel({
-      modelId: 'gpt-5.6-luna',
-      api: "responses"
-  }),
+  model: openai('gpt-5.6-luna'),
   name: 'Support operations',
   description: 'Investigates tickets and recommends the next action.',
   instructions: 'Use available evidence and keep recommendations concise.',

@@ -25,22 +25,22 @@ importers:
         version: 0.5.0
       '@anvia/channel-agent':
         specifier: ^0.5.0
-        version: 0.5.0(@anvia/core@1.22.0(zod@4.6.7))
+        version: 0.5.0(@anvia/core@1.28.0(zod@4.6.7))
       '@anvia/core':
-        specifier: ^1.22.0
-        version: 1.22.0(zod@4.6.7)
+        specifier: ^1.28.0
+        version: 1.28.0(zod@4.6.7)
       '@anvia/discord':
         specifier: ^0.3.4
         version: 0.3.4
       '@anvia/lens':
         specifier: ^1.3.2
-        version: 1.3.2(@anvia/core@1.22.0(zod@4.6.7))
+        version: 1.3.2(@anvia/core@1.28.0(zod@4.6.7))
       '@anvia/memory-sqlite':
         specifier: ^1.3.1
-        version: 1.3.1(@anvia/core@1.22.0(zod@4.6.7))
+        version: 1.3.1(@anvia/core@1.28.0(zod@4.6.7))
       '@anvia/openai':
-        specifier: ^1.4.1
-        version: 1.4.1(@anvia/core@1.22.0(zod@4.6.7))(undici@7.29.0)(ws@8.21.0)(zod@4.6.7)
+        specifier: ^1.6.0
+        version: 1.6.0(@anvia/core@1.28.0(zod@4.6.7))(undici@7.29.0)(ws@8.21.0)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -143,10 +143,10 @@ packages:
     resolution: {integrity: sha512-XH7KDkZOVYvUNucXdZ+Fr6aVtMrbY3SkJUMgrP+UCtAT2e8hU857g4lynJSkWLq2QR3DrI7QeSYiWJeRPhi73g==}
     engines: {node: '>=24'}
 
-  '@anvia/core@1.22.0':
-    resolution: {integrity: sha512-7pkbTOz/SAL3GhbJsk1claH7h/VKvaBirWJU8o9ul3BRAR9QmSxVMir47CQ/s1nQ4CwWDPAtxouPg1wV+G/0qg==}
+  '@anvia/core@1.28.0':
+    resolution: {integrity: sha512-Vqp8lPOZ9RWCPHCQcXsQFaeSRTkLax5YYncU/JG/KE+dTwOVYKcHcEyhIQFfD8OrCllMYL2lDyrcQqf1p5JeGQ==}
     peerDependencies:
-      '@valibot/to-json-schema': ^1.8.0
+      '@valibot/to-json-schema': ^1.8.1
       zod: ^4.6.7
     peerDependenciesMeta:
       '@valibot/to-json-schema':
@@ -167,10 +167,10 @@ packages:
     peerDependencies:
       '@anvia/core': ^1.20.0
 
-  '@anvia/openai@1.4.1':
-    resolution: {integrity: sha512-/sqosEtnzFz37Q2pf6Psps+jikTcdLhuy5rQf6RSTIVHIiDhOKDIQbqStHfZy3Wr1aOqRryA2x1MizkXUWel7g==}
+  '@anvia/openai@1.6.0':
+    resolution: {integrity: sha512-WP+YyPDErOsQgnj3o//Oiy3Y6hKQ4Bw4nxKEeQax8RKRvPvPvdPloYdzVobjw1TD2iU4m+zXmscgLxl6kUCzjA==}
     peerDependencies:
-      '@anvia/core': ^1.22.0
+      '@anvia/core': ^1.28.0
 
   '@anvia/otel@1.4.2':
     resolution: {integrity: sha512-v9SQdW0uw3T3aiGUGFv6t8XeUA7r41E8Z8reAJAMeUx9SQdUezknk3IFmclbxddPzjrfR9QRPvWcBJuCf9hFCg==}
@@ -1316,8 +1316,8 @@ packages:
   oniguruma-to-es@3.1.1:
     resolution: {integrity: sha512-bUH8SDvPkH3ho3dvwJwfonjlQ4R80vjyvrU8YpxuROddv55vAEJrTuCuCVUhhsHbtlD9tGGbaNApGQckXhS8iQ==}
 
-  openai@7.62.0:
-    resolution: {integrity: sha512-dehzgY2anBfU3H+FfWHCVjhb9ZRYzahzNpvmMExTmMaeU11i51NJIMJPDctgLiP4+pCh53KIsLVQ66ucKyDNMA==}
+  openai@7.79.0:
+    resolution: {integrity: sha512-7xnV6rv/rJjkCcC2KfMWVWAbsDP3n0nWm3z7AtJuigaCYBevxvTtQt5l/G+PC18hbG5fUVl3G/tHActX2SFpFA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
@@ -1690,14 +1690,14 @@ snapshots:
     dependencies:
       '@algolia/client-common': 5.56.0
 
-  '@anvia/channel-agent@0.5.0(@anvia/core@1.22.0(zod@4.6.7))':
+  '@anvia/channel-agent@0.5.0(@anvia/core@1.28.0(zod@4.6.7))':
     dependencies:
       '@anvia/channel': 0.5.0
-      '@anvia/core': 1.22.0(zod@4.6.7)
+      '@anvia/core': 1.28.0(zod@4.6.7)
 
   '@anvia/channel@0.5.0': {}
 
-  '@anvia/core@1.22.0(zod@4.6.7)':
+  '@anvia/core@1.28.0(zod@4.6.7)':
     dependencies:
       yaml: 2.9.1
       zod: 4.6.7
@@ -1710,10 +1710,10 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@anvia/lens@1.3.2(@anvia/core@1.22.0(zod@4.6.7))':
+  '@anvia/lens@1.3.2(@anvia/core@1.28.0(zod@4.6.7))':
     dependencies:
-      '@anvia/core': 1.22.0(zod@4.6.7)
-      '@anvia/otel': 1.4.2(@anvia/core@1.22.0(zod@4.6.7))
+      '@anvia/core': 1.28.0(zod@4.6.7)
+      '@anvia/otel': 1.4.2(@anvia/core@1.28.0(zod@4.6.7))
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/exporter-logs-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/exporter-trace-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
@@ -1721,14 +1721,14 @@ snapshots:
       '@opentelemetry/sdk-logs': 3.1.1(@opentelemetry/api@1.10.0)
       '@opentelemetry/sdk-trace': 3.1.1(@opentelemetry/api@1.10.0)
 
-  '@anvia/memory-sqlite@1.3.1(@anvia/core@1.22.0(zod@4.6.7))':
+  '@anvia/memory-sqlite@1.3.1(@anvia/core@1.28.0(zod@4.6.7))':
     dependencies:
-      '@anvia/core': 1.22.0(zod@4.6.7)
+      '@anvia/core': 1.28.0(zod@4.6.7)
 
-  '@anvia/openai@1.4.1(@anvia/core@1.22.0(zod@4.6.7))(undici@7.29.0)(ws@8.21.0)(zod@4.6.7)':
+  '@anvia/openai@1.6.0(@anvia/core@1.28.0(zod@4.6.7))(undici@7.29.0)(ws@8.21.0)(zod@4.6.7)':
     dependencies:
-      '@anvia/core': 1.22.0(zod@4.6.7)
-      openai: 7.62.0(undici@7.29.0)(ws@8.21.0)(zod@4.6.7)
+      '@anvia/core': 1.28.0(zod@4.6.7)
+      openai: 7.79.0(undici@7.29.0)(ws@8.21.0)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -1738,9 +1738,9 @@ snapshots:
       - ws
       - zod
 
-  '@anvia/otel@1.4.2(@anvia/core@1.22.0(zod@4.6.7))':
+  '@anvia/otel@1.4.2(@anvia/core@1.28.0(zod@4.6.7))':
     dependencies:
-      '@anvia/core': 1.22.0(zod@4.6.7)
+      '@anvia/core': 1.28.0(zod@4.6.7)
       '@opentelemetry/api': 1.10.0
 
   '@babel/helper-string-parser@7.29.7': {}
@@ -2707,7 +2707,7 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  openai@7.62.0(undici@7.29.0)(ws@8.21.0)(zod@4.6.7):
+  openai@7.79.0(undici@7.29.0)(ws@8.21.0)(zod@4.6.7):
     optionalDependencies:
       undici: 7.29.0
       ws: 8.21.0

@@ -16,17 +16,17 @@ Any provider package works; this example uses OpenAI. Run it on Node.js 20.3 or 
 
 ```ts anvia-check
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { filesystem } from '@anvia/extensions/tools/fs'
 import { secretLeakGuardrail } from '@anvia/extensions/guardrails'
 import { toolOutputLimit } from '@anvia/extensions/middlewares'
 import { usageHook } from '@anvia/extensions/hooks'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'workspace-reader',
-  model: client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  model: client('gpt-5.6-sol'),
   instructions: 'Answer questions about the project using the files in the workspace.',
   tools: [filesystem({ rootDir: './workspace', readOnly: true })],
   guardrails: [secretLeakGuardrail()],

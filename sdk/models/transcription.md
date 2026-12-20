@@ -7,11 +7,11 @@ Transcription models convert audio bytes into normalized text. They fit upload p
 Construct the provider model in server-side configuration.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey })
+const client = createOpenAI({ apiKey })
 
-export const transcriptionModel = client.transcriptionModel({ modelId: 'whisper-1' })
+export const transcriptionModel = client.transcription('whisper-1')
 ```
 
 OpenAI, Gemini, and Grok provide v1 transcription adapters. Supported formats, size limits, languages, and optional parameters vary by provider.

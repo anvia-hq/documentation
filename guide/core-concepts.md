@@ -7,13 +7,10 @@ Anvia keeps its runtime primitives separate so an application can adopt only the
 A provider package creates a model that implements Anvia's completion contract. Provider credentials and options stay in the provider-specific construction step.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey })
-const model = client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+const client = createOpenAI({ apiKey })
+const model = client('gpt-5.6-sol')
 ```
 
 Agents, extractors, and pipelines depend on that model interface. Switching providers does not require moving provider-specific configuration into those higher-level primitives.

@@ -6,7 +6,7 @@ Image understanding belongs to a completion model. Image creation and audio tran
 
 `gemini.image(modelId)` uses Gemini `generateContent` unless the model ID starts with `imagen-` or `models/imagen-`, in which case it uses Imagen `generateImages`. Pass `{ api: 'generateContent' }` or `{ api: 'generateImages' }` to choose explicitly.
 
-On `GeminiClient`, `imageGenerationModel({ api: 'generateContent', modelId })` uses Gemini `generateContent` and `imageGenerationModel({ api: 'generateImages', modelId })` uses Imagen `generateImages`.
+Pass `{ api: 'generateContent' }` or `{ api: 'generateImages' }` to `gemini.image(modelId, options)` to choose the API explicitly.
 
 Both satisfy Anvia's `ImageGenerationModel`, but send different Google request shapes.
 

@@ -37,32 +37,30 @@ if (result.type === 'response') {
 
 `gemini(modelId, options?)` is the default provider for the Gemini Developer API. It reads `GEMINI_API_KEY`, or `GOOGLE_API_KEY` when the first is unset, each time a model is created or listed. A missing key throws at that call, not when the package is imported.
 
-Use `createGemini` to supply credentials in code, to select Vertex AI, or to inject a `GoogleGenAI` client. `GeminiClient` remains supported as the class-based form:
+Use `createGemini` to supply credentials in code, to select Vertex AI, or to inject a `GoogleGenAI` client:
 
 ```ts
-import { GeminiClient } from '@anvia/gemini'
+import { createGemini } from '@anvia/gemini'
 
-const client = new GeminiClient({
+const client = createGemini({
   apiKey: process.env.GEMINI_API_KEY!,
 })
 
-const model = client.completionModel({
-    modelId: 'gemini-3.6-flash'
-})
+const model = client('gemini-3.6-flash')
 ```
 
 ## Capabilities
 
-| Capability | Callable provider | Class factory | Default |
-| --- | --- | --- | --- |
-| Streaming completion | `gemini(modelId)` | `completionModel({ modelId })` | Explicit model |
-| Dense embeddings | `gemini.embedding(modelId)` | `embeddingModel({ modelId })` | Explicit model |
-| Gemini-native images | `gemini.image(modelId)` | `imageGenerationModel({ api: 'generateContent', modelId })` | Explicit model |
-| Imagen images | `gemini.image(modelId)` | `imageGenerationModel({ api: 'generateImages', modelId })` | Explicit model |
-| Audio transcription | `gemini.transcription(modelId)` | `transcriptionModel({ modelId })` | Explicit model |
-| Model inventory | `gemini.listModels()` | `listModels()` | Provider model list |
+| Capability | Callable provider | Default |
+| --- | --- | --- |
+| Streaming completion | `gemini(modelId)` | Explicit model |
+| Dense embeddings | `gemini.embedding(modelId)` | Explicit model |
+| Gemini-native images | `gemini.image(modelId)` | Explicit model |
+| Imagen images | `gemini.image(modelId)` | Explicit model |
+| Audio transcription | `gemini.transcription(modelId)` | Explicit model |
+| Model inventory | `gemini.listModels()` | Provider model list |
 
-Gemini-native images run through `generateContent`; Imagen uses `generateImages`. `gemini.image(modelId)` picks `generateImages` when the model ID starts with `imagen-` or `models/imagen-` and `generateContent` otherwise; pass `{ api: 'generateContent' }` or `{ api: 'generateImages' }` to choose explicitly. The class factory takes `api` as a required discriminant. One set of factories supports both provider APIs and model families. Audio generation is not implemented.
+Gemini-native images run through `generateContent`; Imagen uses `generateImages`. `gemini.image(modelId)` picks `generateImages` when the model ID starts with `imagen-` or `models/imagen-` and `generateContent` otherwise; pass `{ api: 'generateContent' }` or `{ api: 'generateImages' }` to choose explicitly. One set of factories supports both provider APIs and model families. Audio generation is not implemented.
 
 ## Common patterns
 
@@ -97,7 +95,7 @@ Use matching dimensions and a compatible task configuration when indexing and qu
 
 ## Compatibility
 
-`@anvia/gemini` is ESM and uses `@google/genai`. The options for `createGemini` and `GeminiClient` are a discriminated union: API-key mode cannot include `vertexAi`, and Vertex mode cannot include `apiKey`. A preconfigured `GoogleGenAI` client is the third mutually exclusive form.
+`@anvia/gemini` is ESM and uses `@google/genai`. The options for `createGemini` are a discriminated union: API-key mode cannot include `vertexAi`, and Vertex mode cannot include `apiKey`. A preconfigured `GoogleGenAI` client is the third mutually exclusive form.
 
 ## Continue
 

@@ -7,11 +7,11 @@ Audio generation models turn text into speech bytes. Use them for narration, acc
 Create the provider model in server-side configuration.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey })
+const client = createOpenAI({ apiKey })
 
-export const audioModel = client.speechGenerationModel({ modelId: 'tts-1' })
+export const audioModel = client.speech('tts-1')
 ```
 
 OpenAI and Grok provide v1 speech-generation adapters. Available voices, formats, and limits are provider-specific.

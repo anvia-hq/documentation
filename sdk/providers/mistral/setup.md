@@ -16,11 +16,9 @@ export const supportModel = mistral('mistral-large-latest')
 
 The default provider reads `MISTRAL_API_KEY` and optional `MISTRAL_BASE_URL` lazily. Use `createMistral({ apiKey, baseUrl })` for explicit configuration. Keep credentials and providers out of browser bundles; browser requests should pass through your application server.
 
-The `MistralClient` class remains supported for `completionModel({ modelId })`, `embeddingModel({ modelId })`, and `ocrModel({ modelId })`.
-
 ## Configure the SDK endpoint
 
-`createMistral()` accepts these options (also supported by `MistralClient`):
+`createMistral()` accepts these options:
 
 - `apiKey` authenticates the SDK client created by the adapter.
 - `baseUrl` points that SDK client at an alternate Mistral-compatible endpoint.

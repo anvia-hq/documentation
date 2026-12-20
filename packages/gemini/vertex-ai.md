@@ -1,6 +1,6 @@
 # Vertex AI
 
-Select Vertex with the `vertexAi` connection object. `createGemini` returns a callable provider and `GeminiClient` is the class-based form; both take the same options.
+Select Vertex with the `vertexAi` connection object. `createGemini` returns a callable provider.
 
 ```ts
 import { createGemini } from '@anvia/gemini'
@@ -13,21 +13,6 @@ const vertex = createGemini({
 })
 
 const model = vertex('gemini-3.6-flash')
-```
-
-```ts
-import { GeminiClient } from '@anvia/gemini'
-
-const client = new GeminiClient({
-  vertexAi: {
-    projectId: 'my-gcp-project',
-    location: 'us-central1',
-  },
-})
-
-const model = client.completionModel({
-    modelId: 'gemini-3.6-flash'
-})
 ```
 
 The returned factories use the same Anvia model contracts as Gemini API-key mode. The default `gemini` provider always uses the Gemini Developer API; it has no Vertex mode.

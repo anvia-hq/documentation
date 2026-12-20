@@ -25,11 +25,11 @@ filter, and adds matching documents to the model request.
 import { Agent, createVectorContext } from '@anvia/core'
 import type { TextDocument } from '@anvia/core/documents'
 import { InMemoryVectorStore, ingestVectorDocuments, vectorFilter } from '@anvia/core/vector-store'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
-const model = client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' })
-const embeddingModel = client.embeddingModel({ modelId: 'text-embedding-3-small' })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
+const model = client('gpt-5.6-sol')
+const embeddingModel = client.embedding('text-embedding-3-small')
 
 const store = new InMemoryVectorStore<TextDocument>()
 await ingestVectorDocuments({

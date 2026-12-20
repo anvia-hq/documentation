@@ -37,17 +37,14 @@ export class LocalMemoryStore implements MemoryStore {
 ```ts
 // memory-demo.ts
 import { Agent } from '@anvia/core';
-import { OpenAIClient } from '@anvia/openai';
+import { createOpenAI } from '@anvia/openai';
 import { LocalMemoryStore } from './local-memory-store.js';
 const apiKey = process.env.OPENAI_API_KEY;
 if (!apiKey)
     throw new Error('Set OPENAI_API_KEY.');
 const agent = new Agent({
     id: 'assistant',
-    model: new OpenAIClient({ apiKey }).completionModel({
-        modelId: 'gpt-5.6-sol',
-        api: "responses"
-    }),
+    model: createOpenAI({ apiKey })('gpt-5.6-sol'),
     instructions: 'Use remembered context. Do not invent missing facts.',
     memory: { store: new LocalMemoryStore() },
 });

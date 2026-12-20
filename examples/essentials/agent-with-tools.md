@@ -64,7 +64,7 @@ export const lookupOrder = createTool({
 ```ts
 // agent.ts
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { lookupOrder } from './tools.js'
 
 const apiKey = process.env.OPENAI_API_KEY
@@ -72,7 +72,7 @@ if (!apiKey) throw new Error('Set OPENAI_API_KEY.')
 
 const agent = new Agent({
   id: 'order-status',
-  model: new OpenAIClient({ apiKey }).completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  model: createOpenAI({ apiKey })('gpt-5.6-sol'),
   instructions: 'Use lookup_order before answering. Never invent order data.',
   maxTurns: 3,
   tools: [lookupOrder],

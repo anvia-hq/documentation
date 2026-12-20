@@ -28,12 +28,9 @@ import { Agent } from '@anvia/core'
 import type { AgentResponse } from '@anvia/core/agent'
 import { agentEvalTarget, contains, runEvalSuite } from '@anvia/core/evals'
 import { LensClient } from '@anvia/lens'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const model = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! }).completionModel({
-  modelId: process.env.OPENAI_MODEL!,
-  api: 'chat',
-})
+const model = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! }).chat(process.env.OPENAI_MODEL!)
 const lens = new LensClient()
 const observer = lens.observer()
 const reporter = lens.evalReporter<string, AgentResponse<string>, string>({

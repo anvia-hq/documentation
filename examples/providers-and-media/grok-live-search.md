@@ -17,15 +17,15 @@ answer. Use this for current-information research where citation provenance is p
 
 ```ts
 import { Agent } from '@anvia/core/agent'
-import { GrokClient, tools as grokTools } from '@anvia/grok'
+import { tools as grokTools, createGrok } from '@anvia/grok'
 
 const apiKey = process.env.XAI_API_KEY
 if (!apiKey) throw new Error('Set XAI_API_KEY.')
 
-const grok = new GrokClient({ apiKey })
+const grok = createGrok({ apiKey })
 const researcher = new Agent({
   id: 'researcher',
-  model: grok.completionModel({ modelId: 'grok-4.5', api: 'responses' }),
+  model: grok('grok-4.5'),
   instructions: 'Research current information and cite every factual update.',
   providerOptions: { max_turns: 5 },
   tools: [grokTools.webSearch({ allowedDomains: ['x.ai'] }), grokTools.xSearch({ allowedHandles: ['xai'] })],

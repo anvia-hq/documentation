@@ -33,7 +33,7 @@ The example selects `grok-4.5` explicitly. `grok(...)` uses the Responses API by
 
 ## Supply credentials in code
 
-`createGrok` takes the same options as the `GrokClient` constructor and returns a callable provider. `XAI_BASE_URL` optionally overrides `https://api.x.ai/v1` for both forms:
+`createGrok` accepts explicit credentials and returns a callable provider. `XAI_BASE_URL` optionally overrides `https://api.x.ai/v1`:
 
 ```ts
 import { createGrok } from '@anvia/grok'
@@ -43,21 +43,6 @@ const provider = createGrok({
 })
 
 const model = provider('grok-4.5')
-```
-
-The class-based form remains supported. Its `completionModel()` defaults to Chat Completions, so pass `api: 'responses'` when the workflow uses provider tools:
-
-```ts
-import { GrokClient } from '@anvia/grok'
-
-const client = new GrokClient({
-  apiKey: process.env.XAI_API_KEY!,
-})
-
-const model = client.completionModel({
-  modelId: 'grok-4.5',
-  api: 'responses',
-})
 ```
 
 ## Add media

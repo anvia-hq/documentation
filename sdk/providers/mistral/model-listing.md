@@ -31,9 +31,7 @@ export function selectCompletionModel(modelId: string) {
     throw new Error('Unsupported model selection')
   }
 
-  return mistral.completionModel({
-      modelId: modelId
-  })
+  return mistral(modelId)
 }
 ```
 

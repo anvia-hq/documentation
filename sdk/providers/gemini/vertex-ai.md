@@ -1,6 +1,6 @@
 # Vertex AI
 
-Use Vertex mode when Gemini is provisioned through a Google Cloud project. `createGemini({ vertexAi })` returns a callable provider and `GeminiClient` is the class-based form; both return the same Anvia model contracts, and only construction and authentication change.
+Use Vertex mode when Gemini is provisioned through a Google Cloud project. `createGemini({ vertexAi })` returns a callable provider that returns the same Anvia model contracts as API-key mode; only construction and authentication change.
 
 ## Configure Application Default Credentials
 
@@ -27,11 +27,11 @@ export const vertexGemini = createGemini({
 export const model = vertexGemini('gemini-3.6-flash')
 ```
 
-The default `gemini` provider has no Vertex mode. For the class-based form, pass the same `vertexAi` object to `new GeminiClient(...)` and call `client.completionModel({ modelId })`.
+The default `gemini` provider has no Vertex mode. Pass the `vertexAi` object to `createGemini` for explicit project and location configuration.
 
 When `googleAuthOptions` is omitted, the official Google SDK uses Application Default Credentials. In Google-hosted environments, prefer the workload's attached service identity over a long-lived JSON key.
 
-Both forms require non-empty `project` and `location` values. Validate both at startup instead of relying on implicit environment discovery inside the adapter.
+Vertex mode requires non-empty `project` and `location` values. Validate both at startup instead of relying on implicit environment discovery inside the adapter.
 
 ## Use explicit Google authentication
 

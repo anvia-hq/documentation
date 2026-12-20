@@ -1,16 +1,15 @@
 # Embeddings
 
-Use `embeddingModel(...)` to turn text into vectors for ingestion, retrieval, clustering, or semantic search.
+Use `openai.embedding(...)` to turn text into vectors for ingestion, retrieval, clustering, or semantic search.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const openai = new OpenAIClient({
+const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-export const embeddingModel = openai.embeddingModel({
-    modelId: 'text-embedding-3-small',
+export const embeddingModel = openai.embedding('text-embedding-3-small', {
     dimensions: 1536,
     maxBatchSize: 512,
     user: 'tenant-123'

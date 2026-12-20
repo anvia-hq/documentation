@@ -68,7 +68,7 @@ const openai = createOpenAI({ apiKey })
 export const model = openai('gpt-5.6-sol')
 ```
 
-The default is the Responses API. Use `openai.chat('gpt-5.6-sol')` for Chat Completions, or the `OpenAIClient` class for `completionModel({ modelId, api })`.
+The default is the Responses API. Use `openai.chat('gpt-5.6-sol')` for Chat Completions, or pass `api: 'chat'` to `openai(modelId, { api })`.
 
 Passing the key explicitly keeps configuration inside your application's existing dependency and secret-management layer. The package also exports a default `openai` provider that reads `OPENAI_API_KEY` and optional `OPENAI_BASE_URL` from the environment when the first model is created.
 

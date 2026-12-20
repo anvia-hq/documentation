@@ -18,12 +18,10 @@ for server-side asset generation where prompts and outputs pass your product's s
 ```ts
 import { writeFile } from 'node:fs/promises'
 import { generateImage } from '@anvia/core/image-generation'
-import { GPT_IMAGE_2, OpenAIClient } from '@anvia/openai'
+import { GPT_IMAGE_2, createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
-const model = client.imageGenerationModel({
-    modelId: process.env.OPENAI_IMAGE_MODEL ?? GPT_IMAGE_2
-})
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
+const model = client.image(process.env.OPENAI_IMAGE_MODEL ?? GPT_IMAGE_2)
 
 const response = await generateImage({
     prompt: 'A clean technical illustration of a document ingestion pipeline',

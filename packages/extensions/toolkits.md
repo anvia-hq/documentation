@@ -257,12 +257,12 @@ package ships one: `quickJsExecutor()` at `@anvia/extensions/tools/code-mode/qui
 
 ```ts anvia-check
 import { Agent, createTool } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { codeMode } from '@anvia/extensions/tools/code-mode'
 import { quickJsExecutor } from '@anvia/extensions/tools/code-mode/quickjs'
 import { z } from 'zod'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const invoices: Record<string, { total: number; paid: boolean }> = {
   'INV-7': { total: 420, paid: true },
@@ -279,7 +279,7 @@ const getInvoice = createTool({
 
 const agent = new Agent({
   id: 'billing',
-  model: client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  model: client('gpt-5.6-sol'),
   tools: [codeMode({ executor: quickJsExecutor(), tools: [getInvoice] })],
 })
 
@@ -427,14 +427,14 @@ sent as an API parameter. Only `youtube` needs a key.
 
 ```ts anvia-check
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { arxiv } from '@anvia/extensions/tools/arxiv'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'literature',
-  model: client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  model: client('gpt-5.6-sol'),
   instructions: 'Answer with the arXiv id of each paper you cite.',
   tools: [arxiv({ maxResults: 5 })],
 })
@@ -464,14 +464,14 @@ if (response.type === 'response') console.log(response.output)
 
 ```ts anvia-check
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { wikipedia } from '@anvia/extensions/tools/wikipedia'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'encyclopedia',
-  model: client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  model: client('gpt-5.6-sol'),
   instructions: 'Answer from Wikipedia and link the articles you used.',
   tools: [wikipedia({ language: 'en' })],
 })
@@ -504,14 +504,14 @@ spends API quota.
 
 ```ts anvia-check
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { youtube } from '@anvia/extensions/tools/youtube'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'video-research',
-  model: client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  model: client('gpt-5.6-sol'),
   instructions: 'Answer with links to the videos you used.',
   tools: [youtube({ apiKey: process.env.YOUTUBE_API_KEY! })],
 })
@@ -542,14 +542,14 @@ if (response.type === 'response') console.log(response.output)
 
 ```ts anvia-check
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { weather } from '@anvia/extensions/tools/weather'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'forecast',
-  model: client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  model: client('gpt-5.6-sol'),
   instructions: 'Credit Open-Meteo when you report weather.',
   tools: [weather({ units: 'metric', days: 5 })],
 })

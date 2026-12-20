@@ -25,7 +25,7 @@ Save this as `basic-completion.ts`:
 
 ```ts
 import { generateCompletion } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const apiKey = process.env.OPENAI_API_KEY
 
@@ -33,8 +33,8 @@ if (!apiKey) {
   throw new Error('Set OPENAI_API_KEY before running this example.')
 }
 
-const openai = new OpenAIClient({ apiKey })
-const model = openai.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' })
+const openai = createOpenAI({ apiKey })
+const model = openai('gpt-5.6-sol')
 
 const result = await generateCompletion({
   model,
@@ -58,7 +58,7 @@ The wording can vary, but the response should be short. Missing credentials, an 
 
 ## What Anvia normalizes
 
-`OpenAIClient` creates a provider-backed model that implements Anvia's completion contract. `generateCompletion(...)` performs one request; it does not start an agent loop, execute tools, or save history.
+`createOpenAI` creates a provider-backed model that implements Anvia's completion contract. `generateCompletion(...)` performs one request; it does not start an agent loop, execute tools, or save history.
 
 The result contains `output` (the text, or the parsed object when an `outputSchema` is set), visible `text`, normalized assistant `content`, token `usage`, an optional `finishReason`, and the provider's unmodified `rawResponse`. Keep credentials server-side, treat generated text as untrusted, and map provider errors to application-safe responses.
 

@@ -31,7 +31,7 @@ The returned streaming completion handle works with direct completion, streaming
 
 ## Supply credentials in code
 
-`createAnthropic` takes the same options as the `AnthropicClient` constructor and returns a callable provider. `ANTHROPIC_BASE_URL` optionally sets the endpoint for both forms:
+`createAnthropic` accepts explicit credentials and returns a callable provider. `ANTHROPIC_BASE_URL` optionally sets the endpoint:
 
 ```ts
 import { createAnthropic } from '@anvia/anthropic'
@@ -43,27 +43,13 @@ const provider = createAnthropic({
 const model = provider('claude-sonnet-5')
 ```
 
-The class-based form remains supported:
-
-```ts
-import { AnthropicClient } from '@anvia/anthropic'
-
-const client = new AnthropicClient({
-  apiKey: process.env.ANTHROPIC_API_KEY!,
-})
-
-const model = client.completionModel({
-  modelId: 'claude-sonnet-5'
-})
-```
-
 ## List Anthropic models
 
 ```ts
 const models = await anthropic.listModels()
 ```
 
-`listModels()` is also available on providers created with `createAnthropic` and on `AnthropicClient`.
+`listModels()` is available on the default `anthropic` provider and on providers created with `createAnthropic`.
 
 Use listing for inventory and diagnostics. Keep a separate production allowlist rather than enabling every returned model automatically.
 

@@ -26,7 +26,7 @@ module in a real application so the app and the suite import the same definition
 so the example runs on its own.
 
 ```ts
-import { AnthropicClient } from "@anvia/anthropic";
+import { createAnthropic } from "@anvia/anthropic";
 import { Agent } from "@anvia/core";
 import {
   agentEvalTarget,
@@ -38,13 +38,13 @@ import {
   runEvalSuite,
 } from "@anvia/core/evals";
 
-const anthropic = new AnthropicClient({
+const anthropic = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
 });
 
 const supportAgent = new Agent({
   id: "support-policy",
-  model: anthropic.completionModel({ modelId: "claude-sonnet-5" }),
+  model: anthropic("claude-sonnet-5"),
   instructions:
     "Answer billing questions in one short sentence. Facts: refunds are available within 30 days; " +
     "only Workspace owners can change billing.",
@@ -55,7 +55,7 @@ const supportAgent = new Agent({
 // task-specific judges (such as `answerRelevancy`) and `gEval`. Claude Haiku 5.5 does not accept forced
 // tool choice, so judges ask it with `toolChoice: 'auto'` and retry a reply that skips the submit tool.
 const judge = createJudgeMetrics({
-  model: anthropic.completionModel({ modelId: "claude-haiku-5-5" }),
+  model: anthropic("claude-haiku-5-5"),
 });
 
 const result = await runEvalSuite({

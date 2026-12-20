@@ -42,37 +42,34 @@ if (result.type === 'response') {
 
 Completion models default to the Responses API. Select the API explicitly with `openai.chat(modelId)` or `openai.responses(modelId)`, or with the `api` option on `openai(modelId, { api })`. `OPENAI_BASE_URL` changes only the endpoint; it does not select the API.
 
-The class-based form is still supported. `OpenAIClient.completionModel()` keeps its original default of `'chat'`, so pass `api` when the choice matters:
+Pass credentials explicitly when the application owns configuration:
 
 ```ts
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({
+const client = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
 const agent = new Agent({
   id: 'assistant',
-  model: client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: 'responses',
-  }),
+  model: client('gpt-5.6-sol'),
   instructions: 'Answer clearly and concisely.',
 })
 ```
 
 ## Capabilities
 
-| Capability | Callable provider | Client class |
-| --- | --- | --- |
-| Streaming completion | `openai(modelId)`, `openai.chat(modelId)`, `openai.responses(modelId)` | `completionModel({ modelId, api })` |
-| Typed decisions | `openai.decision(modelId)` | `decisionModel({ modelId })` |
-| Dense embeddings | `openai.embedding(modelId)` | `embeddingModel({ modelId })` |
-| Image generation | `openai.image(modelId)` | `imageGenerationModel({ modelId })` |
-| Text-to-speech | `openai.speech(modelId)` | `speechGenerationModel({ modelId })` |
-| Transcription | `openai.transcription(modelId)` | `transcriptionModel({ modelId })` |
-| Model inventory | `openai.listModels()` | `listModels()` |
+| Capability | Callable provider |
+| --- | --- |
+| Streaming completion | `openai(modelId)`, `openai.chat(modelId)`, `openai.responses(modelId)` |
+| Typed decisions | `openai.decision(modelId)` |
+| Dense embeddings | `openai.embedding(modelId)` |
+| Image generation | `openai.image(modelId)` |
+| Text-to-speech | `openai.speech(modelId)` |
+| Transcription | `openai.transcription(modelId)` |
+| Model inventory | `openai.listModels()` |
 
 Both completion adapters normalize messages, tool calls, reasoning, usage, structured output, and streaming events into Anvia contracts. The Responses adapter is the native OpenAI path; the Chat adapter supports OpenAI-compatible endpoints and preserves provider-specific reasoning history when required. Reasoning effort is a typed control: the model factory derives the model's supported controls from its ID, `controls` can replace their descriptors, and individual requests pass values on top of the model defaults (see Configuration).
 
@@ -94,7 +91,7 @@ const openrouter = createOpenAICompatible({
 const model = openrouter('provider/model-name')
 ```
 
-See [Compatible endpoints](/packages/openai/compatible-endpoints) for keyless local servers, per-model capability overrides, and the `OpenAIClient` + `baseUrl` alternative.
+See [Compatible endpoints](/packages/openai/compatible-endpoints) for keyless local servers, per-model capability overrides, and the `createOpenAI` + `baseUrl` alternative.
 
 ### Pass credentials explicitly
 

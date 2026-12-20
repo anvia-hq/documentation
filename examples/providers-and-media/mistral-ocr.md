@@ -17,12 +17,12 @@ documents when possible.
 ## Implementation
 
 ```ts
-import { MistralClient } from '@anvia/mistral'
+import { createMistral } from '@anvia/mistral'
 
 const apiKey = process.env.MISTRAL_API_KEY
 if (!apiKey) throw new Error('Set MISTRAL_API_KEY.')
 
-const ocr = new MistralClient({ apiKey }).ocrModel({ modelId: 'mistral-ocr-latest' })
+const ocr = createMistral({ apiKey }).ocr('mistral-ocr-latest')
 const result = await ocr.ocr({
   source: {
     type: 'document_url',

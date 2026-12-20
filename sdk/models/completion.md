@@ -7,17 +7,14 @@ A completion model converts normalized instructions, messages, documents, and to
 The provider client maps Anvia requests into the provider API and normalizes the response.
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey })
+const client = createOpenAI({ apiKey })
 
-export const model = client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+export const model = client('gpt-5.6-sol')
 ```
 
-`OpenAIClient.completionModel()` accepts `api: 'responses' | 'chat'` and defaults to `'chat'`. The callable `openai(modelId)` and `createOpenAI()(modelId)` default to Responses; use `.chat(modelId)` to select Chat Completions. `createOpenAICompatible()` defaults to Chat Completions. A compatible `baseUrl` does not select the adapter.
+The callable `openai(modelId)` and `createOpenAI()(modelId)` default to Responses; use `.chat(modelId)` or `api: 'chat'` to select Chat Completions. `createOpenAICompatible()` defaults to Chat Completions. A compatible `baseUrl` does not select the adapter.
 
 ## 2. Send one completion
 

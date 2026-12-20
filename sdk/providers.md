@@ -3,10 +3,10 @@
 Provider packages adapt vendor SDKs to Anvia's runtime contracts. The application creates a provider client, asks it for a capability-specific model, and injects that model into Core.
 
 ```text
-Provider client        Capability model        Anvia runtime
-credentials            completionModel()       Agent
-endpoint        ->      embeddingModel()  ->   generateCompletion
-SDK options             transcriptionModel()   Pipeline stages
+Provider factory       Capability model        Anvia runtime
+credentials            provider(modelId)       Agent
+endpoint        ->      provider.embedding() -> generateCompletion
+SDK options             provider.transcription() Pipeline stages
 ```
 
 This boundary keeps credentials and vendor configuration out of prompts, tools, and product logic.
@@ -40,7 +40,7 @@ const openai = createOpenAI({
 export const supportModel = openai('gpt-5.6-sol')
 ```
 
-Calling the provider selects the Responses API; `openai.chat(modelId)` selects Chat Completions. Keep the `OpenAIClient` class when you prefer `completionModel({ modelId, api })`.
+Calling the provider selects the Responses API; `openai.chat(modelId)` selects Chat Completions. Pass `api` to the direct call or use `.chat()` and `.responses()` when the API choice is explicit.
 
 The returned object satisfies Anvia's `CompletionModel`. Inject it into the runtime:
 

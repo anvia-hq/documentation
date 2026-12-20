@@ -41,7 +41,7 @@ The adapter owns platform behavior; `createChannelAgent()` owns filtering, promp
 import { mkdir } from 'node:fs/promises'
 import { createChannelAgent, SqliteChannelAgentInteractionStore } from '@anvia/channel-agent'
 import { Agent } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { telegram } from '@anvia/telegram'
 
 await mkdir('data', { recursive: true })
@@ -51,8 +51,8 @@ if (!apiKey) {
   throw new Error('OPENAI_API_KEY is required')
 }
 
-const openai = new OpenAIClient({ apiKey })
-const model = openai.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' })
+const openai = createOpenAI({ apiKey })
+const model = openai('gpt-5.6-sol')
 const agent = new Agent({
   id: 'support-agent',
   model,

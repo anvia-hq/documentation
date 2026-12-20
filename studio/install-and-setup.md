@@ -47,19 +47,16 @@ Create `studio.ts` next to your application code:
 ```ts
 import 'dotenv/config'
 import { Agent } from '@anvia/core/agent'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { Studio } from '@anvia/studio'
 
-const client = new OpenAIClient({
+const client = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
 const agent = new Agent({
   id: 'support',
-  model: client.completionModel({
-      modelId: 'gpt-5.6-sol',
-      api: "responses"
-  }),
+  model: client('gpt-5.6-sol'),
   name: 'Support',
   description: 'Answers product support questions.',
   instructions: 'Answer clearly. Ask for missing details before making assumptions.',

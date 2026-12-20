@@ -19,7 +19,7 @@ export const supportAgent = new Agent({
 
 ## Responses or Chat
 
-Call `azure.chat(modelId)`, or pass `api: 'chat'`, for Chat Completions. `azure.responses(modelId)` selects the Responses API explicitly. On `AzureOpenAIClient`, `completionModel()` defaults to `'chat'` instead.
+Call `azure.chat(modelId)`, or pass `api: 'chat'`, for Chat Completions. `azure.responses(modelId)` selects the Responses API explicitly.
 
 The Azure Responses model resolves a function name that Azure omits from the terminal tool-argument stream event using the earlier function-call item, rejects streams where it cannot, and sends explicit `type: "message"` on conversation messages for Foundry project endpoints. Both handles report the `azure-openai` provider. See [Responses and Chat](/sdk/providers/openai/responses-and-chat) for the API differences.
 
@@ -32,7 +32,7 @@ const speech = azure.speech('my-speech-deployment')
 const transcription = azure.transcription('my-transcription-deployment')
 ```
 
-These share the OpenAI adapters' behavior; see [Embeddings](/sdk/providers/openai/embeddings) and [Media models](/sdk/providers/openai/media). `AzureOpenAIClient` exposes the same handles as `embeddingModel()`, `imageGenerationModel()`, `speechGenerationModel()`, and `transcriptionModel()`. Availability of tools, media options, and model listing depends on your Azure endpoint and deployment. `listModels()` calls the endpoint's model listing API; it does not enumerate Azure Resource Manager deployments. It uses the same normalization as the OpenAI adapter, so `supportedParameters`, `reasoning`, and `pricing` are preserved when the endpoint returns them; they remain provider metadata, not an availability guarantee. See [model-listing metadata](/sdk/providers/openai/model-listing#read-advertised-metadata).
+These share the OpenAI adapters' behavior; see [Embeddings](/sdk/providers/openai/embeddings) and [Media models](/sdk/providers/openai/media). Availability of tools, media options, and model listing depends on your Azure endpoint and deployment. `listModels()` calls the endpoint's model listing API; it does not enumerate Azure Resource Manager deployments. It uses the same normalization as the OpenAI adapter, so `supportedParameters`, `reasoning`, and `pricing` are preserved when the endpoint returns them; they remain provider metadata, not an availability guarantee. See [model-listing metadata](/sdk/providers/openai/model-listing#read-advertised-metadata).
 
 ## Custom deployment names
 

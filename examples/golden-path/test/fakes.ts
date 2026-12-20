@@ -28,7 +28,7 @@ export type StubChatRequest = Readonly<{
 }>
 
 export type StubModel = Readonly<{
-  /** Base URL for `new OpenAIClient({ baseUrl })`, including the `/v1` prefix. */
+  /** Base URL for `createOpenAI({ baseUrl })`, including the `/v1` prefix. */
   baseUrl: string
   requests: StubChatRequest[]
   close(): Promise<void>

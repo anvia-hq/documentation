@@ -16,13 +16,11 @@ The package is ESM-only, includes `chromadb`, and should use a version compatibl
 import { retrieveDocuments } from "@anvia/core/vector-store";
 import { embedDocuments } from '@anvia/core/embeddings';
 import { ChromaVectorClient } from '@anvia/chroma';
-import { OpenAIClient } from '@anvia/openai';
-const openai = new OpenAIClient({
+import { createOpenAI } from '@anvia/openai';
+const openai = createOpenAI({
     apiKey: process.env.OPENAI_API_KEY!,
 });
-const embeddings = openai.embeddingModel({
-    modelId: 'text-embedding-3-small'
-});
+const embeddings = openai.embedding('text-embedding-3-small');
 const sourceDocuments = [
     {
         id: 'password-reset',

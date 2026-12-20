@@ -1,6 +1,6 @@
 # Production checklist
 
-Treat `MistralClient` as infrastructure and each selected completion, embedding, or OCR model as a tested application dependency.
+Treat the configured Mistral provider as infrastructure and each selected completion, embedding, or OCR model as a tested application dependency.
 
 ## Configuration
 

@@ -9,15 +9,15 @@ Without a catalog, Studio simply uses the completion model already configured on
 Each provider needs an ID and a factory that turns a model ID into an Anvia completion model:
 
 ```ts
-import { AnthropicClient } from '@anvia/anthropic'
-import { OpenAIClient } from '@anvia/openai'
+import { createAnthropic } from '@anvia/anthropic'
+import { createOpenAI } from '@anvia/openai'
 import { Studio } from '@anvia/studio'
 
-const openai = new OpenAIClient({
+const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-const anthropic = new AnthropicClient({
+const anthropic = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
 })
 
@@ -31,17 +31,14 @@ new Studio([agent], {
       {
         id: 'openai',
         name: 'OpenAI',
-        createCompletionModel: ({ modelId }) => openai.completionModel({
-          modelId,
-          api: 'responses',
-        }),
+        createCompletionModel: ({ modelId }) => openai(modelId),
         listModels: () => openai.listModels(),
       },
       {
         id: 'anthropic',
         name: 'Anthropic',
         createCompletionModel: ({ modelId }) =>
-          anthropic.completionModel({ modelId }),
+          anthropic(modelId),
         listModels: () => anthropic.listModels(),
       },
     ],
@@ -62,10 +59,7 @@ Add static definitions for the models you want to describe precisely in Studio:
   id: 'openai',
   name: 'OpenAI',
   defaultModelId: 'gpt-5.6-luna',
-  createCompletionModel: ({ modelId }) => openai.completionModel({
-      modelId,
-      api: 'responses',
-  }),
+  createCompletionModel: ({ modelId }) => openai(modelId),
   listModels: () => openai.listModels(),
   models: [
     {

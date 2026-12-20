@@ -13,7 +13,7 @@ import {
 import { DiscordChannel, discord, type DiscordGateway } from '@anvia/discord'
 import { LensClient } from '@anvia/lens'
 import { SqliteMemoryClient } from '@anvia/memory-sqlite'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import type { GoldenPathConfig } from './config.js'
 import { createOrderStore, type OrderStore } from './orders.js'
 import { createOrderTools } from './tools.js'
@@ -69,10 +69,10 @@ export async function createSupportApp(options: SupportAppOptions): Promise<Supp
     timeoutMs: 10_000,
   })
 
-  const model = new OpenAIClient({
+  const model = createOpenAI({
     apiKey: config.openai.apiKey,
     baseUrl: config.openai.baseUrl,
-  }).completionModel({ modelId: config.openai.modelId, api: 'chat' })
+  }).chat(config.openai.modelId)
 
   // Durable conversation memory also gives every channel conversation the
   // session identity that the Lens observer records.

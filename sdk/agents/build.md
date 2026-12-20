@@ -7,7 +7,7 @@ Build an agent after a [direct completion](/sdk/completions/create) confirms tha
 Keep the credential in server-side configuration and validate it when the application starts:
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const apiKey = process.env.OPENAI_API_KEY
 
@@ -15,11 +15,8 @@ if (!apiKey) {
   throw new Error('OPENAI_API_KEY is required')
 }
 
-const client = new OpenAIClient({ apiKey })
-const model = client.completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+const client = createOpenAI({ apiKey })
+const model = client('gpt-5.6-sol')
 ```
 
 The agent depends on Anvia's provider-neutral completion-model contract. Changing providers later means supplying a different model at this boundary, not rewriting the agent loop.

@@ -90,16 +90,13 @@ export const evidencePipeline = new Pipeline({
 ```ts
 // src/agents/synthesizer.ts
 import { Agent } from "@anvia/core/agent";
-import { OpenAIClient } from "@anvia/openai";
+import { createOpenAI } from "@anvia/openai";
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! });
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 
 export const synthesizer = new Agent({
   id: "research-synthesizer",
-  model: client.completionModel({
-      modelId: "gpt-5.6-sol",
-      api: "responses"
-  }),
+  model: client("gpt-5.6-sol"),
   instructions: [
     "Use only the supplied evidence packet.",
     "Separate findings, uncertainty, and next steps.",

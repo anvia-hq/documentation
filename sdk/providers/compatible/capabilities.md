@@ -62,7 +62,7 @@ const embeddings = provider.embedding('provider-embedding-id', {
 })
 ```
 
-It has no image, speech, transcription, or decision methods. `OpenAIClient` with `baseUrl` does expose `imageGenerationModel()`, `speechGenerationModel()`, and `transcriptionModel()`.
+It has no image, speech, transcription, or decision methods. The `openai` provider exposes `image()`, `speech()`, and `transcription()` handles, but the compatible provider does not.
 
 This surface does not promise that a compatible endpoint implements every corresponding route. Completion support does not prove embeddings support; Responses support does not prove image, audio, or transcription support; and `/models` does not describe accepted request shapes.
 

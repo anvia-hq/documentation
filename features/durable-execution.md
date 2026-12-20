@@ -28,12 +28,12 @@ external services.
 import { Agent } from '@anvia/core/agent'
 import { DurableRuntime } from '@anvia/durable'
 import { PostgresDurableStore } from '@anvia/durable/postgres'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 const assistant = new Agent({
   id: 'assistant',
-  model: client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' }),
+  model: client('gpt-5.6-sol'),
   instructions: 'Answer from the supplied information. State uncertainty explicitly.',
 })
 

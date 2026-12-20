@@ -19,13 +19,13 @@ requests. Use this pair to learn both contracts; a real application can adopt ei
 import { readFile, writeFile } from 'node:fs/promises'
 import { generateSpeech } from '@anvia/core/speech-generation'
 import { transcribe } from '@anvia/core/transcription'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const speech = await generateSpeech({
     text: 'Anvia provides provider-neutral audio and transcription contracts.',
-    model: client.speechGenerationModel({ modelId: 'tts-1' }),
+    model: client.speech('tts-1'),
     voice: 'alloy',
     speed: 1,
     providerOptions: { response_format: 'mp3' }
@@ -38,7 +38,7 @@ const transcript = await transcribe({
         data: await readFile('speech.mp3'),
         filename: 'speech.mp3'
     },
-    model: client.transcriptionModel({ modelId: 'whisper-1' }),
+    model: client.transcription('whisper-1'),
     prompt: 'Transcribe the audio exactly.',
     temperature: 0
 })

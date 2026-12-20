@@ -22,7 +22,7 @@ Tool arguments are parsed as JSON. Malformed arguments throw instead of becoming
 
 ## Embeddings
 
-`embeddingModel({ modelId, ... })` requires an explicit model ID, batches 1,024 inputs by default, and validates that the response count and vector values match the request. When supplied, `dimensions` is forwarded to Mistral and also describes the expected vector shape to Anvia.
+`mistral.embedding(modelId, options)` requires an explicit model ID, batches 1,024 inputs by default, and validates that the response count and vector values match the request. When supplied, `dimensions` is forwarded to Mistral and also describes the expected vector shape to Anvia.
 
 ## OCR
 

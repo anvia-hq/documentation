@@ -1,20 +1,18 @@
 # OCR
 
-Mistral OCR extracts Markdown and page structure from PDFs and images. It is a separate provider model, not an input mode on `completionModel(...)`.
+Mistral OCR extracts Markdown and page structure from PDFs and images. It is a separate provider model, not an input mode on a completion model.
 
 ```ts
-import { MistralClient } from '@anvia/mistral'
+import { createMistral } from '@anvia/mistral'
 
-const mistral = new MistralClient({
+const mistral = createMistral({
   apiKey: process.env.MISTRAL_API_KEY!,
 })
 
-const ocr = mistral.ocrModel({
-    modelId: 'mistral-ocr-latest'
-})
+const ocr = mistral.ocr('mistral-ocr-latest')
 ```
 
-`ocrModel({ modelId })` requires an explicit OCR model ID.
+`mistral.ocr(modelId)` requires an explicit OCR model ID.
 
 ## Process a document URL
 

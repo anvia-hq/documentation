@@ -12,7 +12,7 @@ Use `createAnthropic({ apiKey, baseUrl })` when the application supplies credent
 
 Use `createAnthropicVertex(...)` with Google Application Default Credentials for Claude on Vertex AI.
 
-`AnthropicClient` and `AnthropicVertexClient` are the class-based alternatives. They remain supported and accept the same options as the matching factory.
+The class-based `AnthropicClient` and `AnthropicVertexClient` remain documented in the [package API reference](/packages/anthropic/api-reference).
 
 Use `baseUrl` (or `ANTHROPIC_BASE_URL`) only for an endpoint that intentionally implements the Anthropic Messages shape.
 

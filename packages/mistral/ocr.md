@@ -1,11 +1,11 @@
 # OCR
 
-Create an OCR model from the provider client:
+Create an OCR model from the provider:
 
 ```ts
-const ocr = mistral.ocrModel({
-    modelId: 'mistral-ocr-latest'
-})
+import { mistral } from '@anvia/mistral'
+
+const ocr = mistral.ocr('mistral-ocr-latest')
 ```
 
 ## Source types

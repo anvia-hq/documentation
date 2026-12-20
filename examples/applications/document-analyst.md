@@ -76,7 +76,7 @@ server-resolved quarantine path. Do not let a request choose an arbitrary filesy
 ```ts
 // src/extraction/pipeline.ts
 import { Pipeline } from "@anvia/core/pipeline";
-import { OpenAIClient } from "@anvia/openai";
+import { createOpenAI } from "@anvia/openai";
 import { z } from "zod";
 
 const finding = z.object({
@@ -86,8 +86,8 @@ const finding = z.object({
   evidence: z.string(),
 });
 const report = z.object({ title: z.string(), findings: z.array(finding) });
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! });
-const model = client.completionModel({ modelId: "gpt-5.6-sol", api: "responses" });
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! });
+const model = client("gpt-5.6-sol");
 
 export const analysis = new Pipeline({
   id: "document-analysis",

@@ -54,7 +54,7 @@ request trace summary.
 
 ## Operational controls
 
-- Provider tools require the Responses API, which `grok(...)` uses by default. With `GrokClient`, pass `api: 'responses'` to `completionModel()`.
+- Provider tools require the Responses API, which `grok(...)` and `grok.responses(...)` use.
 - Restrict search sources and MCP tools to what the use case needs.
 - Authorize remote resources independently of model selection.
 - Bound `max_turns` and request cancellation.

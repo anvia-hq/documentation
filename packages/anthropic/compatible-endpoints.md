@@ -13,7 +13,7 @@ const provider = createAnthropic({
 const model = provider('provider/model-name')
 ```
 
-`ANTHROPIC_BASE_URL` points the default `anthropic` provider at the same kind of endpoint. `AnthropicClient({ apiKey, baseUrl })` followed by `completionModel({ modelId })` remains the class-based alternative.
+`ANTHROPIC_BASE_URL` points the default `anthropic` provider at the same kind of endpoint. `createAnthropic({ apiKey, baseUrl })` accepts the same options for explicit configuration.
 
 ## What compatibility must include
 
@@ -31,7 +31,7 @@ The adapter cannot repair an endpoint that only resembles the Messages API. Test
 
 ## Model listing is separate
 
-`listModels()` on a provider created with `createAnthropic`, on `anthropic.listModels()`, and on `AnthropicClient` calls the configured client’s Models API. A compatible service may implement Messages but omit Models. Treat a listing failure separately from completion availability.
+`listModels()` on a provider created with `createAnthropic` or on `anthropic.listModels()` calls the configured client’s Models API. A compatible service may implement Messages but omit Models. Treat a listing failure separately from completion availability.
 
 ## Migration testing
 

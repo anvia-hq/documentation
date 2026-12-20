@@ -1,28 +1,23 @@
 # Responses and Chat
 
-The callable `openai(modelId)` and `createOpenAI()(modelId)` default to Responses. Use `.chat(modelId)` or `.responses(modelId)` to choose explicitly. `OpenAIClient` can also create either model: its `completionModel({ modelId, api })` method keeps the original default of `'chat'`.
+The callable `openai(modelId)` and `createOpenAI()(modelId)` default to Responses. Use `.chat(modelId)` or `.responses(modelId)` to choose explicitly.
 
 ## Select the API per model
 
 ```ts
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const openai = new OpenAIClient({
+const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-// Chat Completions handle — the default when `api` is omitted.
-const chatModel = openai.completionModel({
-  modelId: 'gpt-5.6-sol',
-})
+// Chat Completions handle.
+const chatModel = openai.chat('gpt-5.6-sol')
 
-const responsesModel = openai.completionModel({
-  modelId: 'gpt-5.6-sol',
-  api: 'responses',
-})
+const responsesModel = openai('gpt-5.6-sol')
 ```
 
-One client can create both model handles. A custom `baseUrl` changes where requests go; it does not choose the API.
+One provider can create both model handles. A custom `baseUrl` changes where requests go; it does not choose the API.
 
 ## Capability differences
 

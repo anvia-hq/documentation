@@ -1,9 +1,11 @@
 # Configuration
 
-## Client options
+## Provider options
 
 ```ts
-const mistral = new MistralClient({
+import { createMistral } from '@anvia/mistral'
+
+const mistral = createMistral({
   apiKey: process.env.MISTRAL_API_KEY!,
   baseUrl: 'https://api.mistral.ai',
 })
@@ -21,9 +23,10 @@ Managed options and `client` injection are mutually exclusive.
 
 ```ts
 import { Mistral } from '@mistralai/mistralai'
+import { createMistral } from '@anvia/mistral'
 
 const native = new Mistral({ apiKey })
-const mistral = new MistralClient({ client: native })
+const mistral = createMistral({ client: native })
 ```
 
 Use injection when native Mistral APIs and Anvia model contracts should share credentials and transport settings.
@@ -31,8 +34,7 @@ Use injection when native Mistral APIs and Anvia model contracts should share cr
 ## Embeddings
 
 ```ts
-const embeddings = mistral.embeddingModel({
-    modelId: 'mistral-embed',
+const embeddings = mistral.embedding('mistral-embed', {
     dimensions: 1024,
     maxBatchSize: 16
 })

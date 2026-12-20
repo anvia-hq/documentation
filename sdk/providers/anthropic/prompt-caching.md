@@ -16,8 +16,7 @@ const model = anthropic('claude-sonnet-5', {
 
 `promptCache` is disabled by default. `true` uses the 5-minute cache; `{ ttl: '1h' }` opts into Anthropic's
 extended cache. The setting applies to every request from that model. Pass it as the second argument to
-`anthropic(...)`, `createAnthropic(...)`, or `createAnthropicVertex(...)`, or as `promptCache` in
-`completionModel({ modelId, promptCache })` on `AnthropicClient` and `AnthropicVertexClient`.
+`anthropic(...)`, `createAnthropic(...)`, or `createAnthropicVertex(...)`.
 Set it on the model rather than per call so retries and agent turns use the same breakpoints.
 
 ## 2. Know where breakpoints go

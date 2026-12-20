@@ -5,29 +5,18 @@ OpenAI image generation, speech generation, and transcription use separate Anvia
 ## 1. Create capability-specific models
 
 ```ts
-import {
-  GPT_IMAGE_1,
-  TTS_1,
-  WHISPER_1,
-  OpenAIClient,
-} from '@anvia/openai'
+import { GPT_IMAGE_1, TTS_1, WHISPER_1, createOpenAI } from '@anvia/openai'
 
-const openai = new OpenAIClient({
+const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
 const imageModel =
-  openai.imageGenerationModel({
-      modelId: GPT_IMAGE_1
-  })
+  openai.image(GPT_IMAGE_1)
 const audioModel =
-  openai.speechGenerationModel({
-      modelId: TTS_1
-  })
+  openai.speech(TTS_1)
 const transcriptionModel =
-  openai.transcriptionModel({
-      modelId: WHISPER_1
-  })
+  openai.transcription(WHISPER_1)
 ```
 
 The package also exports known constants such as `GPT_IMAGE_2`, `DALL_E_2`, `DALL_E_3`, and `TTS_1_HD`. Model-name types accept custom IDs, but the endpoint must implement them.

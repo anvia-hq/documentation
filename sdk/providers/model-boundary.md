@@ -42,7 +42,7 @@ export function createSupportModel(
 }
 ```
 
-Callers that need only completion behavior should depend on `CompletionModel`, not a concrete provider class. The `OpenAIClient` and `AnthropicClient` classes remain available when you need `completionModel({ modelId, api })` or an injected SDK client.
+Callers that need only completion behavior should depend on `CompletionModel`, not a concrete provider class. `createOpenAI` and `createAnthropic` accept an injected SDK client when the application owns SDK construction.
 
 The factories also accept `contextLimits`, an explicit `{ contextWindow, maxInputTokens, maxOutputTokens }` override resolved against each provider's built-in per-model limits table. The OpenAI, Anthropic, Gemini, and Grok factories also accept `controls`, which replaces the model-derived controls.
 
@@ -69,16 +69,9 @@ Reuse long-lived clients when the upstream SDK supports it. Construct them per r
 ## 4. Mix providers explicitly
 
 ```ts
-const answerModel = openai.completionModel({
-    modelId: answerModelId,
-    api: 'responses'
-})
-const judgeModel = anthropic.completionModel({
-    modelId: judgeModelId
-})
-const embeddingModel = gemini.embeddingModel({
-    modelId: 'gemini-embedding-001'
-})
+const answerModel = openai(answerModelId)
+const judgeModel = anthropic(judgeModelId)
+const embeddingModel = gemini.embedding('gemini-embedding-001')
 ```
 
 Each capability can then be benchmarked, traced, and replaced independently. Avoid constructing provider clients inside tool handlers or prompt-processing functions.

@@ -1,16 +1,15 @@
 # Embeddings
 
-Use `embeddingModel(...)` to create vectors for knowledge ingestion, semantic retrieval, clustering, and similarity workflows.
+Use `mistral.embedding(...)` to create vectors for knowledge ingestion, semantic retrieval, clustering, and similarity workflows.
 
 ```ts
-import { MistralClient } from '@anvia/mistral'
+import { createMistral } from '@anvia/mistral'
 
-const mistral = new MistralClient({
+const mistral = createMistral({
   apiKey: process.env.MISTRAL_API_KEY!,
 })
 
-export const embeddingModel = mistral.embeddingModel({
-    modelId: 'mistral-embed',
+export const embeddingModel = mistral.embedding('mistral-embed', {
     dimensions: 1024,
     maxBatchSize: 512
 })

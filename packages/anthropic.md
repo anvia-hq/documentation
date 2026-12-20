@@ -38,18 +38,16 @@ if (result.type === 'response') {
 
 `anthropic(modelId, options?)` is the default provider. It reads `ANTHROPIC_API_KEY`, which is required, and the optional `ANTHROPIC_BASE_URL` when a model is created, and it reuses the underlying client while both values stay unchanged. A missing key throws when `anthropic(...)` is called, not when the package is imported.
 
-Pass explicit credentials with `createAnthropic({ apiKey, baseUrl })`, or keep the class-based form, which remains supported:
+Pass explicit credentials with `createAnthropic({ apiKey, baseUrl })`:
 
 ```ts
-import { AnthropicClient } from '@anvia/anthropic'
+import { createAnthropic } from '@anvia/anthropic'
 
-const client = new AnthropicClient({
+const client = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
 })
 
-const model = client.completionModel({
-    modelId: 'claude-sonnet-5'
-})
+const model = client('claude-sonnet-5')
 ```
 
 ## Capabilities
@@ -60,8 +58,8 @@ const model = client.completionModel({
 | Tools | Yes |
 | Structured output | Tool input schemas only |
 | Text and image message content | Yes |
-| Model listing | Anthropic API only, through `anthropic.listModels()` and `AnthropicClient` |
-| Vertex AI | `createAnthropicVertex` and `AnthropicVertexClient` |
+| Model listing | Anthropic API only, through `anthropic.listModels()` and `createAnthropic()` providers |
+| Vertex AI | `createAnthropicVertex` |
 | Embeddings and media generation | No |
 
 The package maps Anvia history, documents, tools, tool results, reasoning, streaming events, and usage to Anthropic Messages. It intentionally does not pretend that Anthropic exposes Anvia embedding or media model contracts.
@@ -100,7 +98,7 @@ The Vertex provider follows Google authentication through the official Anthropic
 
 ## Compatibility
 
-`@anvia/anthropic` is ESM and depends on the official Anthropic and Anthropic Vertex SDKs. `createAnthropic` and `AnthropicClient` accept a preconfigured `Anthropic` client, which is mutually exclusive with `apiKey` and `baseUrl`. `AnthropicVertexClientOptions` extends the official Vertex `ClientOptions`, so transport and authentication compatibility follow that SDK.
+`@anvia/anthropic` is ESM and depends on the official Anthropic and Anthropic Vertex SDKs. `createAnthropic` accepts a preconfigured `Anthropic` client, which is mutually exclusive with `apiKey` and `baseUrl`. `AnthropicVertexClientOptions` extends the official Vertex `ClientOptions`, so transport and authentication compatibility follow that SDK.
 
 ## Continue
 

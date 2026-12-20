@@ -1,6 +1,6 @@
 # Configuration
 
-Configure one provider at the server boundary, then create capability-specific model objects. The callable provider is the default form; `OpenAIClient` accepts the same connection options.
+Configure one provider at the server boundary, then create capability-specific model objects. Use the default `openai` provider or `createOpenAI` for explicit configuration.
 
 ## Callable provider options
 
@@ -36,37 +36,11 @@ const model = openai('gpt-5.6-sol')
 
 The managed options (`apiKey`, `baseUrl`, `headers`, `fetch`) and the injected `client` are mutually exclusive; combining them throws.
 
-## Client options
-
-`OpenAIClient` takes the same options, except that `apiKey` is required when `client` is not supplied and environment variables are not read:
-
-| Option | Purpose |
-| --- | --- |
-| `apiKey` | Credential used when `client` is not supplied. |
-| `baseUrl` | Replaces the OpenAI API base URL. |
-| `headers` | Adds default SDK headers. |
-| `fetch` | Replaces the `fetch` used by the SDK client. |
-| `client` | Reuses an initialized official OpenAI SDK client. |
-
-```ts
-const client = new OpenAIClient({
-  apiKey: process.env.OPENAI_API_KEY!,
-  headers: {
-    'X-Application': 'support-api',
-  },
-})
-
-const model = client.completionModel({
-  modelId: 'gpt-5.6-sol',
-  api: 'responses',
-})
-```
-
 When `client` is provided, its transport, retry, timeout, and connection settings remain owned by the official SDK instance. Clients the adapter creates set SDK retries to `0`, so application retry policy owns retries.
 
 ## Completion model options
 
-`openai(modelId, options)`, `openai.chat(modelId, options)`, and `openai.responses(modelId, options)` accept `contextLimits` and `controls`; only the direct call also accepts `api`. `OpenAIClient.completionModel()` takes the same options plus `modelId`.
+`openai(modelId, options)`, `openai.chat(modelId, options)`, and `openai.responses(modelId, options)` accept `contextLimits` and `controls`; only the direct call also accepts `api`.
 
 ## Completion request options
 
@@ -137,7 +111,7 @@ const embeddings = openai.embedding('text-embedding-3-small', {
 })
 ```
 
-`maxBatchSize` controls application batching, not provider concurrency, and defaults to `1024`. Keep it within endpoint limits. Do not put secrets or raw customer data into `user` merely for logging convenience. `OpenAIClient.embeddingModel()` takes the same options plus `modelId`.
+`maxBatchSize` controls application batching, not provider concurrency, and defaults to `1024`. Keep it within endpoint limits. Do not put secrets or raw customer data into `user` merely for logging convenience.
 
 ## Media options
 

@@ -80,20 +80,17 @@ export const memory = memoryClient.memoryStore({
 
 ```ts [src/agent.ts]
 import { Agent } from "@anvia/core/agent";
-import { OpenAIClient } from "@anvia/openai";
+import { createOpenAI } from "@anvia/openai";
 import { memory } from "./memory.js";
 
 export function createProjectAgent() {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) throw new Error("Set OPENAI_API_KEY before running this example.");
 
-  const openai = new OpenAIClient({ apiKey });
+  const openai = createOpenAI({ apiKey });
   return new Agent({
     id: "project-assistant",
-    model: openai.completionModel({
-        modelId: "gpt-5.6-sol",
-        api: "responses"
-    }),
+    model: openai("gpt-5.6-sol"),
     instructions: "Answer concisely. Use stored conversation facts when relevant.",
     memory: { store: memory, savePolicy: "turn" },
   });

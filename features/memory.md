@@ -17,10 +17,10 @@ Configure `memory.store` on the agent. Memory is active only for runs that pass 
 ```ts
 import { Agent } from '@anvia/core'
 import { SqliteMemoryClient } from '@anvia/memory-sqlite'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
-const client = new OpenAIClient({ apiKey: process.env.OPENAI_API_KEY! })
-const model = client.completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' })
+const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
+const model = client('gpt-5.6-sol')
 
 const memoryStore = new SqliteMemoryClient({ path: 'data/anvia-memory.sqlite' }).memoryStore()
 await memoryStore.ensure()

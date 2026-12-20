@@ -19,15 +19,12 @@ Core declares `zod` as a required peer, so install it alongside Core; applicatio
 
 ```ts
 import { Agent, createTool } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 import { z } from 'zod'
 
-const model = new OpenAIClient({
+const model = createOpenAI({
     apiKey: process.env.OPENAI_API_KEY!,
-}).completionModel({
-    modelId: 'gpt-5.6-sol',
-    api: "responses"
-})
+})('gpt-5.6-sol')
 
 const lookupOrder = createTool({
   name: 'lookup_order',

@@ -8,25 +8,7 @@ const responses = grok.responses('grok-4.5')
 const chat = grok.chat('grok-4.5')
 ```
 
-`grok('grok-4.5')` is equivalent to `grok.responses('grok-4.5')`. With the class-based client, pass the API explicitly:
-
-```ts
-import { GrokClient } from '@anvia/grok'
-
-const client = new GrokClient({ apiKey })
-
-const responses = client.completionModel({
-  modelId: 'grok-4.5',
-  api: 'responses',
-})
-
-const chat = client.completionModel({
-  modelId: 'grok-4.5',
-  api: 'chat',
-})
-```
-
-Choose Responses for provider tools and native source normalization. Choose Chat only for workflows that require that endpoint and do not use provider-executed tools.
+`grok('grok-4.5')` is equivalent to `grok.responses('grok-4.5')`. Choose Responses for provider tools and native source normalization. Choose Chat only for workflows that require that endpoint and do not use provider-executed tools.
 
 `grok-4.5` remains a supported ID for coding, agentic tasks, and knowledge work, and newer IDs are available: `grok-4.6`, `grok-4.6-latest`, `grok-4.7`, `grok-4.7-latest`, the `grok-4.20` variants (`grok-4.20`, `grok-4.20-non-reasoning`, `grok-4.20-0309-non-reasoning`, `grok-4.20-0309-reasoning`, `grok-4.20-multi-agent-0309`), `grok-4.3` and `grok-4.3-latest`, and `grok-build-0.1`. All support both Responses and Chat Completions; the v1 examples prefer Responses for web search, X search, code execution, and other provider tools.
 
@@ -40,7 +22,7 @@ const result = await grok.image('grok-imagine-image-quality').imageGeneration({
 })
 ```
 
-Known image-generation model IDs are `grok-imagine-image`, `grok-imagine-image-2.0`, and `grok-imagine-image-quality`, with matching constants `GROK_IMAGINE_IMAGE`, `GROK_IMAGINE_IMAGE_2_0`, and `GROK_IMAGINE_IMAGE_QUALITY`. Pass any of them to `grok.image()` or `GrokClient.imageGenerationModel()`.
+Known image-generation model IDs are `grok-imagine-image`, `grok-imagine-image-2.0`, and `grok-imagine-image-quality`, with matching constants `GROK_IMAGINE_IMAGE`, `GROK_IMAGINE_IMAGE_2_0`, and `GROK_IMAGINE_IMAGE_QUALITY`. Pass any of them to `grok.image()`.
 
 The adapter supports the documented ratio set, maps `13:6` to `19.5:9`, maps `6:13` to `9:19.5`, and sends `auto` for other ratios. Invalid, non-finite, or non-positive dimensions throw.
 
@@ -76,4 +58,4 @@ The adapter uploads multipart bytes to the STT endpoint and retains provider JSO
 
 ## Model listing
 
-`grok.listModels()` (or `listModels()` on `GrokClient`) normalizes inventory but does not classify each model into completion or media types. Keep capability-specific allowlists in application configuration.
+`grok.listModels()` normalizes inventory but does not classify each model into completion or media types. Keep capability-specific allowlists in application configuration.

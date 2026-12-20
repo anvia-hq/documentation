@@ -8,12 +8,12 @@ Use the setup from [Text completion](./basic-completion), then save this as `str
 
 ```ts
 import { streamCompletion } from '@anvia/core'
-import { OpenAIClient } from '@anvia/openai'
+import { createOpenAI } from '@anvia/openai'
 
 const apiKey = process.env.OPENAI_API_KEY
 if (!apiKey) throw new Error('Set OPENAI_API_KEY.')
 
-const model = new OpenAIClient({ apiKey }).completionModel({ modelId: 'gpt-5.6-sol', api: 'responses' })
+const model = createOpenAI({ apiKey })('gpt-5.6-sol')
 
 const stream = streamCompletion({
   model,

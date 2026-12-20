@@ -123,15 +123,15 @@ export async function loadDocument(input: DocumentInputType): Promise<string> {
 
 ```ts [src/pipeline.ts]
 import { Pipeline } from "@anvia/core/pipeline";
-import { OpenAIClient } from "@anvia/openai";
+import { createOpenAI } from "@anvia/openai";
 import { loadDocument } from "./load.js";
 import { DocumentInput, Invoice } from "./schema.js";
 
 const apiKey = process.env.OPENAI_API_KEY;
 if (!apiKey) throw new Error("Set OPENAI_API_KEY before running this example.");
 
-const openai = new OpenAIClient({ apiKey });
-const model = openai.completionModel({ modelId: "gpt-5.6-sol", api: "responses" });
+const openai = createOpenAI({ apiKey });
+const model = openai("gpt-5.6-sol");
 
 export const invoicePipeline = new Pipeline({
   id: "invoice-extraction",
