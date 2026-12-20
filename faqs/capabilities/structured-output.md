@@ -28,7 +28,7 @@ const result = await generateCompletion({
 console.log(result.output.priority)
 ```
 
-`model` is a completion model created by your provider package, such as `openai('gpt-5.6-sol')`.
+`model` is a completion model created by your provider package, such as `openai('gpt-6.3-astra')`.
 
 ## Should I parse `result.text` myself after validation fails?
 

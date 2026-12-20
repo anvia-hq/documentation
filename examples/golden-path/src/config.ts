@@ -36,7 +36,7 @@ export type GoldenPathConfig = Readonly<{
 }>
 
 const DEFAULTS = {
-  modelId: 'gpt-5.6-sol',
+  modelId: 'gpt-6.3-astra',
   agentId: 'golden-path-support',
   agentName: 'golden-path-support',
   interactionDatabase: 'data/channel-interactions.sqlite',

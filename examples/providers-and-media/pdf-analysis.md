@@ -21,7 +21,7 @@ import { Agent } from '@anvia/core/agent'
 import type { UserMessage } from '@anvia/core/completion'
 import { createOpenAI } from '@anvia/openai'
 
-const model = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })('gpt-5.6-sol')
+const model = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })('gpt-6.3-astra')
 if (!model.capabilities.documentInput) throw new Error('Selected model has no document input.')
 
 const analyst = new Agent({

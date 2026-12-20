@@ -9,7 +9,7 @@ deployment.
 import { Agent } from '@anvia/core'
 import { openai } from '@anvia/openai'
 
-const model = openai('gpt-5.6-sol')
+const model = openai('gpt-6.3-astra')
 
 const agent = new Agent({
   id: 'support',

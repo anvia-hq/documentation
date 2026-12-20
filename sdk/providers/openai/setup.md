@@ -11,7 +11,7 @@ Set `OPENAI_API_KEY` in the server environment and import the default provider i
 ```ts
 import { openai } from '@anvia/openai'
 
-export const supportModel = openai('gpt-5.6-sol')
+export const supportModel = openai('gpt-6.3-astra')
 ```
 
 The provider reads `OPENAI_API_KEY` and the optional `OPENAI_BASE_URL` when the first model is created, so importing it does not throw. Creating a model throws when the key is missing.
@@ -75,7 +75,7 @@ const compatibleModel = compatible('provider/model-name')
 A small model module keeps provider details out of agents and business logic:
 
 ```ts
-export const supportModel = openai('gpt-5.6-sol')
+export const supportModel = openai('gpt-6.3-astra')
 export const knowledgeEmbeddings = openai.embedding('text-embedding-3-small')
 ```
 

@@ -10,7 +10,7 @@ const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-const model = openai('gpt-5.6-sol')
+const model = openai('gpt-6.3-astra')
 
 export const supportAgent = new Agent({
   id: 'support',
@@ -19,7 +19,7 @@ export const supportAgent = new Agent({
 })
 ```
 
-Use `gpt-5.6-sol` for complex professional work, coding, and agentic workflows. For cost-sensitive, high-volume completion workloads, create the same adapter with `modelId: 'gpt-5.6-luna'`.
+Use `gpt-6.3-astra` for complex professional work, coding, and agentic workflows.
 
 The returned model implements Anvia's streaming completion contract, so it can back `agent.generate()`, `agent.stream()`, and the direct completion helpers.
 
@@ -44,7 +44,7 @@ Use an [agent](/sdk/agents) when the run needs tools, memory, dynamic context, l
 
 ## Reasoning effort
 
-OpenAI completion models advertise a typed `reasoningEffort` control. Inspect `model.controls` for the allowed values; `gpt-5.6-*` currently accepts `none`, `low`, `medium`, `high`, `xhigh`, and `max`.
+OpenAI completion models advertise a typed `reasoningEffort` control. Inspect `model.controls` for the allowed values; `gpt-6.3-astra` currently accepts `low`, `medium`, `high`, `xhigh`, and `max`.
 
 ```ts
 const result = await generateCompletion({

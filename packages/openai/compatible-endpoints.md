@@ -19,7 +19,7 @@ const openrouter = createOpenAICompatible({
 
 const agent = new Agent({
   id: 'assistant',
-  model: openrouter('openai/gpt-5.6-sol'),
+  model: openrouter('openai/gpt-6.3-astra'),
 })
 ```
 

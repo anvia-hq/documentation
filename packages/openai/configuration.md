@@ -31,7 +31,7 @@ const openai = createOpenAI({
   },
 })
 
-const model = openai('gpt-5.6-sol')
+const model = openai('gpt-6.3-astra')
 ```
 
 The managed options (`apiKey`, `baseUrl`, `headers`, `fetch`) and the injected `client` are mutually exclusive; combining them throws.
@@ -65,17 +65,15 @@ Only send fields supported by the selected OpenAI API and model. `providerOption
 ## Typed reasoning controls
 
 The completion model factories derive the model's supported controls from its family. The exported union
-`OPENAI_REASONING_EFFORTS` covers `none | minimal | low | medium | high | xhigh | max`. The `gpt-5.6` family
-allows `none | low | medium | high | xhigh | max` with `medium` as the default; other families expose narrower
-sets, for example `gpt-5.3` allows `low` to `xhigh`, the `-pro` variants restrict `gpt-5-pro` to `high`, and
-legacy `o`-series models allow `low | medium | high`. Omitting an override applies these model-specific
-defaults.
+`OPENAI_REASONING_EFFORTS` covers `none | minimal | low | medium | high | xhigh | max`. Each model family
+exposes its own supported subset; for example, known `gpt-6*` IDs accept `low | medium | high | xhigh | max`
+with `medium` as the default. Omitting an override applies these model-specific defaults.
 
 The `controls` option replaces the control **descriptors**, not the selected values.
 Supply a complete select descriptor when you need a different set of choices:
 
 ```ts
-const model = openai('gpt-5.6-sol', {
+const model = openai('gpt-6.3-astra', {
   controls: {
     reasoningEffort: {
       type: 'select',

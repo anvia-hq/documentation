@@ -56,7 +56,7 @@ test('an inbound Discord message runs the agent, calls the typed tool, answers, 
 
   const generation = findSpan(exported.spans, 'model.turn.1')
   assert.equal(generation.parentSpanId, run.spanId)
-  assert.equal(attributeText(generation, 'anvia.generation.model_id'), 'gpt-5.6-sol')
+  assert.equal(attributeText(generation, 'anvia.generation.model_id'), 'gpt-6.3-astra')
 
   const tool = findSpan(exported.spans, 'tool.lookup_order')
   assert.equal(tool.parentSpanId, run.spanId)

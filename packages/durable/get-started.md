@@ -12,7 +12,7 @@ import { createOpenAI } from '@anvia/openai'
 const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 const researcher = new Agent({
   id: 'researcher',
-  model: client('gpt-5.6'),
+  model: client('gpt-6.3-astra'),
   instructions: 'Produce a concise research brief from the supplied material.',
 })
 

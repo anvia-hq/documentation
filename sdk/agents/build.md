@@ -16,7 +16,7 @@ if (!apiKey) {
 }
 
 const client = createOpenAI({ apiKey })
-const model = client('gpt-5.6-sol')
+const model = client('gpt-6.3-astra')
 ```
 
 The agent depends on Anvia's provider-neutral completion-model contract. Changing providers later means supplying a different model at this boundary, not rewriting the agent loop.

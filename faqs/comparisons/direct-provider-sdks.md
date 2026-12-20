@@ -85,7 +85,7 @@ const native = new OpenAI({
 
 const anvia = createOpenAI({ client: native })
 
-const agentModel = anvia('gpt-5.6-sol')
+const agentModel = anvia('gpt-6.3-astra')
 
 const nativeFile = await native.files.create({
   file,

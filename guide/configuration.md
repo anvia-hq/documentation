@@ -11,7 +11,7 @@ const client = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-const model = client('gpt-5.6-sol')
+const model = client('gpt-6.3-astra')
 ```
 
 Keep provider credentials on the server. To change vendors, create a model from another provider package and pass it through the same core APIs.

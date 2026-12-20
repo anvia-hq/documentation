@@ -33,7 +33,7 @@ import { createOpenAI } from '@anvia/openai'
 const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 const assistant = new Agent({
   id: 'assistant',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   instructions: 'Answer from the supplied information. State uncertainty explicitly.',
 })
 

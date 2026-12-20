@@ -16,7 +16,7 @@ if (!apiKey) {
 }
 
 const client = createOpenAI({ apiKey })
-const model = client('gpt-5.6-sol')
+const model = client('gpt-6.3-astra')
 ```
 
 Keep provider keys, database credentials, and observability secrets in the server configuration layer. Never send them to a browser or place them in client-visible errors.

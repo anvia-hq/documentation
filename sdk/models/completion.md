@@ -11,7 +11,7 @@ import { createOpenAI } from '@anvia/openai'
 
 const client = createOpenAI({ apiKey })
 
-export const model = client('gpt-5.6-sol')
+export const model = client('gpt-6.3-astra')
 ```
 
 The callable `openai(modelId)` and `createOpenAI()(modelId)` default to Responses; use `.chat(modelId)` or `api: 'chat'` to select Chat Completions. `createOpenAICompatible()` defaults to Chat Completions. A compatible `baseUrl` does not select the adapter.

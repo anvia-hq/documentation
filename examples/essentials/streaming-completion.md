@@ -13,7 +13,7 @@ import { createOpenAI } from '@anvia/openai'
 const apiKey = process.env.OPENAI_API_KEY
 if (!apiKey) throw new Error('Set OPENAI_API_KEY.')
 
-const model = createOpenAI({ apiKey })('gpt-5.6-sol')
+const model = createOpenAI({ apiKey })('gpt-6.3-astra')
 
 const stream = streamCompletion({
   model,

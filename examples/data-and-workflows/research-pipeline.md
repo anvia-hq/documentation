@@ -98,7 +98,7 @@ const metricsSearch = new Pipeline({ id: "metrics-search", inputSchema: Research
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 const synthesizer = new Agent({
   id: "research-synthesizer",
-  model: openai("gpt-5.6-sol"),
+  model: openai("gpt-6.3-astra"),
   instructions: [
     "Use only the supplied evidence.",
     "Separate findings, uncertainty, and follow-up checks.",

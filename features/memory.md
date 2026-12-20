@@ -20,7 +20,7 @@ import { SqliteMemoryClient } from '@anvia/memory-sqlite'
 import { createOpenAI } from '@anvia/openai'
 
 const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
-const model = client('gpt-5.6-sol')
+const model = client('gpt-6.3-astra')
 
 const memoryStore = new SqliteMemoryClient({ path: 'data/anvia-memory.sqlite' }).memoryStore()
 await memoryStore.ensure()

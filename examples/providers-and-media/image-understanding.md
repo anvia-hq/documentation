@@ -21,7 +21,7 @@ import type { UserMessage } from '@anvia/core/completion'
 import { createOpenAI } from '@anvia/openai'
 
 const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
-const model = client('gpt-5.6-sol')
+const model = client('gpt-6.3-astra')
 if (!model.capabilities.imageInput) throw new Error('Selected model has no image input.')
 
 const agent = new Agent({

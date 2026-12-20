@@ -22,7 +22,7 @@ const client = createOpenAI({
 
 const supportAgent = new Agent({
   id: 'support',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   name: 'Support',
   description: 'Turns support questions into concrete next steps.',
   instructions: 'Answer support questions clearly. Ask for any missing facts before diagnosing the issue.',

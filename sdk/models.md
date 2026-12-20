@@ -30,7 +30,7 @@ if (!apiKey) {
 
 const openai = createOpenAI({ apiKey })
 
-const completionModel = openai('gpt-5.6-sol')
+const completionModel = openai('gpt-6.3-astra')
 const embeddingModel = openai.embedding('text-embedding-3-small')
 const imageModel = openai.image('gpt-image-2')
 const audioModel = openai.speech('tts-1')

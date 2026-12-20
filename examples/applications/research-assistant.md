@@ -96,7 +96,7 @@ const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 
 export const synthesizer = new Agent({
   id: "research-synthesizer",
-  model: client("gpt-5.6-sol"),
+  model: client("gpt-6.3-astra"),
   instructions: [
     "Use only the supplied evidence packet.",
     "Separate findings, uncertainty, and next steps.",

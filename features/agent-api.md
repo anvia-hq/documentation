@@ -25,7 +25,7 @@ const client = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 })
 
-const model = client('gpt-5.6-sol')
+const model = client('gpt-6.3-astra')
 
 export const supportAgent = new Agent({
   id: 'support',

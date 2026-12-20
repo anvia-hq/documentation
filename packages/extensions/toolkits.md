@@ -279,7 +279,7 @@ const getInvoice = createTool({
 
 const agent = new Agent({
   id: 'billing',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   tools: [codeMode({ executor: quickJsExecutor(), tools: [getInvoice] })],
 })
 
@@ -434,7 +434,7 @@ const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'literature',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   instructions: 'Answer with the arXiv id of each paper you cite.',
   tools: [arxiv({ maxResults: 5 })],
 })
@@ -471,7 +471,7 @@ const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'encyclopedia',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   instructions: 'Answer from Wikipedia and link the articles you used.',
   tools: [wikipedia({ language: 'en' })],
 })
@@ -511,7 +511,7 @@ const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'video-research',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   instructions: 'Answer with links to the videos you used.',
   tools: [youtube({ apiKey: process.env.YOUTUBE_API_KEY! })],
 })
@@ -549,7 +549,7 @@ const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
 
 const agent = new Agent({
   id: 'forecast',
-  model: client('gpt-5.6-sol'),
+  model: client('gpt-6.3-astra'),
   instructions: 'Credit Open-Meteo when you report weather.',
   tools: [weather({ units: 'metric', days: 5 })],
 })

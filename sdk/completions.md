@@ -13,7 +13,7 @@ import { generateCompletion } from '@anvia/core'
 import { createOpenAI } from '@anvia/openai'
 
 const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
-const model = client('gpt-5.6-sol')
+const model = client('gpt-6.3-astra')
 
 const result = await generateCompletion({
     prompt: 'Explain provider-neutral AI in one sentence.',

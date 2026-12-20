@@ -91,7 +91,7 @@ const openai = createOpenAI({ apiKey })
 
 const agent = new Agent({
   id: 'assistant',
-  model: openai('gpt-5.6-sol'),
+  model: openai('gpt-6.3-astra'),
   instructions: 'Answer clearly and concisely.',
 })
 

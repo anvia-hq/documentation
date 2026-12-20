@@ -20,7 +20,7 @@ const ticketSchema = z.object({
   summary: z.string().min(1),
 })
 
-const model = createOpenAI({ apiKey })('gpt-5.6-sol')
+const model = createOpenAI({ apiKey })('gpt-6.3-astra')
 
 const result = await generateCompletion({
   model,

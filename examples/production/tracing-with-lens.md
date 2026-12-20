@@ -107,7 +107,7 @@ const openai = createOpenAI({ apiKey });
 
 export const supportAgent = new Agent({
   id: "support-summary",
-  model: openai("gpt-5.6-sol"),
+  model: openai("gpt-6.3-astra"),
   name: "Support summary agent",
   instructions: "Answer clearly and concisely. Do not include secrets in the response.",
   maxTurns: 4,

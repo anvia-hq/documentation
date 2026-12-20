@@ -12,8 +12,8 @@ import { createSqliteRsiStore } from '@anvia/rsi/sqlite'
 import { z } from 'zod'
 
 const client = createOpenAI({ apiKey: process.env.OPENAI_API_KEY! })
-const fastModel = client('gpt-5.6-luna')
-const strongModel = client('gpt-5.6-sol')
+const fastModel = client('gpt-6.3-astra')
+const strongModel = client('gpt-6.3-astra')
 
 // Application-owned tool: replace with your own order lookup.
 const searchOrders = createTool({

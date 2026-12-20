@@ -44,7 +44,7 @@ if (!apiKey)
     throw new Error('Set OPENAI_API_KEY.');
 const agent = new Agent({
     id: 'assistant',
-    model: createOpenAI({ apiKey })('gpt-5.6-sol'),
+    model: createOpenAI({ apiKey })('gpt-6.3-astra'),
     instructions: 'Use remembered context. Do not invent missing facts.',
     memory: { store: new LocalMemoryStore() },
 });

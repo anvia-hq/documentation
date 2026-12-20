@@ -90,7 +90,7 @@ export function createProjectAgent() {
   const openai = createOpenAI({ apiKey });
   return new Agent({
     id: "project-assistant",
-    model: openai("gpt-5.6-sol"),
+    model: openai("gpt-6.3-astra"),
     instructions: "Answer concisely. Use stored conversation facts when relevant.",
     memory: { store: memory, savePolicy: "turn" },
   });
